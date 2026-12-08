@@ -1,0 +1,7 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { technologies } from "@/lib/catalog";
+export const metadata: Metadata={title:"Technology Library",description:"Explore Solensa Enterprise technology domains, applications and relevance."};
+export default function TechnologyLibraryPage(){return(<><section className="relative min-h-[620px] bg-[#17171D] text-[#F7F5EF]"><Image fill priority src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2200&q=85" alt="Technology infrastructure" className="object-cover opacity-40"/><div className="absolute inset-0 bg-[#101014]/55"/><div className="container-main relative flex min-h-[620px] items-end pb-16 pt-36"><div><p className="eyebrow mb-6 text-[#DCC7FF]">Technology Library</p><h1 className="display max-w-5xl text-6xl sm:text-8xl">One ecosystem. Connected technical disciplines.</h1></div></div></section><section className="bg-[#F7F5EF] py-24"><div className="container-main grid gap-px bg-[#17171D]/15 md:grid-cols-2 lg:grid-cols-3">{technologies.map((tech,index)=><Link key={tech[0]} href={`/technology/${tech[0]}`} className="group bg-[#F7F5EF] p-8 lg:p-10"><span className="text-xs text-[#6D42B8]">0{index+1}</span><h2 className="mt-16 font-serif text-3xl text-[#17171D]">{tech[1]}</h2><p className="mt-5 leading-7 text-[#252722]/60">{tech[2]}</p><ArrowUpRight className="mt-8 text-[#17171D]" size={18}/></Link>)}</div></section></>)}

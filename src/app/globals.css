@@ -1,26 +1,38 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f5ef;
+  --foreground: #252722;
+  --olive: #5424BB;
+  --forest: #17171D;
+  --beige: #EDE4FF;
+  --ivory: #f7f5ef;
+  --charcoal: #252722;
+  --gold: #6D42B8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { scroll-behavior: smooth; }
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
 }
+* { box-sizing: border-box; }
+::selection { background: #6D42B8; color: #fff; }
+.nav-link { font-size: 12px; font-weight: 600; letter-spacing: .02em; opacity: .86; transition: opacity .2s; }
+.nav-link:hover { opacity: 1; }
+.footer-title { margin-bottom: 1.5rem; color: #c59dff; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.footer-link { display: block; margin-top: .8rem; color: rgba(255,255,255,.58); font-size: 13px; transition: color .2s; }
+.footer-link:hover { color: #f5f2e9; }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.display { font-family: var(--font-serif), serif; font-weight: 500; line-height: .92; letter-spacing: -.035em; }
+.container-main { margin-inline: auto; max-width: 1440px; padding-inline: 24px; }
+@media (min-width: 1024px) { .container-main { padding-inline: 48px; } }
+.image-cover { height: 100%; width: 100%; object-fit: cover; }
