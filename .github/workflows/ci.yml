@@ -1,0 +1,48 @@
+name: CI Verification & Acceptance Tests
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["feature/**", "design/**"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check whitespace and conflict markers
+        run: git diff --check
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: Unit and security tests
+        run: npm test
+
+      - name: Build static export for E2E verification
+        env:
+          SOLENSA_ROOT_BUILD: "true"
+          NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54399"
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: "ci-mock-anon-key"
+          NEXT_PUBLIC_SITE_URL: "http://127.0.0.1:3000"
+        run: npm run build
+
+      - name: End-to-end acceptance tests
+        run: node tests/e2e-acceptance.mjs

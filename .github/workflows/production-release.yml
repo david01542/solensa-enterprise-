@@ -1,0 +1,61 @@
+name: Production Release Bundle (Approval Required)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-production-artifact:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run quality and security gates
+        run: |
+          git diff --check
+          npm run lint
+          npx tsc --noEmit
+          npm test
+
+      - name: Validate production public configuration
+        env:
+          PROD_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          PROD_ANON: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          PROD_TURNSTILE: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+        run: |
+          if [ -z "$PROD_URL" ] || [ -z "$PROD_ANON" ] || [ -z "$PROD_TURNSTILE" ]; then
+            echo "Missing required production NEXT_PUBLIC_* environment variables."
+            exit 1
+          fi
+
+      - name: Build root-domain production static export
+        env:
+          SOLENSA_ROOT_BUILD: "true"
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+          NEXT_PUBLIC_SITE_URL: "https://solensaenterprise.com"
+        run: npm run build
+
+      - name: Verify no server secrets leaked into ./out
+        run: |
+          if grep -rnE "SUPABASE_SERVICE_ROLE_KEY|RESEND_API_KEY|TURNSTILE_SECRET_KEY" ./out; then
+            echo "Secret identifier detected in static output!"
+            exit 1
+          fi
+
+      - name: Upload verified production artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: solensa-production-out
+          path: ./out
