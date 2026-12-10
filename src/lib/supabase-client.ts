@@ -1,14 +1,18 @@
 "use client";
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { readPublicEnv } from "@/lib/env";
 
 let browserClient: SupabaseClient | null = null;
 
-export function getSupabaseConfig(): { url: string; anonKey: string } | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url: url.replace(/\/+$/, ""), anonKey };
+export function getSupabaseConfig(): { url: string; anonKey: string; error: string | null } | null {
+  const env = readPublicEnv();
+  if (!env.configured || !env.supabaseUrl || !env.supabaseAnonKey) return null;
+  return { url: env.supabaseUrl, anonKey: env.supabaseAnonKey, error: env.configError };
+}
+
+export function getSupabaseConfigError(): string | null {
+  return readPublicEnv().configError;
 }
 
 export function getSupabaseBrowserClient(): SupabaseClient | null {

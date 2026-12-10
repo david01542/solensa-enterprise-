@@ -174,3 +174,43 @@ export async function fetchAdminCvUrl(
     return { ok: false, status: 0, error: "Network error requesting secure CV link." };
   }
 }
+
+export async function retryAdminEmail(
+  entityType: "inquiry" | "job_application",
+  id: string,
+  accessToken: string,
+): Promise<ApiResult<{ emailStatus: string; error?: string | null }>> {
+  const baseUrl = getFunctionsBaseUrl();
+  if (!baseUrl) {
+    return { ok: false, status: 503, error: "Backend service is not configured." };
+  }
+
+  try {
+    const response = await fetch(`${baseUrl}/admin-retry-email`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...getAuthHeaders(accessToken),
+      },
+      body: JSON.stringify({ entityType, id }),
+    });
+    const parsed = (await response.json().catch(() => ({}))) as {
+      emailStatus?: string;
+      error?: string | null;
+    };
+    if (!response.ok) {
+      return {
+        ok: false,
+        status: response.status,
+        error: parsed.error || "Email retry failed.",
+      };
+    }
+    return {
+      ok: true,
+      status: response.status,
+      data: { emailStatus: parsed.emailStatus || "sent", error: parsed.error },
+    };
+  } catch {
+    return { ok: false, status: 0, error: "Network error retrying notification email." };
+  }
+}

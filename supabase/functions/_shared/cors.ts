@@ -26,8 +26,12 @@ export function buildCorsHeaders(
 ): Record<string, string> {
   const headers: Record<string, string> = {
     "Access-Control-Allow-Methods": methods,
-    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Headers":
+      "authorization, x-client-info, apikey, content-type, x-supabase-api-version, prefer, accept-profile, content-profile",
     "Access-Control-Max-Age": "86400",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Cache-Control": "no-store",
     Vary: "Origin",
   };
   if (origin) {
@@ -61,7 +65,11 @@ export function handlePreflight(
   if (request.headers.get("origin") && !origin) {
     return new Response(JSON.stringify({ error: "Origin not allowed." }), {
       status: 403,
-      headers: { "Content-Type": "application/json; charset=utf-8", Vary: "Origin" },
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "X-Content-Type-Options": "nosniff",
+        Vary: "Origin",
+      },
     });
   }
   return new Response(null, { status: 204, headers: buildCorsHeaders(origin, methods) });

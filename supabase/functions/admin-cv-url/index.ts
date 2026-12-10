@@ -1,5 +1,6 @@
 import { handlePreflight, jsonResponse, resolveCorsOrigin } from "../_shared/cors.ts";
 import { extractClientIp, hashClientIp } from "../_shared/crypto.ts";
+import { getRequiredIpSalt } from "../_shared/env.ts";
 import { createAnonClientWithJwt, createServiceClient } from "../_shared/supabase.ts";
 
 Deno.serve(async (request: Request) => {
@@ -63,7 +64,8 @@ Deno.serve(async (request: Request) => {
     return jsonResponse({ ok: false, error: "Could not generate CV download link." }, 500, corsOrigin, "GET, OPTIONS");
   }
 
-  const ipSalt = Deno.env.get("IP_HASH_SALT") || "solensa-default-salt";
+  const saltCheck = getRequiredIpSalt();
+  const ipSalt = saltCheck.ok ? saltCheck.salt : "solensa-admin-fallback";
   const ipHash = await hashClientIp(extractClientIp(request), ipSalt);
 
   await serviceClient.from("audit_logs").insert({
