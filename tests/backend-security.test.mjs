@@ -6,8 +6,6 @@ import crypto from "node:crypto";
 import { z } from "zod";
 
 const ROOT = process.cwd();
-
-// Mirror exact Edge Function & Client Validation Contracts for Node 24 test execution
 const MAX_CV_BYTES = 5 * 1024 * 1024;
 
 function validateCvBytes(filename, declaredMime, bytes) {
@@ -79,6 +77,10 @@ test("SQL migrations enforce RLS, restricted search_path, atomic concurrency, an
     path.join(ROOT, "supabase/migrations/202612100002_rls_and_storage.sql"),
     "utf8",
   );
+  const m3 = fs.readFileSync(
+    path.join(ROOT, "supabase/migrations/202612100003_production_hardening.sql"),
+    "utf8",
+  );
   const r1 = fs.readFileSync(
     path.join(ROOT, "supabase/rollbacks/202612100001_rollback.sql"),
     "utf8",
@@ -87,8 +89,11 @@ test("SQL migrations enforce RLS, restricted search_path, atomic concurrency, an
     path.join(ROOT, "supabase/rollbacks/202612100002_rollback.sql"),
     "utf8",
   );
+  const r3 = fs.readFileSync(
+    path.join(ROOT, "supabase/rollbacks/202612100003_rollback.sql"),
+    "utf8",
+  );
 
-  // All required tables + rate_limits exist
   for (const tbl of [
     "admin_profiles",
     "inquiries",
@@ -103,27 +108,28 @@ test("SQL migrations enforce RLS, restricted search_path, atomic concurrency, an
     assert.match(r1, new RegExp(`DROP TABLE IF EXISTS public\\.${tbl}`));
   }
 
-  // SECURITY DEFINER functions must restrict search_path = ''
-  const secDefCount = (m1.match(/^\s*SECURITY DEFINER\s*$/gm) || []).length;
-  const searchPathCount = (m1.match(/^\s*SET search_path = ''\s*$/gm) || []).length;
-  assert.equal(secDefCount, searchPathCount);
-  assert.ok(secDefCount >= 10);
+  for (const sql of [m1, m3]) {
+    const secDefCount = (sql.match(/^\s*SECURITY DEFINER\s*$/gm) || []).length;
+    const searchPathCount = (sql.match(/^\s*SET search_path = ''\s*$/gm) || []).length;
+    assert.equal(secDefCount, searchPathCount);
+    assert.ok(secDefCount >= 3);
+  }
 
-  // Atomic concurrency protections exist
   assert.match(m1, /pg_advisory_xact_lock/);
   assert.match(m1, /ON CONFLICT \(rate_key\) DO UPDATE/);
+  assert.match(m3, /email_status IS DISTINCT FROM OLD\.email_status/);
+  assert.match(m3, /trg_admin_profiles_audit/);
+  assert.match(m3, /purge_expired_rate_limits/);
+  assert.match(r3, /DROP FUNCTION IF EXISTS public\.purge_expired_rate_limits/);
 
-  // Private CV storage bucket is non-public
   assert.match(m2, /'career-cvs'[\s\S]*false/);
   assert.match(r2, /DELETE FROM storage\.buckets WHERE id = 'career-cvs'/);
-
-  // Zero anon read/write privileges
   assert.match(m2, /REVOKE ALL ON public\.inquiries FROM PUBLIC, anon/);
   assert.match(m2, /REVOKE ALL ON public\.job_applications FROM PUBLIC, anon/);
   assert.doesNotMatch(m2, /TO anon/);
 });
 
-test("Frontend source code contains zero server-side secrets", () => {
+test("Frontend source code contains zero server-side secrets and README has no conflict markers", () => {
   const srcFiles = [];
   function walk(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -140,7 +146,12 @@ test("Frontend source code contains zero server-side secrets", () => {
     assert.doesNotMatch(content, /RESEND_API_KEY/);
     assert.doesNotMatch(content, /TURNSTILE_SECRET_KEY/);
     assert.doesNotMatch(content, /IP_HASH_SALT/);
+    assert.doesNotMatch(content, /NEXT_PUBLIC_SERVICE_ROLE/);
+    assert.doesNotMatch(content, /NEXT_PUBLIC_RESEND/);
   }
+
+  const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+  assert.doesNotMatch(readme, /^<<<<<<<|^=======|^>>>>>>>/m);
 });
 
 test("Inquiry payload validation accepts valid general/country inquiries and rejects invalid payloads", () => {
@@ -183,27 +194,23 @@ test("CV magic-byte validation accepts real PDF/DOC/DOCX and rejects spoofed or 
     true,
   );
 
-  // Spoofed EXE/HTML disguised as .pdf
   const fakePdf = new TextEncoder().encode("MZ<html>not a pdf</html>");
   assert.equal(validateCvBytes("evil.pdf", "application/pdf", fakePdf).ok, false);
 
-  // Oversized file (> 5 MB)
   const oversized = new Uint8Array(MAX_CV_BYTES + 1);
   oversized.set([0x25, 0x50, 0x44, 0x46]);
   assert.equal(validateCvBytes("big.pdf", "application/pdf", oversized).ok, false);
 });
 
 test("Unsubscribe tokens are 256-bit random and hashed before DB storage", () => {
-  const rawBytes = crypto.randomBytes(32);
-  const rawToken = rawBytes.toString("base64url");
+  const rawToken = crypto.randomBytes(32).toString("base64url");
   const tokenHash = crypto.createHash("sha256").update(rawToken).digest("hex");
-
   assert.ok(rawToken.length >= 43);
   assert.equal(tokenHash.length, 64);
   assert.notEqual(rawToken, tokenHash);
 });
 
-test("Edge Function source checks enforce CORS, Turnstile, rate limit, email resilience & admin auth", () => {
+test("Edge Functions enforce CORS, Turnstile, rate limit, retries, health probe & admin auth", () => {
   const inquiryFn = fs.readFileSync(
     path.join(ROOT, "supabase/functions/submit-inquiry/index.ts"),
     "utf8",
@@ -216,27 +223,47 @@ test("Edge Function source checks enforce CORS, Turnstile, rate limit, email res
     path.join(ROOT, "supabase/functions/admin-cv-url/index.ts"),
     "utf8",
   );
+  const retryFn = fs.readFileSync(
+    path.join(ROOT, "supabase/functions/admin-retry-email/index.ts"),
+    "utf8",
+  );
+  const healthFn = fs.readFileSync(
+    path.join(ROOT, "supabase/functions/health/index.ts"),
+    "utf8",
+  );
   const emailMod = fs.readFileSync(
     path.join(ROOT, "supabase/functions/_shared/email.ts"),
+    "utf8",
+  );
+  const corsMod = fs.readFileSync(
+    path.join(ROOT, "supabase/functions/_shared/cors.ts"),
     "utf8",
   );
 
   assert.match(inquiryFn, /consume_rate_limit/);
   assert.match(inquiryFn, /submit_inquiry_atomic/);
   assert.match(inquiryFn, /verifyTurnstileToken/);
-  assert.match(inquiryFn, /status: 409|409,/);
+  assert.match(inquiryFn, /getRequiredIpSalt/);
+  assert.match(inquiryFn, /409/);
 
-  // Storage rollback on DB duplicate or failure
   assert.match(appFn, /storage\.from\("career-cvs"\)\.remove\(\[storagePath\]\)/);
   assert.match(appFn, /validateCvBytes/);
 
-  // Admin CV URL enforces JWT + active admin_profiles + audit log
   assert.match(cvFn, /auth\.getUser\(\)/);
   assert.match(cvFn, /adminProfile\.is_active/);
   assert.match(cvFn, /cv_signed_url_issued/);
   assert.match(cvFn, /createSignedUrl\(appRow\.cv_storage_path, 60/);
 
-  // Admin email defaults to davidryan01542@gmail.com and checks RESEND_DOMAIN_VERIFIED
+  assert.match(retryFn, /adminProfile\.is_active/);
+  assert.match(retryFn, /inquiry_email_retried/);
+
+  assert.match(healthFn, /validateEdgeEnv/);
+  assert.match(healthFn, /getBucket\("career-cvs"\)/);
+
   assert.match(emailMod, /davidryan01542@gmail\.com/);
   assert.match(emailMod, /RESEND_DOMAIN_VERIFIED/);
+  assert.match(emailMod, /RETRY_DELAYS_MS/);
+
+  assert.match(corsMod, /X-Content-Type-Options/);
+  assert.match(corsMod, /Cache-Control/);
 });

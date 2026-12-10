@@ -11,7 +11,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase-client";
-import { fetchAdminCvUrl } from "@/lib/api-client";
+import { fetchAdminCvUrl, retryAdminEmail } from "@/lib/api-client";
 
 type AdminProfile = {
   id: string;
@@ -230,6 +230,31 @@ export function AdminDashboard() {
       return;
     }
     window.open(result.data.signedUrl, "_blank", "noopener,noreferrer");
+  }
+
+  async function handleRetryEmail(entityType: "inquiry" | "job_application", id: string) {
+    setBusyId(id);
+    setFeedback("");
+    const result = await retryAdminEmail(entityType, id, accessToken);
+    setBusyId(null);
+    if (!result.ok) {
+      setFeedback(result.error || "Could not retry email notification.");
+      return;
+    }
+    if (entityType === "inquiry") {
+      setInquiries((prev) =>
+        prev.map((row) =>
+          row.id === id ? { ...row, email_status: "sent", email_error: null } : row,
+        ),
+      );
+    } else {
+      setApplications((prev) =>
+        prev.map((row) =>
+          row.id === id ? { ...row, email_status: "sent", email_error: null } : row,
+        ),
+      );
+    }
+    setFeedback("Notification email resent successfully.");
   }
 
   const filteredInquiries = useMemo(() => {
@@ -464,6 +489,16 @@ export function AdminDashboard() {
                         >
                           Email: {item.email_status}
                         </span>
+                        {item.email_status === "failed" && (
+                          <button
+                            type="button"
+                            disabled={busyId === item.id}
+                            onClick={() => void handleRetryEmail("inquiry", item.id)}
+                            className="rounded-lg border border-[#B94B2B] px-3 py-1.5 text-xs font-semibold text-[#B94B2B] transition hover:bg-[#B94B2B] hover:text-[#FBF7F3]"
+                          >
+                            Retry Email
+                          </button>
+                        )}
                         <select
                           aria-label={`Status for ${item.reference_code}`}
                           disabled={busyId === item.id}
@@ -535,6 +570,16 @@ export function AdminDashboard() {
                       >
                         Email: {app.email_status}
                       </span>
+                      {app.email_status === "failed" && (
+                        <button
+                          type="button"
+                          disabled={busyId === app.id}
+                          onClick={() => void handleRetryEmail("job_application", app.id)}
+                          className="rounded-lg border border-[#B94B2B] px-3 py-1.5 text-xs font-semibold text-[#B94B2B] transition hover:bg-[#B94B2B] hover:text-[#FBF7F3]"
+                        >
+                          Retry Email
+                        </button>
+                      )}
                       <button
                         type="button"
                         disabled={busyId === app.id}

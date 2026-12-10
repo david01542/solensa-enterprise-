@@ -1,5 +1,7 @@
 import { handlePreflight, jsonResponse, resolveCorsOrigin } from "../_shared/cors.ts";
 import { extractClientIp, hashClientIp, sha256Hex } from "../_shared/crypto.ts";
+import { isDomainVerifiedForVisitorEmail, sendResendEmail } from "../_shared/email.ts";
+import { getRequiredIpSalt } from "../_shared/env.ts";
 import { createServiceClient } from "../_shared/supabase.ts";
 import { newsletterUnsubscribeSchema } from "../_shared/validation.ts";
 
@@ -28,10 +30,13 @@ Deno.serve(async (request: Request) => {
     return jsonResponse({ ok: false, error: "Invalid or missing unsubscribe token." }, 400, corsOrigin);
   }
 
+  const saltCheck = getRequiredIpSalt();
+  if (!saltCheck.ok) {
+    return jsonResponse({ ok: false, error: saltCheck.error }, 500, corsOrigin);
+  }
+
   const supabase = createServiceClient();
-  const clientIp = extractClientIp(request);
-  const ipSalt = Deno.env.get("IP_HASH_SALT") || "solensa-default-salt";
-  const ipHash = await hashClientIp(clientIp, ipSalt);
+  const ipHash = await hashClientIp(extractClientIp(request), saltCheck.salt);
 
   const { data: allowed, error: rateError } = await supabase.rpc("consume_rate_limit", {
     p_key: `unsubscribe:${ipHash}`,
@@ -50,7 +55,7 @@ Deno.serve(async (request: Request) => {
   const tokenHash = await sha256Hex(parsed.data.token);
   const { data: subscriber, error: lookupError } = await supabase
     .from("newsletter_subscribers")
-    .select("id, status")
+    .select("id, email, status")
     .eq("unsubscribe_token_hash", tokenHash)
     .maybeSingle();
 
@@ -61,6 +66,7 @@ Deno.serve(async (request: Request) => {
     return jsonResponse({ ok: false, error: "Unsubscribe link is invalid or expired." }, 404, corsOrigin);
   }
 
+  let confirmationSent = false;
   if (subscriber.status !== "unsubscribed") {
     const { error: updateError } = await supabase
       .from("newsletter_subscribers")
@@ -74,11 +80,23 @@ Deno.serve(async (request: Request) => {
       return jsonResponse({ ok: false, error: "Could not complete unsubscribe request." }, 500, corsOrigin);
     }
 
+    if (isDomainVerifiedForVisitorEmail()) {
+      const emailResult = await sendResendEmail({
+        to: subscriber.email,
+        subject: "Unsubscribed — Solensa Enterprise",
+        html: `
+          <p>You have been unsubscribed from Solensa Enterprise newsletter updates.</p>
+          <p>No further newsletter emails will be sent to this address unless you subscribe again.</p>
+        `,
+      });
+      confirmationSent = emailResult.status === "sent";
+    }
+
     await supabase.from("audit_logs").insert({
       action: "newsletter_unsubscribed",
       entity_type: "newsletter_subscriber",
       entity_id: subscriber.id,
-      metadata: { via: "token" },
+      metadata: { via: "token", confirmation_sent: confirmationSent },
       ip_hash: ipHash,
     });
   }
@@ -87,6 +105,7 @@ Deno.serve(async (request: Request) => {
     {
       ok: true,
       status: "unsubscribed",
+      confirmationSent,
       message: "You have been unsubscribed from Solensa Enterprise updates.",
     },
     200,

@@ -34,3 +34,9 @@ verify_jwt = false
 
 [functions.admin-cv-url]
 verify_jwt = false
+
+[functions.admin-retry-email]
+verify_jwt = false
+
+[functions.health]
+verify_jwt = false

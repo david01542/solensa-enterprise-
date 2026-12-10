@@ -1,4 +1,5 @@
 import { handlePreflight, jsonResponse, resolveCorsOrigin } from "../_shared/cors.ts";
+import { getRequiredIpSalt } from "../_shared/env.ts";
 import {
   escapeHtml,
   extractClientIp,
@@ -63,9 +64,12 @@ Deno.serve(async (request: Request) => {
     );
   }
 
+  const saltCheck = getRequiredIpSalt();
+  if (!saltCheck.ok) {
+    return jsonResponse({ ok: false, error: saltCheck.error }, 500, corsOrigin);
+  }
   const supabase = createServiceClient();
-  const ipSalt = Deno.env.get("IP_HASH_SALT") || "solensa-default-salt";
-  const ipHash = await hashClientIp(clientIp, ipSalt);
+  const ipHash = await hashClientIp(clientIp, saltCheck.salt);
 
   // Atomic rate limit: max 5 inquiry requests per 15 minutes per IP hash
   const { data: allowed, error: rateError } = await supabase.rpc("consume_rate_limit", {
