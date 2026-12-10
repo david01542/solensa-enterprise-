@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { BackToTop } from "@/components/back-to-top";
@@ -10,17 +9,6 @@ import { siteTranslations } from "@/lib/translations";
 import { MarketProvider } from "@/components/market-provider";
 import { LocaleAttributes } from "@/components/locale-experience";
 import "./globals.css";
-
-const manrope = Manrope({
-  variable: "--font-sans",
-  subsets: ["latin"],
-});
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://solensaenterprise.com"),
@@ -39,7 +27,7 @@ export const metadata: Metadata = {
     "applied research",
     "business process automation",
   ],
-  alternates: { canonical: "/en" },
+  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
@@ -49,7 +37,7 @@ export const metadata: Metadata = {
     description:
       "Custom software, AI applications and applied research built for complex organizational challenges.",
     type: "website",
-    url: "https://solensaenterprise.com/en",
+    url: "https://solensaenterprise.com",
     siteName: "Solensa Enterprise",
   },
   twitter: {
@@ -67,7 +55,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${manrope.variable} ${cormorant.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className="flex min-h-full flex-col" suppressHydrationWarning>
         <MarketProvider>
           <LocalizedContent translations={siteTranslations}>

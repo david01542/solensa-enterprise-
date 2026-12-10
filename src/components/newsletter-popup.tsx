@@ -1,28 +1,36 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { supportedLocales, type LocaleCode } from "@/lib/international";
 import { useSiteTranslation } from "@/components/localized-content";
+import { TurnstileWidget } from "@/components/turnstile-widget";
+import { callPublicFunction } from "@/lib/api-client";
+import { clientNewsletterSchema } from "@/lib/validation";
 
-const newsletterCopy: Record<LocaleCode, {
-  title: string;
-  description: string;
-  email: string;
-  placeholder: string;
-  submit: string;
-  dismiss: string;
-  notConnected: string;
-  close: string;
-}> = {
+const newsletterCopy: Record<
+  LocaleCode,
+  {
+    title: string;
+    description: string;
+    email: string;
+    placeholder: string;
+    consent: string;
+    submit: string;
+    submitting: string;
+    dismiss: string;
+    close: string;
+  }
+> = {
   en: {
     title: "Stay in the loop",
     description: "Get occasional updates on technology, research, and Solensa capabilities.",
     email: "Email address",
     placeholder: "you@example.com",
+    consent: "I consent to receive occasional updates from Solensa Enterprise.",
     submit: "Notify me",
+    submitting: "Subscribing...",
     dismiss: "Not now",
-    notConnected: "Newsletter sign-up is not connected yet. Your email was not sent or saved.",
     close: "Close newsletter",
   },
   zh: {
@@ -30,9 +38,10 @@ const newsletterCopy: Record<LocaleCode, {
     description: "定期了解技术、研究和 Solensa 能力的最新消息。",
     email: "电子邮箱",
     placeholder: "you@example.com",
+    consent: "我同意接收来自 Solensa Enterprise 的定期更新。",
     submit: "通知我",
+    submitting: "正在订阅...",
     dismiss: "暂不",
-    notConnected: "新闻邮件订阅尚未接入。您的电子邮件不会被发送或保存。",
     close: "关闭新闻邮件窗口",
   },
   es: {
@@ -40,9 +49,10 @@ const newsletterCopy: Record<LocaleCode, {
     description: "Recibe novedades ocasionales sobre tecnología, investigación y las capacidades de Solensa.",
     email: "Correo electrónico",
     placeholder: "tu@ejemplo.com",
+    consent: "Acepto recibir actualizaciones ocasionales de Solensa Enterprise.",
     submit: "Avisadme",
+    submitting: "Suscribiendo...",
     dismiss: "Ahora no",
-    notConnected: "La suscripción al boletín aún no está conectada. Tu correo no se ha enviado ni guardado.",
     close: "Cerrar el boletín",
   },
   fr: {
@@ -50,9 +60,10 @@ const newsletterCopy: Record<LocaleCode, {
     description: "Recevez ponctuellement des actualités sur la technologie, la recherche et les compétences de Solensa.",
     email: "Adresse e-mail",
     placeholder: "vous@exemple.com",
+    consent: "J'accepte de recevoir des actualités occasionnelles de Solensa Enterprise.",
     submit: "Me tenir informé",
+    submitting: "Inscription...",
     dismiss: "Pas maintenant",
-    notConnected: "L’inscription à la newsletter n’est pas encore disponible. Votre adresse e-mail n’a pas été envoyée ni enregistrée.",
     close: "Fermer la newsletter",
   },
   ar: {
@@ -60,9 +71,10 @@ const newsletterCopy: Record<LocaleCode, {
     description: "احصل على تحديثات دورية حول التقنية والأبحاث وقدرات Solensa.",
     email: "البريد الإلكتروني",
     placeholder: "you@example.com",
+    consent: "أوافق على تلقي تحديثات دورية من Solensa Enterprise.",
     submit: "أخبرني",
+    submitting: "جارٍ الاشتراك...",
     dismiss: "ليس الآن",
-    notConnected: "الاشتراك في النشرة البريدية غير متاح بعد. لم يتم إرسال بريدك الإلكتروني أو حفظه.",
     close: "إغلاق النشرة البريدية",
   },
   de: {
@@ -70,9 +82,10 @@ const newsletterCopy: Record<LocaleCode, {
     description: "Erhalten Sie gelegentliche Neuigkeiten zu Technologie, Forschung und den Kompetenzen von Solensa.",
     email: "E-Mail-Adresse",
     placeholder: "sie@beispiel.de",
+    consent: "Ich stimme dem Erhalt gelegentlicher Updates von Solensa Enterprise zu.",
     submit: "Informieren Sie mich",
+    submitting: "Wird gesendet...",
     dismiss: "Jetzt nicht",
-    notConnected: "Die Newsletter-Anmeldung ist noch nicht verfügbar. Ihre E-Mail-Adresse wurde weder gesendet noch gespeichert.",
     close: "Newsletter schließen",
   },
   ru: {
@@ -80,9 +93,10 @@ const newsletterCopy: Record<LocaleCode, {
     description: "Получайте новости о технологиях, исследованиях и возможностях Solensa.",
     email: "Электронная почта",
     placeholder: "you@example.com",
+    consent: "Я согласен получать периодические обновления от Solensa Enterprise.",
     submit: "Уведомить меня",
+    submitting: "Подписка...",
     dismiss: "Не сейчас",
-    notConnected: "Подписка на рассылку пока не подключена. Ваш адрес не был отправлен или сохранён.",
     close: "Закрыть окно рассылки",
   },
 };
@@ -93,11 +107,23 @@ function getCookie(name: string) {
 }
 
 export function NewsletterPopup() {
-  const { locale } = useSiteTranslation();
+  const { locale, t } = useSiteTranslation();
   const localeInfo = supportedLocales.find((item) => item.code === locale);
   const copy = newsletterCopy[locale];
   const [open, setOpen] = useState(false);
-  const [message, setMessage] = useState("");
+  const [email, setEmail] = useState("");
+  const [consentGiven, setConsentGiven] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [statusMessage, setStatusMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
+  const websiteRef = useRef<HTMLInputElement | null>(null);
+  const dialogRef = useRef<HTMLElement | null>(null);
+
+  const handleTokenChange = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
 
   useEffect(() => {
     const show = () => {
@@ -114,41 +140,164 @@ export function NewsletterPopup() {
     return () => window.removeEventListener("solensa-newsletter-open", onConsentSaved);
   }, []);
 
+  useEffect(() => {
+    if (!open || !dialogRef.current) return;
+    const dialog = dialogRef.current;
+    const getFocusable = () =>
+      Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+    const focusable = getFocusable();
+    focusable[0]?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        document.cookie = `solensa-newsletter-dismissed=1; Path=/; Max-Age=31536000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = getFocusable();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   function dismiss() {
     document.cookie = `solensa-newsletter-dismissed=1; Path=/; Max-Age=31536000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
     setOpen(false);
+  }
+
+  async function handleSubscribe(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting) return;
+    setStatusMessage("");
+    setErrorMessage("");
+
+    const parsed = clientNewsletterSchema.safeParse({ email, consentGiven });
+    if (!parsed.success) {
+      setErrorMessage(t(parsed.error.issues[0]?.message || "Please enter a valid email and confirm consent."));
+      return;
+    }
+
+    setSubmitting(true);
+    const result = await callPublicFunction<{ ok: boolean; alreadySubscribed?: boolean; message?: string }>(
+      "newsletter-subscribe",
+      {
+        email: parsed.data.email,
+        consentGiven: true,
+        consentSource: "modal",
+        website: websiteRef.current?.value || "",
+        turnstileToken,
+      },
+    );
+    setSubmitting(false);
+    setTurnstileReset((n) => n + 1);
+
+    if (!result.ok) {
+      setErrorMessage(t(result.error || "Could not process your subscription."));
+      return;
+    }
+
+    setStatusMessage(
+      t(
+        result.data?.message ||
+          (result.data?.alreadySubscribed
+            ? "This email address is already subscribed to Solensa Enterprise updates."
+            : "Subscription confirmed."),
+      ),
+    );
+    setEmail("");
   }
 
   if (!open) return null;
 
   return (
     <aside
+      ref={dialogRef}
       dir={localeInfo?.dir}
       role="dialog"
       aria-modal="true"
       aria-label={copy.title}
-      className="fixed inset-0 z-[75] flex items-end justify-center bg-black/55 p-4 sm:items-center"
+      className="fixed inset-0 z-[75] flex items-end justify-center bg-[#10232D]/55 p-4 backdrop-blur-xs sm:items-center"
     >
-      <div className="relative w-full max-w-lg bg-[#F7F5EF] p-7 text-[#17171D] shadow-2xl sm:p-10">
-        <button type="button" onClick={dismiss} aria-label={copy.close} className="absolute right-5 top-5 p-2">
+      <div className="relative w-full max-w-lg rounded-xl border border-[#162E3A]/10 bg-[#FBF7F3] p-7 text-[#162E3A] shadow-2xl sm:p-10">
+        <button
+          type="button"
+          onClick={dismiss}
+          aria-label={copy.close}
+          className="absolute right-5 top-5 rounded-lg p-2 transition hover:bg-[#162E3A]/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B94B2B]"
+        >
           <X size={20} />
         </button>
-        <p className="eyebrow text-[#6D42B8]">Solensa Enterprise</p>
+        <p className="eyebrow text-[#B94B2B]">Solensa Enterprise</p>
         <h2 className="mt-5 max-w-sm font-serif text-4xl">{copy.title}</h2>
-        <p className="mt-4 leading-7 text-[#252722]/70">{copy.description}</p>
-        <label className="mt-7 block text-xs font-semibold" htmlFor="newsletter-email">{copy.email}</label>
-        <input
-          id="newsletter-email"
-          type="email"
-          autoComplete="email"
-          placeholder={copy.placeholder}
-          className="mt-2 w-full border border-[#17171D]/25 bg-transparent px-4 py-3 text-sm outline-none focus:border-[#6D42B8]"
-        />
-        <button type="button" onClick={() => setMessage(copy.notConnected)} className="mt-4 w-full bg-[#17171D] px-5 py-4 text-sm font-semibold text-[#F7F5EF]">
-          {copy.submit}
-        </button>
-        {message && <p role="status" className="mt-4 text-sm text-[#5424BB]">{message}</p>}
-        <button type="button" onClick={dismiss} className="mt-5 w-full py-2 text-sm text-[#252722]/65 underline underline-offset-4">
+        <p className="mt-4 leading-7 text-[#162E3A]/72">{copy.description}</p>
+        <form onSubmit={handleSubscribe} className="mt-6 space-y-4">
+          <div aria-hidden="true" className="hidden">
+            <input ref={websiteRef} type="text" name="website" tabIndex={-1} autoComplete="off" />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold" htmlFor="newsletter-email">
+              {copy.email}
+            </label>
+            <input
+              id="newsletter-email"
+              required
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={copy.placeholder}
+              className="mt-2 w-full rounded-lg border border-[#162E3A]/25 bg-transparent px-4 py-3 text-sm outline-none transition focus:border-[#B94B2B]"
+            />
+          </div>
+          <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-5 text-[#162E3A]/78">
+            <input
+              type="checkbox"
+              checked={consentGiven}
+              onChange={(e) => setConsentGiven(e.target.checked)}
+              className="mt-0.5"
+            />
+            <span>{copy.consent}</span>
+          </label>
+          <TurnstileWidget theme="light" onTokenChange={handleTokenChange} resetSignal={turnstileReset} />
+          <button
+            type="submit"
+            disabled={submitting}
+            className="w-full rounded-lg bg-[#162E3A] px-5 py-4 text-sm font-semibold text-[#FBF7F3] transition hover:bg-[#B94B2B] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {submitting ? copy.submitting : copy.submit}
+          </button>
+        </form>
+        {statusMessage && (
+          <p role="status" className="mt-4 text-sm text-[#162E3A]">
+            {statusMessage}
+          </p>
+        )}
+        {errorMessage && (
+          <p role="alert" className="mt-4 text-sm text-[#B94B2B]">
+            {errorMessage}
+          </p>
+        )}
+        <button
+          type="button"
+          onClick={dismiss}
+          className="mt-5 w-full py-2 text-sm text-[#162E3A]/70 underline underline-offset-4"
+        >
           {copy.dismiss}
         </button>
       </div>

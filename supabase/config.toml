@@ -1,0 +1,36 @@
+project_id = "solensa-enterprise"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+enable_signup = false
+
+[storage]
+enabled = true
+file_size_limit = "5MiB"
+
+[functions.submit-inquiry]
+verify_jwt = false
+
+[functions.newsletter-subscribe]
+verify_jwt = false
+
+[functions.newsletter-unsubscribe]
+verify_jwt = false
+
+[functions.submit-application]
+verify_jwt = false
+
+[functions.admin-cv-url]
+verify_jwt = false

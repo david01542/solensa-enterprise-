@@ -35,7 +35,7 @@ export function LanguageSelector() {
         aria-label={t("Website language")}
         value={locale}
         onChange={(event) => changeLanguage(event.target.value)}
-        className="max-w-28 border border-white/20 bg-[#17171D] px-2 py-2 text-xs text-[#F7F5EF] outline-none focus:border-[#C59DFF]"
+        className="max-w-28 rounded-lg border border-[#FBF7F3]/20 bg-[#162E3A] px-2.5 py-2 text-xs text-[#FBF7F3] outline-none transition focus:border-[#EC8866]"
       >
         {supportedLocales.map((item) => (
           <option key={item.code} value={item.code} translate="no">

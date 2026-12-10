@@ -28,9 +28,10 @@ export function LocaleAttributes() {
       const hasSuffix = title.endsWith(suffix);
       const titleText = hasSuffix ? title.slice(0, -suffix.length) : title;
       const exactTitleTranslation = t(titleText);
-      const localizedTitleText = exactTitleTranslation === titleText
-        ? titleText.split(" | ").map(t).join(" | ")
-        : exactTitleTranslation;
+      const localizedTitleText =
+        exactTitleTranslation === titleText
+          ? titleText.split(" | ").map(t).join(" | ")
+          : exactTitleTranslation;
       const localizedTitle = `${localizedTitleText}${hasSuffix ? suffix : ""}`;
       if (localizedTitle !== title) document.title = localizedTitle;
 
@@ -65,12 +66,15 @@ export function TranslationNotice() {
 
   const segments = pathname.split("/").filter(Boolean);
   segments.shift();
-  const englishPath = `/en${segments.length ? `/${segments.join("/")}` : ""}`;
+  const englishPath = `/${segments.length ? segments.join("/") : ""}`;
 
   return (
-    <div className="border-b border-[#C59DFF]/30 bg-[#17171D] px-6 py-3 text-center text-xs text-[#F7F5EF]" role="status">
+    <div
+      className="border-b border-[#EC8866]/30 bg-[#162E3A] px-6 py-3 text-center text-xs text-[#FBF7F3]"
+      role="status"
+    >
       This page has not been translated into {locale.name} yet. English content is shown.{" "}
-      <Link href={englishPath} className="font-semibold text-[#C59DFF] underline underline-offset-4">
+      <Link href={englishPath} className="font-semibold text-[#F4A588] underline underline-offset-4">
         View in English
       </Link>
     </div>
