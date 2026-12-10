@@ -2,7 +2,13 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { getMarket, getMarketServices, markets, type Market, type ServiceCategory } from "@/lib/international";
+import {
+  getMarket,
+  getMarketServices,
+  markets,
+  type Market,
+  type ServiceCategory,
+} from "@/lib/international";
 import { useMarket } from "@/components/market-provider";
 import { useSiteTranslation } from "@/components/localized-content";
 
@@ -57,8 +63,8 @@ export function CountryInquiryForm({ market, categories }: Props) {
   }
 
   const fieldClass =
-    "mt-2 w-full border border-white/20 bg-[#17171D] px-4 py-3 text-sm text-[#F7F5EF] outline-none focus:border-[#C59DFF]";
-  const labelClass = "block text-xs font-semibold uppercase tracking-[.12em] text-[#DCC7FF]";
+    "mt-2 w-full rounded-lg border border-[#FBF7F3]/20 bg-[#10232D] px-4 py-3 text-sm text-[#FBF7F3] outline-none transition focus:border-[#EC8866]";
+  const labelClass = "block text-xs font-semibold uppercase tracking-[.12em] text-[#F4A588]";
 
   return (
     <form onSubmit={submit} className="grid gap-5">
@@ -85,7 +91,9 @@ export function CountryInquiryForm({ market, categories }: Props) {
           className={fieldClass}
         >
           {markets.map((item) => (
-            <option key={item.slug} value={item.slug}>{t(item.name)}</option>
+            <option key={item.slug} value={item.slug}>
+              {t(item.name)}
+            </option>
           ))}
         </select>
       </label>
@@ -100,7 +108,9 @@ export function CountryInquiryForm({ market, categories }: Props) {
             className={fieldClass}
           >
             {availableCategories.map((category) => (
-              <option key={category.id} value={category.id}>{t(category.title)}</option>
+              <option key={category.id} value={category.id}>
+                {t(category.title)}
+              </option>
             ))}
           </select>
         </label>
@@ -114,7 +124,9 @@ export function CountryInquiryForm({ market, categories }: Props) {
             className={fieldClass}
           >
             {availableServices.map((service) => (
-              <option key={service.id} value={service.id}>{t(service.title)}</option>
+              <option key={service.id} value={service.id}>
+                {t(service.title)}
+              </option>
             ))}
           </select>
         </label>
@@ -130,15 +142,19 @@ export function CountryInquiryForm({ market, categories }: Props) {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-2 w-fit bg-[#C59DFF] px-7 py-4 text-sm font-semibold text-[#17171D] disabled:opacity-60"
+        className="mt-2 w-fit rounded-xl bg-[#EC8866] px-7 py-4 text-sm font-semibold text-[#10232D] transition hover:bg-[#FBF7F3] disabled:opacity-60"
       >
         {status === "submitting" ? t("Submitting…") : t("Submit inquiry")}
       </button>
       {status === "success" && (
-        <p role="status" className="text-sm text-[#DCC7FF]">{t("Thank you. Your inquiry has been received.")}</p>
+        <p role="status" className="text-sm text-[#F9C6AB]">
+          {t("Thank you. Your inquiry has been received.")}
+        </p>
       )}
       {status === "error" && (
-        <p role="alert" className="text-sm text-red-300">{t(errorMessage)}</p>
+        <p role="alert" className="text-sm text-[#F9C6AB]">
+          {t(errorMessage)}
+        </p>
       )}
     </form>
   );

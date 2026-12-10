@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
+import { CAPABILITY_CARD_THEMES } from "@/lib/editorial-cards";
 import { articles } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Blog",
   description: "Ideas, perspectives and updates on technology, software and applied research from Solensa Enterprise.",
+  alternates: { canonical: "/blog" },
 };
 
 export default function BlogPage() {
@@ -19,38 +21,63 @@ export default function BlogPage() {
         image="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=2200&q=85"
         imageAlt="Editorial writing and research publications workspace"
       />
-      <section className="bg-[#17171D] py-24 text-[#F5F2E9]">
+      <section className="bg-[#EAF4FB] py-24 text-[#162E3A]">
         <div className="container-main">
-          <div className="mb-12 flex flex-col gap-5 border-b border-white/15 pb-8 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-12 flex flex-col gap-5 border-b border-[#162E3A]/15 pb-8 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow mb-4 text-[#C59DFF]">Latest articles</p>
+              <p className="eyebrow mb-4 text-[#B94B2B]">Latest articles</p>
               <h2 className="font-serif text-4xl sm:text-5xl">From the Solensa team</h2>
             </div>
-            <p className="max-w-md text-sm leading-7 text-white/55">
+            <p className="max-w-md text-sm leading-7 text-[#162E3A]/72">
               Explore our latest thinking across engineering, business and applied technology.
             </p>
           </div>
-          <div className="grid gap-px bg-white/10 md:grid-cols-2 lg:grid-cols-3">
-            {articles.map((article) => (
-              <Link
-                key={article.slug}
-                href={`/blog/${article.slug}`}
-                className="group flex min-h-[420px] flex-col bg-[#17171D] p-8 transition hover:bg-[#5424BB]"
-              >
-                <div className="flex items-center justify-between gap-4 text-xs">
-                  <span className="text-[#C59DFF]">{article.category}</span>
-                  <span className="text-white/45">{article.date}</span>
-                </div>
-                <h3 className="mt-20 font-serif text-4xl leading-tight">{article.title}</h3>
-                <p className="mt-5 text-sm leading-7 text-white/60">{article.excerpt}</p>
-                <div className="mt-auto flex justify-between border-t border-white/10 pt-5 text-xs text-white/45">
-                  <span>{article.read}</span>
-                  <span className="inline-flex items-center gap-2 text-[#C59DFF]">
-                    Read article <ArrowUpRight size={16} />
-                  </span>
-                </div>
-              </Link>
-            ))}
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {articles.map((article, index) => {
+              const theme = CAPABILITY_CARD_THEMES[index % CAPABILITY_CARD_THEMES.length];
+              return (
+                <Link
+                  key={article.slug}
+                  href={`/blog/${article.slug}`}
+                  style={{ backgroundColor: theme.frontBg, color: theme.frontInk }}
+                  className="editorial-card-shadow group flex min-h-[400px] flex-col justify-between rounded-xl border border-[#162E3A]/8 p-8 hover:-translate-y-1.5"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-4 text-xs">
+                      <span className="font-semibold" style={{ color: theme.frontAccent }}>
+                        {article.category}
+                      </span>
+                      <span style={{ color: theme.frontMuted }}>{article.date}</span>
+                    </div>
+                    <h3 className="mt-14 font-serif text-3xl leading-tight sm:text-4xl">
+                      {article.title}
+                    </h3>
+                    <p className="mt-5 text-sm leading-7" style={{ color: theme.frontMuted }}>
+                      {article.excerpt}
+                    </p>
+                  </div>
+                  <div className="mt-8">
+                    <div className="h-px w-full" style={{ backgroundColor: theme.frontDivider }} />
+                    <div
+                      className="mt-5 flex justify-between text-xs"
+                      style={{ color: theme.frontMuted }}
+                    >
+                      <span>{article.read}</span>
+                      <span
+                        className="inline-flex items-center gap-2 font-semibold"
+                        style={{ color: theme.frontAccent }}
+                      >
+                        Read article{" "}
+                        <ArrowUpRight
+                          size={16}
+                          className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

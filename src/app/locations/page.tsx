@@ -3,11 +3,13 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { MarketLink } from "@/components/market-provider";
+import { CAPABILITY_CARD_THEMES } from "@/lib/editorial-cards";
 import { markets } from "@/lib/international";
 
 export const metadata: Metadata = {
   title: "Markets",
   description: "Explore the countries and regions where Solensa Enterprise focuses its international work.",
+  alternates: { canonical: "/locations" },
 };
 
 export default function LocationsPage() {
@@ -20,44 +22,57 @@ export default function LocationsPage() {
         image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=85"
         imageAlt="Modern city architecture representing international markets"
       />
-      <section className="bg-[#17171D] py-24 text-[#F5F2E9]">
+      <section className="bg-[#EAF4FB] py-24 text-[#162E3A]">
         <div className="container-main">
           <div className="mb-12 max-w-3xl">
-            <p className="eyebrow mb-4 text-[#C59DFF]">Countries &amp; regions</p>
+            <p className="eyebrow mb-4 text-[#B94B2B]">Countries &amp; regions</p>
             <h2 className="font-serif text-4xl sm:text-5xl">Where we focus</h2>
           </div>
-          <div className="grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-            {markets.map((market, index) => (
-              <MarketLink
-                key={market.slug}
-                market={market}
-                className="block min-h-36 bg-[#17171D] p-8 transition hover:bg-[#5424BB]"
-              >
-                <span className="text-xs tracking-[.16em] text-[#C59DFF]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-8 font-serif text-3xl">{market.name}</h3>
-                <span className="mt-4 block text-xs text-white/55">
-                  {market.availabilityCategory === "full-commercial"
-                    ? "Full commercial services"
-                    : "Standard international services"}
-                </span>
-              </MarketLink>
-            ))}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {markets.map((market, index) => {
+              const theme = CAPABILITY_CARD_THEMES[index % CAPABILITY_CARD_THEMES.length];
+              return (
+                <MarketLink
+                  key={market.slug}
+                  market={market}
+                  style={{ backgroundColor: theme.frontBg, color: theme.frontInk }}
+                  className="editorial-card-shadow group flex min-h-44 flex-col justify-between rounded-xl border border-[#162E3A]/8 p-8 hover:-translate-y-1.5"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold tracking-[.16em]" style={{ color: theme.frontAccent }}>
+                      {String(index + 1).padStart(2, "0")} · {market.isoCode}
+                    </span>
+                    <ArrowUpRight
+                      size={16}
+                      style={{ color: theme.frontAccent }}
+                      className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </div>
+                  <div className="mt-6">
+                    <h3 className="font-serif text-3xl">{market.name}</h3>
+                    <span className="mt-3 block text-xs" style={{ color: theme.frontMuted }}>
+                      {market.availabilityCategory === "full-commercial"
+                        ? "Full commercial services"
+                        : "Standard international services"}
+                    </span>
+                  </div>
+                </MarketLink>
+              );
+            })}
           </div>
         </div>
       </section>
-      <section className="bg-[#EDE4FF] py-20">
+      <section className="bg-[#FDECE2] py-20">
         <div className="container-main flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="eyebrow mb-4 text-[#6D42B8]">Work with us</p>
-            <h2 className="display max-w-3xl text-5xl text-[#17171D]">
+            <p className="eyebrow mb-4 text-[#B94B2B]">Work with us</p>
+            <h2 className="display max-w-3xl text-5xl text-[#162E3A]">
               Have an opportunity in one of these markets?
             </h2>
           </div>
           <Link
             href="/contact"
-            className="inline-flex shrink-0 items-center gap-8 border border-[#17171D]/35 px-7 py-5 text-sm text-[#17171D] transition hover:bg-[#17171D] hover:text-[#F7F5EF]"
+            className="inline-flex shrink-0 items-center gap-8 rounded-xl bg-[#162E3A] px-7 py-5 text-sm font-semibold text-[#FBF7F3] transition hover:bg-[#B94B2B]"
           >
             Contact Solensa <ArrowUpRight size={17} />
           </Link>

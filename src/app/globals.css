@@ -1,14 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f5ef;
-  --foreground: #252722;
-  --olive: #5424BB;
-  --forest: #17171D;
-  --beige: #EDE4FF;
-  --ivory: #f7f5ef;
-  --charcoal: #252722;
-  --gold: #6D42B8;
+  --background: #fbf7f3;
+  --foreground: #162e3a;
+  --ink: #162e3a;
+  --ink-deep: #10232d;
+  --peach: #f9c6ab;
+  --peach-soft: #fdece2;
+  --terracotta: #ec8866;
+  --terracotta-deep: #b94b2b;
+  --ice: #eaf4fb;
+  --cream: #fff9f4;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 }
 
 @theme inline {
@@ -18,21 +22,188 @@
   --font-serif: var(--font-serif);
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), sans-serif;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
-* { box-sizing: border-box; }
-::selection { background: #6D42B8; color: #fff; }
-.nav-link { font-size: 12px; font-weight: 600; letter-spacing: .02em; opacity: .86; transition: opacity .2s; }
-.nav-link:hover { opacity: 1; }
-.footer-title { margin-bottom: 1.5rem; color: #c59dff; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-.footer-link { display: block; margin-top: .8rem; color: rgba(255,255,255,.58); font-size: 13px; transition: color .2s; }
-.footer-link:hover { color: #f5f2e9; }
-.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-.display { font-family: var(--font-serif), serif; font-weight: 500; line-height: .92; letter-spacing: -.035em; }
-.container-main { margin-inline: auto; max-width: 1440px; padding-inline: 24px; }
-@media (min-width: 1024px) { .container-main { padding-inline: 48px; } }
-.image-cover { height: 100%; width: 100%; object-fit: cover; }
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #ec8866;
+  color: #10232d;
+}
+
+.nav-link {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.86;
+  transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1), color 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover {
+  opacity: 1;
+  color: #f4a588;
+}
+
+.footer-title {
+  margin-bottom: 1.5rem;
+  color: #f4a588;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.footer-link {
+  display: block;
+  margin-top: 0.8rem;
+  color: rgba(251, 247, 243, 0.68);
+  font-size: 13px;
+  transition: color 400ms cubic-bezier(0.22, 1, 0.36, 1), transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-link:hover {
+  color: #fbf7f3;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.container-main {
+  margin-inline: auto;
+  max-width: 1440px;
+  padding-inline: 24px;
+}
+
+@media (min-width: 1024px) {
+  .container-main {
+    padding-inline: 48px;
+  }
+}
+
+.image-cover {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Editorial card surface shadows & smooth slow transitions */
+.editorial-card-shadow {
+  box-shadow:
+    0 14px 34px -12px rgba(22, 46, 58, 0.16),
+    0 6px 14px -4px rgba(22, 46, 58, 0.08);
+  transition:
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-card-shadow:hover,
+.editorial-card-shadow:focus-within {
+  box-shadow:
+    0 24px 48px -12px rgba(22, 46, 58, 0.24),
+    0 10px 22px -6px rgba(22, 46, 58, 0.12);
+}
+
+/* 3D Flip capability card — slow, smooth editorial turn */
+.capability-flip-scene {
+  perspective: 1600px;
+}
+
+.capability-flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition:
+    transform 980ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.capability-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 16px 36px -12px rgba(22, 46, 58, 0.18),
+    0 6px 14px -4px rgba(22, 46, 58, 0.09);
+  transition: box-shadow 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.capability-flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .capability-flip-scene:hover .capability-flip-card {
+    transform: rotateY(180deg) translateY(-4px);
+  }
+  .capability-flip-scene:hover .capability-flip-face {
+    box-shadow:
+      0 26px 52px -14px rgba(22, 46, 58, 0.26),
+      0 12px 24px -6px rgba(22, 46, 58, 0.14);
+  }
+}
+
+.capability-flip-scene:focus-within .capability-flip-card,
+.capability-flip-scene[data-flipped="true"] .capability-flip-card {
+  transform: rotateY(180deg) translateY(-4px);
+}
+
+.capability-flip-scene:focus-within .capability-flip-face,
+.capability-flip-scene[data-flipped="true"] .capability-flip-face {
+  box-shadow:
+    0 26px 52px -14px rgba(22, 46, 58, 0.26),
+    0 12px 24px -6px rgba(22, 46, 58, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .editorial-card-shadow,
+  .capability-flip-card,
+  .capability-flip-face,
+  .nav-link,
+  .footer-link {
+    transition-duration: 0.01ms !important;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .capability-flip-scene:hover .capability-flip-card {
+      transform: none;
+    }
+  }
+  .capability-flip-scene:focus-within .capability-flip-card,
+  .capability-flip-scene[data-flipped="true"] .capability-flip-card {
+    transform: none;
+  }
+  .capability-flip-scene:hover .capability-flip-back,
+  .capability-flip-scene:focus-within .capability-flip-back,
+  .capability-flip-scene[data-flipped="true"] .capability-flip-back {
+    transform: none;
+    z-index: 2;
+  }
+}

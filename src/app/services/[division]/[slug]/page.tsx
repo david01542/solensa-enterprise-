@@ -8,7 +8,10 @@ import { getAvailableServiceIds } from "@/lib/international";
 type Props = { params: Promise<{ division: string; slug: string }> };
 
 export function generateStaticParams() {
-  return services.map((item) => ({ division: (item as typeof item & { divisionSlug: string }).divisionSlug, slug: item.slug }));
+  return services.map((item) => ({
+    division: (item as typeof item & { divisionSlug: string }).divisionSlug,
+    slug: item.slug,
+  }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -25,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           "custom implementation",
           "business process optimization",
         ],
-        alternates: { canonical: `/en/services/${division}/${slug}` },
+        alternates: { canonical: `/services/${division}/${slug}` },
         robots: { index: true, follow: true },
       }
     : { title: "Service" };
@@ -36,7 +39,7 @@ export default async function ServicePage({ params }: Props) {
   const item = services.find((service) => service.divisionSlug === division && service.slug === slug);
   if (!item) notFound();
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#17171D]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#10232D]" />}>
       <AvailableServicePage item={item} division={division} slug={slug} />
     </Suspense>
   );
@@ -55,10 +58,11 @@ async function AvailableServicePage({
   const availableServiceIds = getAvailableServiceIds(selectedMarket);
   if (!availableServiceIds.includes(slug)) notFound();
   const related = services
-    .filter((service) =>
-      service.divisionSlug === division &&
-      service.slug !== slug &&
-      availableServiceIds.includes(service.slug),
+    .filter(
+      (service) =>
+        service.divisionSlug === division &&
+        service.slug !== slug &&
+        availableServiceIds.includes(service.slug),
     )
     .slice(0, 3);
   return <ServiceTemplate item={item} related={related} />;
