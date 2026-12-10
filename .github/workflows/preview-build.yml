@@ -23,6 +23,7 @@ jobs:
       - name: Verify lint, types, and security tests
         run: |
           npm run lint
+          npx next typegen
           npx tsc --noEmit
           npm test
 

@@ -24,6 +24,7 @@ jobs:
         run: |
           git diff --check
           npm run lint
+          npx next typegen
           npx tsc --noEmit
           npm test
 
