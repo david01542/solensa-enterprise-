@@ -1,18 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { callPublicFunction } from "@/lib/api-client";
 
+const emptySubscribe = () => () => {};
+const getClientToken = () => new URLSearchParams(window.location.search).get("token")?.trim() || "";
+const getServerToken = () => "";
+
 export default function UnsubscribePage() {
-  const [token, setToken] = useState("");
+  const token = useSyncExternalStore(emptySubscribe, getClientToken, getServerToken);
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    setToken(params.get("token")?.trim() || "");
-  }, []);
 
   async function handleConfirm() {
     if (!token || status === "submitting") return;

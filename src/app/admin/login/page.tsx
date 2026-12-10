@@ -22,32 +22,35 @@ export default function AdminLoginPage() {
     }
 
     setLoading(true);
-    const { data, error: signInError } = await supabase.auth.signInWithPassword({
-      email: email.trim().toLowerCase(),
-      password,
-    });
+    try {
+      const { data, error: signInError } = await supabase.auth.signInWithPassword({
+        email: email.trim().toLowerCase(),
+        password,
+      });
 
-    if (signInError || !data.user) {
+      if (signInError || !data.user) {
+        setError(signInError?.message || "Invalid administrator credentials.");
+        return;
+      }
+
+      const { data: profile, error: profileError } = await supabase
+        .from("admin_profiles")
+        .select("id, is_active")
+        .eq("id", data.user.id)
+        .maybeSingle();
+
+      if (profileError || !profile || !profile.is_active) {
+        await supabase.auth.signOut();
+        setError("Your account does not have an active administrator profile.");
+        return;
+      }
+
+      router.push("/admin/");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not complete sign in.");
+    } finally {
       setLoading(false);
-      setError(signInError?.message || "Invalid administrator credentials.");
-      return;
     }
-
-    const { data: profile, error: profileError } = await supabase
-      .from("admin_profiles")
-      .select("id, is_active")
-      .eq("id", data.user.id)
-      .maybeSingle();
-
-    if (profileError || !profile || !profile.is_active) {
-      await supabase.auth.signOut();
-      setLoading(false);
-      setError("Your account does not have an active administrator profile.");
-      return;
-    }
-
-    setLoading(false);
-    router.push("/admin");
   }
 
   return (
