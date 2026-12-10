@@ -1,0 +1,35 @@
+name: Build Static Preview Artifact (Root Domain Safe)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  preview-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static preview bundle
+        env:
+          SOLENSA_ROOT_BUILD: "true"
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.PREVIEW_SITE_URL }}
+        run: npm run build
+
+      - name: Upload preview ./out artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: solensa-static-preview
+          path: ./out
