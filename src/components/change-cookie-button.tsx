@@ -8,7 +8,7 @@ export function ChangeCookieButton() {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event("solensa-cookie-preferences"))}
-      className="rounded-xl bg-[#162E3A] px-6 py-4 text-sm font-semibold text-[#FBF7F3] transition hover:bg-[#B94B2B]"
+      className="rounded-xl bg-[var(--solensa-obsidian)] px-6 py-4 text-sm font-semibold text-[var(--solensa-white)] transition hover:bg-[var(--solensa-gunmetal)]"
     >
       {t("Change Cookie Preferences")}
     </button>

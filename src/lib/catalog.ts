@@ -1,4 +1,4 @@
-import { serviceCategories, slugifyService } from "@/lib/international";
+import { serviceCategories, slugifyService, standardCategoryIds } from "@/lib/international";
 
 export type CatalogItem = {
   slug: string;
@@ -11,33 +11,22 @@ export type CatalogItem = {
   capabilities: string[];
   technologies: string[];
   industries: string[];
-  image: string;
 };
 
-const images = [
-  "photo-1516321318423-f06f85e504b3",
-  "photo-1454165804606-c3d57bc86b40",
-  "photo-1460925895917-afdab827c52f",
-  "photo-1498050108023-c5249f4df085",
-  "photo-1551288049-bebda4e38f71",
-  "photo-1677442136019-21780ecad995",
-  "photo-1555255707-c07966088b7b",
-  "photo-1497366754035-f200968a6e72",
-  "photo-1581091226825-a6a2a5aee158",
-  "photo-1532094349884-543bc11b234d",
-];
-
-function makeServices(division: string, divisionSlug: string, names: string[], start: number): CatalogItem[] {
-  return names.map((title, index) => {
+function makeServices(division: string, divisionSlug: string, names: string[]): CatalogItem[] {
+  return names.map((title) => {
     const slug = slugifyService(title);
-    const description = `${title} solutions designed by Solensa Enterprise combine requirements discovery, engineering expertise and secure implementation to support efficient, scalable and maintainable operations.`;
-    const problem = `Organizations need ${title.toLowerCase()} solutions that fit existing systems, operational workflows, data requirements and long-term technology strategy. Our structured delivery approach helps teams define priorities, reduce implementation risk and plan for measurable outcomes.`;
+    const isErp = slug === "enterprise-resource-planning-erp-systems";
+    const description = isErp
+      ? "Connect finance, inventory and operations with an ERP system shaped around your workflows."
+      : `${title} aligned with your workflows, systems and business goals.`;
+    const problem = `Teams need ${title.toLowerCase()} that fit their workflows and systems. We define requirements and map a practical delivery path.`;
     return {
       slug,
       divisionSlug,
       title,
       division,
-      headline: `${title} for Modern, Complex Operations`,
+      headline: isErp ? "ERP Systems" : title,
       description,
       problem,
       capabilities: [
@@ -48,16 +37,23 @@ function makeServices(division: string, divisionSlug: string, names: string[], s
       ],
       technologies: ["Enterprise architecture", "Cloud platforms", "Data systems", "Automation", "Secure integrations"],
       industries: ["Professional services", "Financial services", "Healthcare", "Education", "Retail"],
-      image: `https://images.unsplash.com/${images[(start + index) % images.length]}?auto=format&fit=crop&w=1800&q=85`,
     };
   });
 }
 
 export const services: CatalogItem[] = [
-  ...serviceCategories.flatMap((category, index) =>
-    makeServices(category.title, category.slug, category.services.map((item) => item.title), index * 3),
+  ...serviceCategories.flatMap((category) =>
+    makeServices(category.title, category.slug, category.services.map((item) => item.title)),
   ),
 ];
+
+export function canonicalServicePath(item: CatalogItem): string {
+  const matching = services.filter((candidate) => candidate.slug === item.slug);
+  const canonical = matching.find((candidate) =>
+    standardCategoryIds.some((categoryId) => categoryId === candidate.divisionSlug),
+  ) ?? matching[0] ?? item;
+  return `/services/${canonical.divisionSlug}/${canonical.slug}`;
+}
 
 export const industries = [] as const;
 

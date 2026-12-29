@@ -1,0 +1,114 @@
+/* Solensa hero — silver on graphite. All rules are scoped to .hero so they are safe to drop into an existing site. */
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/solensa-hero-assets-v2/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(/solensa-hero-assets-v2/fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(/solensa-hero-assets-v2/fonts/inter-latin-600-normal.woff2) format('woff2')}
+
+.hero{--pad:clamp(20px,5vw,72px);position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#060708;color:#eef1f5;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.hero *{box-sizing:border-box}
+.hero .sv__stage{position:absolute;inset:0;touch-action:pan-y;cursor:default}
+.hero .sv__stage.is-grab{cursor:grabbing}
+.hero .sv__canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* a soft shade under the nav keeps the links readable over the wires */
+.hero:before{content:"";position:absolute;left:0;right:0;top:0;height:120px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,7,8,.78),rgba(6,7,8,0))}
+/* layers above the canvas never block the cursor (only links/buttons do) */
+.hero__nav,.hero__copy,.hero__hint,.hero__scroll{position:absolute;z-index:2;pointer-events:none}
+.hero__nav a,.hero__copy .btn,.hero__scroll{pointer-events:auto}
+
+/* ---------- nav ---------- */
+.hero__nav{top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) var(--pad) 0}
+.hero__logo{display:inline-flex;align-items:center;gap:11px;color:#eef1f5;text-decoration:none;font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:13px}
+.hero__mark{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#c9d0d8 28%,#5d6670 62%,#1b1f24 100%);box-shadow:0 0 0 1px rgba(220,230,240,.25),0 0 14px rgba(200,215,235,.25)}
+.hero__links{display:flex;align-items:center;gap:6px}
+.hero__links a{color:#aab2bb;text-decoration:none;font-size:14px;letter-spacing:.01em;padding:9px 14px;border-radius:999px;transition:color .25s,background .25s}
+.hero__links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.hero__links .hero__pill{margin-left:10px;color:#eef1f5;border:1px solid rgba(220,230,240,.22);background:rgba(255,255,255,.04);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero__links .hero__pill:hover{border-color:rgba(240,246,255,.5);background:rgba(255,255,255,.1)}
+
+/* ---------- copy ---------- */
+.hero__copy{left:var(--pad);top:50%;transform:translateY(-50%);max-width:min(820px,54vw)}
+.hero__eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#a0a9b3}
+.hero__eyebrow:before{content:"";width:38px;height:1px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}
+.hero__eyebrow i{width:3px;height:3px;border-radius:50%;background:#6f7983}
+.hero h1{margin:22px 0 24px;font-weight:500;font-size:clamp(36px,4.4vw,72px);line-height:1;letter-spacing:-.045em}
+.hero h1 .ln{display:block;white-space:nowrap;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}   /* each line is a mask the text rises through */
+.hero h1 .ln>span{display:block;background:linear-gradient(180deg,#fff 15%,#b3bbc4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .ln:nth-child(2)>span{background:linear-gradient(180deg,#d4dae1 10%,#7f8892 100%);-webkit-background-clip:text;background-clip:text}
+.hero p{margin:0 0 34px;max-width:450px;font-size:clamp(15px,1.15vw,17px);line-height:1.65;color:#a7afb9}
+.hero__cta{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ---------- buttons: magnetic (JS sets --mx/--my), keyboard focusable ---------- */
+.btn{--mx:0px;--my:0px;display:inline-flex;align-items:center;gap:10px;font:500 14px/1 'Inter',sans-serif;letter-spacing:.01em;text-decoration:none;padding:16px 26px;border-radius:999px;border:1px solid rgba(220,230,240,.2);background:rgba(255,255,255,.05);color:#eef1f5;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transform:translate3d(var(--mx),var(--my),0);transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s,box-shadow .3s}
+.btn svg{width:15px;height:15px;transition:transform .3s}
+.btn:hover{background:rgba(255,255,255,.1);border-color:rgba(240,246,255,.4)}
+.btn:hover svg{transform:translateX(3px)}
+.btn--p{background:linear-gradient(180deg,#fff,#c3cad2);color:#0a0b0d;border-color:transparent;box-shadow:0 0 0 0 rgba(255,255,255,0)}
+.btn--p:hover{background:linear-gradient(180deg,#fff,#d3d9e0);box-shadow:0 8px 30px -8px rgba(220,232,255,.45)}
+.hero a:focus-visible,.hero .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* ---------- scroll cue + hint ---------- */
+.hero__scroll{left:var(--pad);bottom:calc(26px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:14px;font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#8d97a1;text-decoration:none}
+.hero__scroll i{position:relative;width:1px;height:42px;background:rgba(255,255,255,.14);overflow:hidden}
+.hero__scroll i:after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);animation:hero-scroll 2.2s cubic-bezier(.6,0,.2,1) infinite}
+.hero__scroll:hover{color:#fff}
+@keyframes hero-scroll{0%{top:-50%}70%,100%{top:100%}}
+.hero__hint{right:var(--pad);bottom:calc(30px + env(safe-area-inset-bottom,0px));font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#848e98}
+
+/* ---------- reveal: text stays hidden until the 3D intro says go (JS adds .is-go at ~3.75 s).
+   .is-armed is in the HTML so there is no flash before JS runs; the WebGL fallback and <noscript> remove/override it. ---------- */
+.hero.is-armed:not(.is-go) .rv{opacity:0}
+.hero.is-armed:not(.is-go) .hero__eyebrow.rv,.hero.is-armed:not(.is-go) .hero__cta.rv,.hero.is-armed:not(.is-go) p.rv,.hero.is-armed:not(.is-go) .hero__scroll.rv,.hero.is-armed:not(.is-go) .hero__hint.rv{transform:translateY(16px)}
+.hero.is-armed:not(.is-go) h1 .rv{transform:translateY(105%);opacity:1}          /* lines rise through their mask */
+.hero.is-armed:not(.is-go) .hero__nav{opacity:0}
+.hero.is-go .rv{transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.hero.is-go .hero__nav{transition:opacity 1s ease}
+
+/* ---------- tablet / phone: sphere on top, text below (JS toggles .is-stacked for narrow or portrait screens) ---------- */
+.hero.is-stacked .hero__copy{top:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:none;left:var(--pad);right:var(--pad);max-width:none}
+.hero.is-stacked h1{font-size:clamp(30px,8vw,62px);margin:16px 0 16px}
+.hero.is-stacked p{font-size:15px;margin-bottom:24px;max-width:520px}
+.hero.is-stacked .hero__hint{display:none}
+.hero.is-stacked .hero__scroll{left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.hero.is-stacked .hero__scroll span{display:none}
+.hero.is-stacked .hero__scroll i{height:34px}
+.hero.is-stacked .hero__links a:not(.hero__pill){display:none}
+@media(max-width:420px){.hero .btn{padding:15px 22px}.hero__cta{gap:10px}}
+@media(max-height:640px){.hero.is-stacked .hero__scroll{display:none}.hero.is-stacked .hero__copy{bottom:20px}}
+
+/* ---------- reduced motion: a static, finished frame; everything readable at once ---------- */
+@media(prefers-reduced-motion:reduce){
+  .hero .rv,.hero .hero__nav{opacity:1!important;transform:none!important;transition:none!important}
+  .hero__scroll i:after{animation:none;top:0}
+  .btn{transition:none}
+}
+
+/* The compact logo grows from the viewport centre; hero copy moves as one unit. */
+.home-hero.hero .home-hero-copy.hero__copy { translate: 0 -46px; }
+
+/* Solensa homepage integration: retain its copy and layout over the v2 canvas. */
+.home-hero.hero{height:auto;min-height:100svh;isolation:isolate;background:#050708}
+.home-hero.hero:before{display:none}
+.home-hero.hero .home-hero-layout{position:relative;z-index:2;box-sizing:border-box}
+.home-hero.hero .home-hero-copy{position:relative;z-index:2;pointer-events:auto}
+.home-hero.hero .home-hero-copy.hero__copy{position:relative;top:auto;right:auto;bottom:auto;left:auto;transform:none;max-width:1120px;margin-block:auto 0}
+.home-hero.hero .home-hero-sphere{z-index:0;pointer-events:auto}
+.home-hero-sphere .hero__nav,.home-hero-sphere .hero__copy,.home-hero-sphere .hero__hint,.home-hero-sphere .hero__scroll{display:none!important}
+.home-hero.hero .sv__stage{z-index:0;background:transparent}
+.home-hero.hero .sv__canvas{z-index:0;mix-blend-mode:normal;opacity:1}
+.home-hero.hero .home-hero-proof{position:relative;z-index:2}
+.home-hero.hero .home-hero-eyebrow{--d:.78s}
+.home-hero.hero.is-go .rv{transition:opacity .68s cubic-bezier(.22,1,.36,1) var(--d,0s),transform .82s cubic-bezier(.22,1,.36,1) var(--d,0s)}
+.home-hero.hero .home-hero-title-line:nth-child(1)>.rv{--d:.12s}
+.home-hero.hero .home-hero-title-line:nth-child(2)>.rv{--d:.24s}
+.home-hero.hero .home-hero-lead{--d:.42s}
+.home-hero.hero .home-hero-actions{--d:.58s}
+.home-hero.hero h1 .ln>span{background:linear-gradient(180deg,#fff 12%,#d5dce1 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.home-hero.hero.is-armed:not(.is-go) .home-hero-copy .rv { opacity: 0; transform: translate3d(0,16px,0); }
+.home-hero.hero.is-armed:not(.is-go) .home-hero-copy h1 .rv { transform: translate3d(0,105%,0); }
+.home-hero.hero .home-hero-eyebrow { --d: 0s; }
+.home-hero.hero .home-hero-copy.hero__copy { translate: 0 -46px; }
+.site-header,.site-header[data-compact="true"] { left: 50%; right: auto; transform: translateX(-50%); transform-origin: center center; }
+body:has(.home-hero-sphere[data-intro-state="forming"]) .site-header { left: 50%; right: auto; transform: translateX(-50%); transition-duration: 640ms; }
+body:has(.home-hero-sphere[data-intro-state="forming"]) .site-header-inner,
+body:has(.home-hero-sphere[data-intro-state="forming"]) .site-header .site-logo { transition-duration: 640ms; }

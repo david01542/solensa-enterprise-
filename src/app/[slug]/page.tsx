@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
+import { SilverImageFrame } from "@/components/silver-image-frame";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -141,31 +141,7 @@ const pages: Record<string, { title: string; eyebrow: string; intro: string; sec
   },
 };
 
-const heroImages: Record<string, { src: string; alt: string }> = {
-  "career-opportunities": { src: "photo-1581091226825-a6a2a5aee158", alt: "Technology research workspace" },
-  "technology-collaboration": { src: "photo-1498050108023-c5249f4df085", alt: "Software and technology collaboration workspace" },
-  "research-collaboration": { src: "photo-1532094349884-543bc11b234d", alt: "Applied research laboratory" },
-  "our-story": { src: "photo-1497366754035-f200968a6e72", alt: "Professional collaboration environment" },
-  "corporate-overview": { src: "photo-1518770660439-4636190af475", alt: "Technology components and systems" },
-  "corporate-philosophy": { src: "photo-1565043589221-1a6fd9ae45c7", alt: "Advanced engineering environment" },
-  "leadership-governance": { src: "photo-1497366216548-37526070297c", alt: "Corporate leadership environment" },
-  "our-vision": { src: "photo-1487958449943-2429e8be8625", alt: "Contemporary architecture representing long-term vision" },
-  "mission-values": { src: "photo-1581091226825-a6a2a5aee158", alt: "Engineering work supporting technology development" },
-  "corporate-strategy": { src: "photo-1497366811353-6870744d04b2", alt: "Planning environment for corporate strategy" },
-  "our-approach": { src: "photo-1498050108023-c5249f4df085", alt: "Software and project development workspace" },
-  "innovation-philosophy": { src: "photo-1555255707-c07966088b7b", alt: "Artificial intelligence research environment" },
-  "research-philosophy": { src: "photo-1532094349884-543bc11b234b", alt: "Research equipment in a laboratory" },
-  "global-presence": { src: "photo-1486406146926-c627a92ad1ab", alt: "International business architecture" },
-  partnerships: { src: "photo-1497366754035-f200968a6e72", alt: "Professional collaboration environment" },
-  "submit-proposal": { src: "photo-1450101499163-c8848c66ca85", alt: "Business proposal and planning documents" },
-  "request-consultation": { src: "photo-1497366811353-6870744d04b2", alt: "Consultation and project planning space" },
-  "company-news": { src: "photo-1497366754035-f200968a6e72", alt: "Solensa Enterprise newsroom environment" },
-  "press-media": { src: "photo-1495020689067-958852a7765e", alt: "Press and publication workspace" },
-  faq: { src: "photo-1518770660439-4636190af475", alt: "Technology components and systems" },
-  sitemap: { src: "photo-1486406146926-c627a92ad1ab", alt: "Structured corporate architecture" },
-};
-
-const cardTints = ["#FFF9F4", "#FDECE2", "#DCF0FA", "#E1F0EC", "#F6ECE1", "#FCE8DD"];
+const cardTints = ["var(--solensa-ice-silver)", "var(--solensa-ice-silver)", "var(--solensa-ice-silver)", "var(--solensa-ice-silver)", "var(--solensa-ice-silver)", "var(--solensa-ice-silver)"];
 
 export function generateStaticParams() {
   return Object.keys(pages).map((slug) => ({ slug }));
@@ -183,46 +159,31 @@ export default async function CorporateAndUtilityPage({ params }: Props) {
   const { slug } = await params;
   const page = pages[slug];
   if (!page) return notFound();
-  const hero = heroImages[slug] ?? {
-    src: "photo-1486406146926-c627a92ad1ab",
-    alt: "Solensa Enterprise corporate environment",
-  };
-
   return (
     <>
-      <section className="relative min-h-[540px] overflow-hidden bg-[#10232D] text-[#FBF7F3]">
-        <Image
-          fill
-          priority
-          src={`https://images.unsplash.com/${hero.src}?auto=format&fit=crop&w=2200&q=85`}
-          alt={hero.alt}
-          sizes="100vw"
-          className="object-cover opacity-28"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_84%_22%,rgba(236,136,102,0.2),transparent_48%),linear-gradient(90deg,rgba(16,35,45,0.95),rgba(16,35,45,0.52))]"
-        />
-        <div className="container-main relative flex min-h-[540px] items-end pb-16 pt-36">
-          <div className="max-w-5xl">
-            <p className="eyebrow mb-6 text-[#F4A588]">{page.eyebrow}</p>
-            <h1 className="display text-5xl sm:text-7xl lg:text-8xl">{page.title}</h1>
-            <p className="mt-8 max-w-2xl text-lg leading-8 text-[#FBF7F3]/75">{page.intro}</p>
+      <section className="editorial-page-hero relative overflow-hidden bg-[var(--solensa-obsidian)] text-[var(--solensa-white)]">
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,transparent_49.95%,rgba(229,233,236,.055)_50%,transparent_50.05%)]" />
+        <div className="container-main editorial-page-hero-inner relative">
+          <div className="editorial-page-hero-copy">
+            <p className="eyebrow text-[var(--solensa-platinum)]">{page.eyebrow}</p>
+            <h1 className="type-page-title">{page.title}</h1>
+            <p className="editorial-page-hero-description">{page.intro}</p>
           </div>
+          <SilverImageFrame src="/images/solensa/showcase/silver-wire-mesh.webp" alt={`Silver engineering visual for ${page.title}`} caption={`Solensa / ${page.eyebrow}`} />
         </div>
       </section>
 
-      <section className="bg-[#FBF7F3] py-24">
+      <section className="bg-[var(--solensa-white)] py-24">
         <div className="container-main">
           {slug === "faq" ? (
-            <div className="max-w-4xl divide-y divide-[#162E3A]/15">
+            <div className="max-w-4xl divide-y divide-[var(--solensa-obsidian)]/15">
               {page.sections.map((q) => (
                 <details key={q} className="group py-7">
-                  <summary className="cursor-pointer list-none font-serif text-3xl text-[#162E3A]">
+                  <summary className="cursor-pointer list-none font-serif text-3xl text-[var(--solensa-obsidian)]">
                     {q}
-                    <span className="float-right text-[#B94B2B]">+</span>
+                    <span className="float-right text-[var(--solensa-gunmetal)]">+</span>
                   </summary>
-                  <p className="mt-5 max-w-2xl leading-8 text-[#162E3A]/72">
+                  <p className="mt-5 max-w-2xl leading-8 text-[var(--solensa-obsidian)]/72">
                     This capability is considered in relation to the applicable technical,
                     operational and organizational context. Contact Solensa Enterprise for a
                     focused conversation.
@@ -282,13 +243,13 @@ export default async function CorporateAndUtilityPage({ params }: Props) {
                 <div
                   key={column.heading}
                   style={{ backgroundColor: cardTints[index % cardTints.length] }}
-                  className="editorial-card-shadow rounded-xl border border-[#162E3A]/8 p-8"
+                  className="editorial-card-shadow rounded-xl border border-[var(--solensa-obsidian)]/8 p-8"
                 >
-                  <h2 className="font-serif text-2xl text-[#162E3A]">{column.heading}</h2>
+                  <h2 className="font-serif text-2xl text-[var(--solensa-obsidian)]">{column.heading}</h2>
                   <ul className="mt-4 space-y-2.5">
                     {column.links.map(([label, href]) => (
                       <li key={href}>
-                        <Link href={href} className="text-sm font-medium text-[#B94B2B] hover:underline">
+                        <Link href={href} className="text-sm font-medium text-[var(--solensa-gunmetal)] hover:underline">
                           {label}
                         </Link>
                       </li>
@@ -303,10 +264,10 @@ export default async function CorporateAndUtilityPage({ params }: Props) {
                 <div
                   key={section}
                   style={{ backgroundColor: cardTints[index % cardTints.length] }}
-                  className="editorial-card-shadow rounded-xl border border-[#162E3A]/8 p-8"
+                  className="editorial-card-shadow rounded-xl border border-[var(--solensa-obsidian)]/8 p-8"
                 >
-                  <span className="text-xs font-semibold text-[#B94B2B]">0{index + 1}</span>
-                  <h2 className="mt-8 font-serif text-3xl text-[#162E3A]">{section}</h2>
+                  <span className="text-xs font-semibold text-[var(--solensa-gunmetal)]">0{index + 1}</span>
+                  <h2 className="mt-8 font-serif text-3xl text-[var(--solensa-obsidian)]">{section}</h2>
                 </div>
               ))}
             </div>
@@ -314,12 +275,12 @@ export default async function CorporateAndUtilityPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="bg-[#162E3A] py-20 text-[#FBF7F3]">
+      <section className="bg-[var(--solensa-obsidian)] py-20 text-[var(--solensa-white)]">
         <div className="container-main flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <h2 className="display max-w-3xl text-5xl">Continue the conversation.</h2>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-8 rounded-xl border border-[#F4A588]/45 px-7 py-5 text-sm font-semibold text-[#F4A588] transition hover:bg-[#EC8866] hover:text-[#10232D]"
+            className="inline-flex items-center gap-8 rounded-xl border border-[var(--solensa-platinum)]/45 px-7 py-5 text-sm font-semibold text-[var(--solensa-platinum)] transition hover:bg-[var(--solensa-platinum)] hover:text-[var(--solensa-obsidian)]"
           >
             Contact Solensa <ArrowUpRight size={17} />
           </Link>

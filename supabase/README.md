@@ -17,5 +17,5 @@ Public signup must remain disabled in Supabase Auth (`enable_signup = false`).
 2. Insert their `auth.users.id` into `public.admin_profiles`:
    ```sql
    INSERT INTO public.admin_profiles (id, email, full_name, role, is_active)
-   VALUES ('<AUTH_USER_UUID>', 'davidryan01542@gmail.com', 'Solensa Administrator', 'super_admin', true);
+   VALUES ('<AUTH_USER_UUID>', 'admin@example.test', 'Solensa Administrator', 'super_admin', true);
    ```

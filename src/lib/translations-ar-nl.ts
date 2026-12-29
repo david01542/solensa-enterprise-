@@ -56,6 +56,7 @@ const entries: readonly (readonly [string, string, string])[] = [
   ["Solensa Enterprise home", "الصفحة الرئيسية لـ Solensa Enterprise", "Homepagina van Solensa Enterprise"],
   ["A technology and innovation group advancing digital transformation, intelligent systems and engineering solutions.", "مجموعة تقنية وابتكار تدفع عجلة التحول الرقمي والأنظمة الذكية والحلول الهندسية.", "Een technologie- en innovatiegroep die digitale transformatie, intelligente systemen en technische oplossingen vooruithelpt."],
   ["Start a conversation", "ابدأ حوارًا", "Ga met ons in gesprek"],
+  ["Let's talk", "لنتحدث", "Laten we praten"],
   ["Start a Conversation", "ابدأ حوارًا", "Ga met ons in gesprek"],
   ["Engineering Intelligence. Building What Comes Next.", "هندسة الذكاء. وبناء ما هو آتٍ.", "Intelligentie ontwikkelen. Bouwen aan wat volgt."],
   ["Engineering Intelligence.", "هندسة الذكاء.", "Intelligentie ontwikkelen."],

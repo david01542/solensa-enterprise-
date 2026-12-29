@@ -85,7 +85,7 @@ export function EditorialCapabilityCard({
       <Link
         href={href}
         style={{ backgroundColor: bg, color: ink }}
-        className="editorial-card-shadow group flex min-h-[320px] flex-col justify-between rounded-xl border border-[#162E3A]/8 p-8 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#162E3A]"
+        className="editorial-card-shadow group flex min-h-[320px] flex-col justify-between rounded-xl border border-[var(--solensa-obsidian)]/8 p-8 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--solensa-obsidian)]"
       >
         <div>
           <p className="eyebrow" style={{ color: accent }}>
@@ -127,7 +127,7 @@ export function EditorialCapabilityCard({
         {/* FRONT FACE: Index + Logo/Icon + Hook-up Line + Thin Divider + Card Name + Arrow */}
         <div
           style={{ backgroundColor: theme.frontBg, color: theme.frontInk }}
-          className="capability-flip-face absolute inset-0 flex flex-col justify-between rounded-xl border border-[#162E3A]/8 p-7 sm:p-8"
+          className="capability-flip-face absolute inset-0 flex flex-col justify-between rounded-xl border border-[var(--solensa-obsidian)]/8 p-7 sm:p-8"
         >
           <div className="flex items-center justify-between gap-4">
             <span
@@ -139,7 +139,7 @@ export function EditorialCapabilityCard({
             <span
               aria-hidden="true"
               className="inline-flex h-9 w-9 items-center justify-center rounded-lg"
-              style={{ color: theme.frontAccent, backgroundColor: "rgba(22, 46, 58, 0.04)" }}
+              style={{ color: theme.frontAccent, backgroundColor: "rgba(48, 55, 61, 0.06)" }}
             >
               <Icon size={20} strokeWidth={1.7} />
             </span>
@@ -171,7 +171,7 @@ export function EditorialCapabilityCard({
         {/* BACK FACE: Category label + Heading + Description + Technologies used + Explore link */}
         <div
           style={{ backgroundColor: theme.backBg, color: theme.backInk }}
-          className="capability-flip-face capability-flip-back absolute inset-0 flex flex-col justify-between rounded-xl border border-[#162E3A]/12 p-7 sm:p-8"
+          className="capability-flip-face capability-flip-back absolute inset-0 flex flex-col justify-between rounded-xl border border-[var(--solensa-obsidian)]/12 p-7 sm:p-8"
         >
           <div>
             <div className="flex items-center justify-between gap-3">

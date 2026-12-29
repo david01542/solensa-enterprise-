@@ -449,6 +449,7 @@ const staticCopy = {
   "From enterprise software and intelligent automation to artificial intelligence and applied research, Solensa Enterprise brings together multidisciplinary capabilities to address complex business and technological challenges.": ["Von Unternehmenssoftware und intelligenter Automatisierung bis hin zu künstlicher Intelligenz und angewandter Forschung vereint Solensa Enterprise vielfältige Kompetenzen, um komplexe geschäftliche und technologische Herausforderungen zu bewältigen.", "От корпоративного ПО и интеллектуальной автоматизации до искусственного интеллекта и прикладных исследований — Solensa Enterprise объединяет специалистов разных направлений для решения сложных бизнес- и технологических задач."],
   "Explore capabilities": ["Kompetenzen entdecken", "Изучить возможности"],
   "Start a Conversation": ["Ein Gespräch beginnen", "Начать диалог"],
+  "Let's talk": ["Sprechen wir", "Давайте поговорим"],
   "Have a Challenge Worth Solving?": ["Haben Sie eine Herausforderung, die es zu lösen gilt?", "Есть задача, которую стоит решить?"],
   "Let's explore how intelligent software, engineering and emerging technologies can help turn your ideas into practical solutions.": ["Lassen Sie uns erkunden, wie intelligente Software, Ingenieurtechnik und neue Technologien Ihre Ideen in praktische Lösungen verwandeln können.", "Давайте обсудим, как интеллектуальное ПО, инженерные разработки и новые технологии помогут воплотить ваши идеи в практические решения."],
   "Discuss Your Project": ["Ihr Projekt besprechen", "Обсудить ваш проект"],

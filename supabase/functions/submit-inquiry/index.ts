@@ -8,8 +8,8 @@ import {
   sha256Hex,
 } from "../_shared/crypto.ts";
 import {
-  getAdminNotificationEmail,
   isDomainVerifiedForVisitorEmail,
+  sendAdminNotificationEmail,
   sendResendEmail,
 } from "../_shared/email.ts";
 import { createServiceClient } from "../_shared/supabase.ts";
@@ -143,7 +143,6 @@ Deno.serve(async (request: Request) => {
   }
 
   // Send admin notification via Resend (never blocks or invalidates persisted DB row)
-  const adminEmail = getAdminNotificationEmail();
   const safeName = escapeHtml(data.name);
   const safeEmail = escapeHtml(data.email);
   const safeMessage = escapeHtml(data.message).replaceAll("\n", "<br />");
@@ -152,8 +151,7 @@ Deno.serve(async (request: Request) => {
       ? `Market: ${escapeHtml(data.country || "")} | Category: ${escapeHtml(data.category || "")} | Service: ${escapeHtml(data.service || "")}`
       : `Type: ${escapeHtml(data.type || "General inquiry")}`;
 
-  const adminResult = await sendResendEmail({
-    to: adminEmail,
+  const adminResult = await sendAdminNotificationEmail({
     replyTo: data.email,
     subject: `[Solensa Inquiry ${saved.reference_code}] ${data.name}`,
     html: `

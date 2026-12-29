@@ -103,8 +103,25 @@ export async function sendResendEmail(message: EmailMessage): Promise<EmailSendR
   };
 }
 
-export function getAdminNotificationEmail(): string {
-  return Deno.env.get("ADMIN_NOTIFICATION_EMAIL")?.trim() || "davidryan01542@gmail.com";
+export function getAdminNotificationEmail(): string | null {
+  const email = Deno.env.get("ADMIN_NOTIFICATION_EMAIL")?.trim();
+  return email || null;
+}
+
+export async function sendAdminNotificationEmail(
+  message: Omit<EmailMessage, "to">,
+): Promise<EmailSendResult> {
+  const to = getAdminNotificationEmail();
+  if (!to) {
+    return {
+      status: "skipped",
+      providerId: null,
+      error: "ADMIN_NOTIFICATION_EMAIL is not configured.",
+      attempts: 0,
+    };
+  }
+
+  return sendResendEmail({ ...message, to });
 }
 
 export function isDomainVerifiedForVisitorEmail(): boolean {

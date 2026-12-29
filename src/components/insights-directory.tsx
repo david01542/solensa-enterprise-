@@ -24,7 +24,7 @@ export function InsightsDirectory() {
   }, [localizedArticles, selected]);
 
   return (
-    <section className="bg-[#EAF4FB] py-24 text-[#162E3A]">
+    <section className="bg-[var(--solensa-ice-silver)] py-24 text-[var(--solensa-obsidian)]">
       <div className="container-main">
         <div role="group" aria-label={t("Filter insights")} className="mb-10 flex gap-3 overflow-x-auto pb-2">
           {CATEGORIES.map((category) => {
@@ -35,10 +35,10 @@ export function InsightsDirectory() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelected(category)}
-                className={`shrink-0 rounded-lg px-4 py-2 text-xs font-bold transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#162E3A] ${
+                className={`shrink-0 rounded-lg px-4 py-2 text-xs font-bold transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--solensa-obsidian)] ${
                   active
-                    ? "bg-[#162E3A] text-[#FBF7F3]"
-                    : "border border-[#162E3A]/18 bg-[#FFF9F4] text-[#162E3A] hover:border-[#B94B2B]"
+                    ? "bg-[var(--solensa-obsidian)] text-[var(--solensa-white)]"
+                    : "border border-[var(--solensa-obsidian)]/18 bg-[var(--solensa-ice-silver)] text-[var(--solensa-obsidian)] hover:border-[var(--solensa-gunmetal)]"
                 }`}
               >
                 {t(category)}
@@ -55,7 +55,7 @@ export function InsightsDirectory() {
                 key={article.slug}
                 href={`/insights/${article.slug}`}
                 style={{ backgroundColor: theme.frontBg, color: theme.frontInk }}
-                className="editorial-card-shadow group flex min-h-[380px] flex-col justify-between rounded-xl border border-[#162E3A]/8 p-8 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#162E3A]"
+                className="editorial-card-shadow group flex min-h-[380px] flex-col justify-between rounded-xl border border-[var(--solensa-obsidian)]/8 p-8 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--solensa-obsidian)]"
               >
                 <div>
                   <p className="eyebrow" style={{ color: theme.frontAccent }}>

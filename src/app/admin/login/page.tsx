@@ -54,19 +54,19 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <section className="min-h-[680px] bg-[#EAF4FB] pb-24 pt-40 text-[#162E3A]">
+    <section className="min-h-[680px] bg-[var(--solensa-ice-silver)] pb-24 pt-40 text-[var(--solensa-obsidian)]">
       <div className="container-main max-w-lg">
-        <div className="editorial-card-shadow rounded-xl border border-[#162E3A]/10 bg-[#FFF9F4] p-8 sm:p-10">
-          <p className="eyebrow flex items-center gap-2 text-[#B94B2B]">
+        <div className="editorial-card-shadow rounded-xl border border-[var(--solensa-obsidian)]/10 bg-[var(--solensa-ice-silver)] p-8 sm:p-10">
+          <p className="eyebrow flex items-center gap-2 text-[var(--solensa-gunmetal)]">
             <Lock size={14} aria-hidden="true" />
             Administrator Access
           </p>
-          <h1 className="mt-4 font-serif text-4xl text-[#162E3A]">Sign in to Solensa Admin</h1>
-          <p className="mt-3 text-sm leading-7 text-[#162E3A]/72">
+          <h1 className="mt-4 font-serif text-4xl text-[var(--solensa-obsidian)]">Sign in to Solensa Admin</h1>
+          <p className="mt-3 text-sm leading-7 text-[var(--solensa-obsidian)]/72">
             Access is restricted to provisioned administrators. Public registration is disabled.
           </p>
           <form onSubmit={handleSubmit} className="mt-8 grid gap-5">
-            <label className="text-xs font-semibold uppercase tracking-[0.12em] text-[#B94B2B]">
+            <label className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--solensa-gunmetal)]">
               Administrator Email
               <input
                 required
@@ -74,10 +74,10 @@ export default function AdminLoginPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-[#162E3A]/20 bg-white px-4 py-3 text-sm font-normal normal-case text-[#162E3A] outline-none focus:border-[#B94B2B]"
+                className="mt-2 w-full rounded-lg border border-[var(--solensa-obsidian)]/20 bg-white px-4 py-3 text-sm font-normal normal-case text-[var(--solensa-obsidian)] outline-none focus:border-[var(--solensa-gunmetal)]"
               />
             </label>
-            <label className="text-xs font-semibold uppercase tracking-[0.12em] text-[#B94B2B]">
+            <label className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--solensa-gunmetal)]">
               Password
               <input
                 required
@@ -85,18 +85,18 @@ export default function AdminLoginPage() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-[#162E3A]/20 bg-white px-4 py-3 text-sm font-normal normal-case text-[#162E3A] outline-none focus:border-[#B94B2B]"
+                className="mt-2 w-full rounded-lg border border-[var(--solensa-obsidian)]/20 bg-white px-4 py-3 text-sm font-normal normal-case text-[var(--solensa-obsidian)] outline-none focus:border-[var(--solensa-gunmetal)]"
               />
             </label>
             <button
               type="submit"
               disabled={loading}
-              className="mt-2 rounded-xl bg-[#162E3A] px-6 py-4 text-sm font-semibold text-[#FBF7F3] transition hover:bg-[#B94B2B] disabled:opacity-60"
+              className="mt-2 rounded-xl bg-[var(--solensa-obsidian)] px-6 py-4 text-sm font-semibold text-[var(--solensa-white)] transition hover:bg-[var(--solensa-gunmetal)] disabled:opacity-60"
             >
               {loading ? "Signing in..." : "Sign in"}
             </button>
             {error && (
-              <p role="alert" className="border-l-2 border-[#B94B2B] pl-4 text-sm text-[#B94B2B]">
+              <p role="alert" className="border-l-2 border-red-700 pl-4 text-sm text-red-800">
                 {error}
               </p>
             )}

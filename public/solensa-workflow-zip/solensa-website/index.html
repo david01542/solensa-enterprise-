@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Solensa Enterprise â€” Business, Technology &amp; Engineering</title>
+  <meta name="description" content="Solensa Enterprise connects business, technology and engineering across eight divisions, from software and AI systems to cloud, mobile and R&amp;D." />
+  <meta name="theme-color" content="#040507" />
+  <meta name="color-scheme" content="dark" />
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Solensa Enterprise" />
+  <meta property="og:title" content="Solensa Enterprise â€” Business, Technology &amp; Engineering" />
+  <meta property="og:description" content="Eight connected divisions: Digital &amp; Marketing, Enterprise Systems, Software, Websites, Mobile Apps, AI Systems, R&amp;D, Cloud &amp; Integration." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!--
+    Add these once you know your final domain (social networks need absolute URLs):
+    <link rel="canonical" href="https://YOUR-DOMAIN/" />
+    <meta property="og:url" content="https://YOUR-DOMAIN/" />
+    <meta property="og:image" content="https://YOUR-DOMAIN/assets/img/og-image.png" />
+  -->
+
+  <!-- Icons -->
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- Preload the first things people see -->
+  <link rel="preload" as="image" href="assets/img/solensa-logo-480.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-500-normal.woff2" crossorigin />
+
+  <link rel="stylesheet" href="assets/css/orbital.min.css" />
+</head>
+<body>
+  <main class="orbital-page-shell">
+    <h1 class="sr-only">Solensa Enterprise â€” Business, Technology &amp; Engineering</h1>
+    <!-- Radial Orbital Arena -->
+    <div class="orbital-stage">
+    <section id="orbitalArena" class="orbital-arena" aria-label="Solensa Enterprise orbital workflow">
+      <!-- Corner Crosshairs -->
+      <span class="arena-crosshair tl" aria-hidden="true"></span>
+      <span class="arena-crosshair tr" aria-hidden="true"></span>
+      <span class="arena-crosshair bl" aria-hidden="true"></span>
+      <span class="arena-crosshair br" aria-hidden="true"></span>
+
+      <!-- Animated Orbital Canvas -->
+      <canvas id="orbitalCanvas"></canvas>
+
+      <!-- Inner Ring Caption -->
+      <div class="inner-ring-caption">Business Â· Technology Â· Engineering</div>
+
+      <!-- Interactive 3D Tilt & Drag Centerpiece (Borderless Metallic Orbital Emblem) -->
+      <div id="logoMotionStage" role="button" tabindex="0" aria-label="Solensa logo â€” drag or hover to tilt">
+        <div id="logoTiltCard" class="logo-tilt-card">
+          <div class="logo-aura" aria-hidden="true"></div>
+          <div class="logo-orbit-halo" aria-hidden="true"></div>
+          <div class="emblem-blend-shell">
+            <!-- Solensa emblem -->
+            <picture>
+              <source srcset="assets/img/solensa-logo-480.webp" type="image/webp" />
+              <img
+                id="intelligenceLogoImg"
+                src="assets/img/solensa-logo-480.png"
+                alt="Solensa Enterprise logo"
+                width="480"
+                height="480"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </picture>
+          </div>
+          <div class="intelligence-label-pill">Solensa</div>
+        </div>
+      </div>
+
+      <!-- Outer-Ring Specialist Nodes Container -->
+      <div id="outerNodesLayer" class="contents"></div>
+    </section>
+    </div>
+
+    <!-- Workflow Inspector & Controls Bar Below Arena -->
+    <div class="orbital-status-bar" role="region" aria-label="Orbital Workflow Inspector and Controls">
+      <div class="min-w-0 flex-1">
+        <span>Active Node: </span>
+        <span id="activeNodeTitle" class="orbital-status-active">Solensa Core</span>
+        <span id="activeNodeDetail" class="ml-1.5 opacity-80">â€” Connecting business, technology and engineering across 8 divisions</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/orbital.min.js?v=motion-fix-20261223" defer></script>
+</body>
+</html>

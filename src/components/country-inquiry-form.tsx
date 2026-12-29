@@ -127,9 +127,8 @@ export function CountryInquiryForm({ market, categories }: Props) {
     formRef.current?.reset();
   }
 
-  const fieldClass =
-    "mt-2 w-full rounded-lg border border-[#FBF7F3]/20 bg-[#10232D] px-4 py-3 text-sm text-[#FBF7F3] outline-none transition focus:border-[#EC8866]";
-  const labelClass = "block text-xs font-semibold uppercase tracking-[.12em] text-[#F4A588]";
+  const fieldClass = "site-form-field site-form-field-panel mt-2";
+  const labelClass = "site-form-label site-form-label-dark";
 
   return (
     <form ref={formRef} onSubmit={submit} className="grid gap-5">
@@ -217,19 +216,19 @@ export function CountryInquiryForm({ market, categories }: Props) {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-2 w-fit rounded-xl bg-[#EC8866] px-7 py-4 text-sm font-semibold text-[#10232D] transition hover:bg-[#FBF7F3] disabled:cursor-not-allowed disabled:opacity-60"
+        className="site-form-submit mt-2 w-fit rounded-xl px-7 py-4 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "submitting" ? t("Submitting…") : t("Submit inquiry")}
       </button>
       {status === "success" && (
-        <p role="status" className="text-sm text-[#F9C6AB]">
+        <p role="status" className="text-sm text-emerald-300">
           {t("Your inquiry has been saved under reference")} {referenceCode}.
-          {emailStatus === "failed" &&
+          {(emailStatus === "failed" || emailStatus === "skipped") &&
             ` ${t("Automated email notification could not be sent, but your submission is safely recorded.")}`}
         </p>
       )}
       {status === "error" && (
-        <p role="alert" className="text-sm text-[#F9C6AB]">
+        <p role="alert" className="text-sm text-red-300">
           {errorMessage}
         </p>
       )}

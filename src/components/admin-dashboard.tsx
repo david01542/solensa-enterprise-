@@ -282,10 +282,10 @@ export function AdminDashboard() {
 
   if (authState === "loading") {
     return (
-      <section className="min-h-[600px] bg-[#EAF4FB] pb-24 pt-40 text-[#162E3A]">
+      <section className="min-h-[600px] bg-[var(--solensa-ice-silver)] pb-24 pt-40 text-[var(--solensa-obsidian)]">
         <div className="container-main max-w-4xl">
           <h1 className="display text-4xl sm:text-5xl">Solensa Admin Operations</h1>
-          <p className="mt-4 text-sm text-[#162E3A]/72">Verifying administrator session...</p>
+          <p className="mt-4 text-sm text-[var(--solensa-obsidian)]/72">Verifying administrator session...</p>
         </div>
       </section>
     );
@@ -293,21 +293,21 @@ export function AdminDashboard() {
 
   if (authState === "unauthenticated" || authState === "unauthorized") {
     return (
-      <section className="min-h-[640px] bg-[#EAF4FB] pb-24 pt-40 text-[#162E3A]">
+      <section className="min-h-[640px] bg-[var(--solensa-ice-silver)] pb-24 pt-40 text-[var(--solensa-obsidian)]">
         <div className="container-main max-w-xl">
-          <div className="editorial-card-shadow rounded-xl border border-[#162E3A]/10 bg-[#FFF9F4] p-8 sm:p-10">
-            <p className="eyebrow text-[#B94B2B]">Protected Workspace</p>
-            <h1 className="mt-4 font-serif text-4xl text-[#162E3A]">
+          <div className="editorial-card-shadow rounded-xl border border-[var(--solensa-obsidian)]/10 bg-[var(--solensa-ice-silver)] p-8 sm:p-10">
+            <p className="eyebrow text-[var(--solensa-gunmetal)]">Protected Workspace</p>
+            <h1 className="mt-4 font-serif text-4xl text-[var(--solensa-obsidian)]">
               Administrator authentication required
             </h1>
-            <p className="mt-4 text-sm leading-7 text-[#162E3A]/75">
+            <p className="mt-4 text-sm leading-7 text-[var(--solensa-obsidian)]/75">
               {authState === "unauthorized"
                 ? "Your account does not have an active administrator profile, or Supabase environment credentials are not configured."
                 : "Sign in with your authorized Solensa administrator credentials to inspect inquiries, applications, and subscribers."}
             </p>
             <Link
               href="/admin/login"
-              className="mt-7 inline-flex items-center gap-3 rounded-xl bg-[#162E3A] px-6 py-4 text-sm font-semibold text-[#FBF7F3] transition hover:bg-[#B94B2B]"
+              className="mt-7 inline-flex items-center gap-3 rounded-xl bg-[var(--solensa-obsidian)] px-6 py-4 text-sm font-semibold text-[var(--solensa-white)] transition hover:bg-[var(--solensa-gunmetal)]"
             >
               Go to Admin Sign In
             </Link>
@@ -319,15 +319,15 @@ export function AdminDashboard() {
 
   return (
     <>
-      <section className="bg-[#10232D] pb-14 pt-36 text-[#FBF7F3]">
+      <section className="bg-[var(--solensa-obsidian)] pb-14 pt-36 text-[var(--solensa-white)]">
         <div className="container-main flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow flex items-center gap-2 text-[#F4A588]">
+            <p className="eyebrow flex items-center gap-2 text-[var(--solensa-platinum)]">
               <ShieldCheck size={14} aria-hidden="true" />
               Protected Admin Dashboard · {admin?.role}
             </p>
             <h1 className="display mt-4 text-4xl sm:text-6xl">Solensa Admin Operations</h1>
-            <p className="mt-3 text-sm text-[#FBF7F3]/72">
+            <p className="mt-3 text-sm text-[var(--solensa-white)]/72">
               Signed in as {admin?.full_name} ({admin?.email})
             </p>
           </div>
@@ -335,7 +335,7 @@ export function AdminDashboard() {
             <button
               type="button"
               onClick={() => void loadData()}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#FBF7F3]/25 px-4 py-3 text-xs font-semibold transition hover:border-[#EC8866] hover:text-[#F4A588]"
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--solensa-white)]/25 px-4 py-3 text-xs font-semibold transition hover:border-[var(--solensa-platinum)] hover:text-[var(--solensa-platinum)]"
             >
               <RefreshCw size={14} aria-hidden="true" />
               Refresh
@@ -343,7 +343,7 @@ export function AdminDashboard() {
             <button
               type="button"
               onClick={() => void handleSignOut()}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#EC8866] px-5 py-3 text-xs font-semibold text-[#10232D] transition hover:bg-[#FBF7F3]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--solensa-platinum)] px-5 py-3 text-xs font-semibold text-[var(--solensa-obsidian)] transition hover:bg-[var(--solensa-white)]"
             >
               <LogOut size={14} aria-hidden="true" />
               Sign out
@@ -352,29 +352,29 @@ export function AdminDashboard() {
         </div>
       </section>
 
-      <section className="bg-[#EAF4FB] py-12 text-[#162E3A]">
+      <section className="bg-[var(--solensa-ice-silver)] py-12 text-[var(--solensa-obsidian)]">
         <div className="container-main">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="editorial-card-shadow rounded-xl bg-[#FFF9F4] p-6">
-              <p className="eyebrow text-[#B94B2B]">Inquiries</p>
+            <div className="editorial-card-shadow rounded-xl bg-[var(--solensa-ice-silver)] p-6">
+              <p className="eyebrow text-[var(--solensa-gunmetal)]">Inquiries</p>
               <p className="mt-4 font-serif text-4xl">{inquiries.length}</p>
             </div>
-            <div className="editorial-card-shadow rounded-xl bg-[#FDECE2] p-6">
-              <p className="eyebrow text-[#B94B2B]">Job Applications</p>
+            <div className="editorial-card-shadow rounded-xl bg-[var(--solensa-ice-silver)] p-6">
+              <p className="eyebrow text-[var(--solensa-gunmetal)]">Job Applications</p>
               <p className="mt-4 font-serif text-4xl">{applications.length}</p>
             </div>
-            <div className="editorial-card-shadow rounded-xl bg-[#DCF0FA] p-6">
-              <p className="eyebrow text-[#B94B2B]">Subscribers</p>
+            <div className="editorial-card-shadow rounded-xl bg-[var(--solensa-ice-silver)] p-6">
+              <p className="eyebrow text-[var(--solensa-gunmetal)]">Subscribers</p>
               <p className="mt-4 font-serif text-4xl">
                 {subscribers.filter((s) => s.status === "subscribed").length}
               </p>
             </div>
-            <div className="editorial-card-shadow rounded-xl bg-[#162E3A] p-6 text-[#FBF7F3]">
-              <p className="eyebrow text-[#F4A588]">Failed Email Alerts</p>
+            <div className="editorial-card-shadow rounded-xl bg-[var(--solensa-obsidian)] p-6 text-[var(--solensa-white)]">
+              <p className="eyebrow text-red-300">Failed Email Alerts</p>
               <p className="mt-4 flex items-center gap-3 font-serif text-4xl">
                 {failedNotifications}
                 {failedNotifications > 0 && (
-                  <AlertTriangle size={22} className="text-[#F4A588]" aria-hidden="true" />
+                  <AlertTriangle size={22} className="text-red-300" aria-hidden="true" />
                 )}
               </p>
             </div>
@@ -383,7 +383,7 @@ export function AdminDashboard() {
           <div
             role="tablist"
             aria-label="Admin sections"
-            className="mt-10 flex flex-wrap gap-3 border-b border-[#162E3A]/15 pb-4"
+            className="mt-10 flex flex-wrap gap-3 border-b border-[var(--solensa-obsidian)]/15 pb-4"
           >
             {(
               [
@@ -401,8 +401,8 @@ export function AdminDashboard() {
                 onClick={() => setTab(key)}
                 className={`rounded-lg px-4 py-2.5 text-xs font-bold transition ${
                   tab === key
-                    ? "bg-[#162E3A] text-[#FBF7F3]"
-                    : "border border-[#162E3A]/15 bg-[#FFF9F4] text-[#162E3A] hover:border-[#B94B2B]"
+                    ? "bg-[var(--solensa-obsidian)] text-[var(--solensa-white)]"
+                    : "border border-[var(--solensa-obsidian)]/15 bg-[var(--solensa-ice-silver)] text-[var(--solensa-obsidian)] hover:border-[var(--solensa-gunmetal)]"
                 }`}
               >
                 {label}
@@ -413,7 +413,7 @@ export function AdminDashboard() {
           {feedback && (
             <p
               role="status"
-              className="mt-5 rounded-lg border-l-4 border-[#B94B2B] bg-[#FFF9F4] px-4 py-3 text-sm text-[#162E3A]"
+              className="mt-5 rounded-lg border-l-4 border-[var(--solensa-gunmetal)] bg-[var(--solensa-ice-silver)] px-4 py-3 text-sm text-[var(--solensa-obsidian)]"
             >
               {feedback}
             </p>
@@ -421,19 +421,19 @@ export function AdminDashboard() {
 
           {tab === "inquiries" && (
             <div className="mt-8 space-y-6">
-              <div className="grid gap-4 rounded-xl bg-[#FFF9F4] p-5 shadow-sm md:grid-cols-3">
+              <div className="grid gap-4 rounded-xl bg-[var(--solensa-ice-silver)] p-5 shadow-sm md:grid-cols-3">
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search reference, name, email, message..."
                   aria-label="Search inquiries"
-                  className="rounded-lg border border-[#162E3A]/20 px-4 py-2.5 text-sm outline-none focus:border-[#B94B2B]"
+                  className="rounded-lg border border-[var(--solensa-obsidian)]/20 px-4 py-2.5 text-sm outline-none focus:border-[var(--solensa-gunmetal)]"
                 />
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
                   aria-label="Filter by status"
-                  className="rounded-lg border border-[#162E3A]/20 px-4 py-2.5 text-sm outline-none focus:border-[#B94B2B]"
+                  className="rounded-lg border border-[var(--solensa-obsidian)]/20 px-4 py-2.5 text-sm outline-none focus:border-[var(--solensa-gunmetal)]"
                 >
                   <option value="all">All statuses</option>
                   <option value="new">New</option>
@@ -445,7 +445,7 @@ export function AdminDashboard() {
                   value={kindFilter}
                   onChange={(e) => setKindFilter(e.target.value)}
                   aria-label="Filter by inquiry kind"
-                  className="rounded-lg border border-[#162E3A]/20 px-4 py-2.5 text-sm outline-none focus:border-[#B94B2B]"
+                  className="rounded-lg border border-[var(--solensa-obsidian)]/20 px-4 py-2.5 text-sm outline-none focus:border-[var(--solensa-gunmetal)]"
                 >
                   <option value="all">All inquiry types</option>
                   <option value="general">General</option>
@@ -457,21 +457,21 @@ export function AdminDashboard() {
                 {filteredInquiries.map((item) => (
                   <article
                     key={item.id}
-                    className="editorial-card-shadow rounded-xl border border-[#162E3A]/8 bg-[#FFF9F4] p-6"
+                    className="editorial-card-shadow rounded-xl border border-[var(--solensa-obsidian)]/8 bg-[var(--solensa-ice-silver)] p-6"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
-                        <p className="text-xs font-bold tracking-[0.14em] text-[#B94B2B]">
+                        <p className="text-xs font-bold tracking-[0.14em] text-[var(--solensa-gunmetal)]">
                           {item.reference_code} · {item.inquiry_kind.toUpperCase()}
                           {item.market_slug ? ` · ${item.market_slug}` : ""}
                         </p>
-                        <h2 className="mt-2 font-serif text-2xl text-[#162E3A]">
+                        <h2 className="mt-2 font-serif text-2xl text-[var(--solensa-obsidian)]">
                           {item.full_name}{" "}
-                          <span className="text-base font-normal text-[#162E3A]/70">
+                          <span className="text-base font-normal text-[var(--solensa-obsidian)]/70">
                             ({item.email})
                           </span>
                         </h2>
-                        <p className="mt-1 text-xs text-[#162E3A]/60">
+                        <p className="mt-1 text-xs text-[var(--solensa-obsidian)]/60">
                           {new Date(item.created_at).toLocaleString()}
                           {item.company ? ` · ${item.company}` : ""}
                           {item.inquiry_type ? ` · ${item.inquiry_type}` : ""}
@@ -482,8 +482,8 @@ export function AdminDashboard() {
                         <span
                           className={`rounded-md px-2.5 py-1 text-[11px] font-bold uppercase ${
                             item.email_status === "failed"
-                              ? "bg-[#B94B2B] text-[#FBF7F3]"
-                              : "bg-[#DCF0FA] text-[#162E3A]"
+                              ? "bg-red-700 text-white"
+                              : "bg-[var(--solensa-ice-silver)] text-[var(--solensa-obsidian)]"
                           }`}
                           title={item.email_error || undefined}
                         >
@@ -494,7 +494,7 @@ export function AdminDashboard() {
                             type="button"
                             disabled={busyId === item.id}
                             onClick={() => void handleRetryEmail("inquiry", item.id)}
-                            className="rounded-lg border border-[#B94B2B] px-3 py-1.5 text-xs font-semibold text-[#B94B2B] transition hover:bg-[#B94B2B] hover:text-[#FBF7F3]"
+                            className="rounded-lg border border-red-700 px-3 py-1.5 text-xs font-semibold text-red-800 transition hover:bg-red-700 hover:text-white"
                           >
                             Retry Email
                           </button>
@@ -509,7 +509,7 @@ export function AdminDashboard() {
                               e.target.value as InquiryRow["status"],
                             )
                           }
-                          className="rounded-lg border border-[#162E3A]/25 bg-white px-3 py-2 text-xs font-semibold"
+                          className="rounded-lg border border-[var(--solensa-obsidian)]/25 bg-white px-3 py-2 text-xs font-semibold"
                         >
                           <option value="new">New</option>
                           <option value="in_review">In review</option>
@@ -518,18 +518,18 @@ export function AdminDashboard() {
                         </select>
                       </div>
                     </div>
-                    <p className="mt-4 whitespace-pre-line text-sm leading-7 text-[#162E3A]/82">
+                    <p className="mt-4 whitespace-pre-line text-sm leading-7 text-[var(--solensa-obsidian)]/82">
                       {item.message}
                     </p>
                     {item.email_error && (
-                      <p className="mt-3 text-xs font-medium text-[#B94B2B]">
+                      <p className="mt-3 text-xs font-medium text-red-800">
                         Email delivery error: {item.email_error}
                       </p>
                     )}
                   </article>
                 ))}
                 {filteredInquiries.length === 0 && (
-                  <p className="rounded-xl bg-[#FFF9F4] p-8 text-center text-sm text-[#162E3A]/70">
+                  <p className="rounded-xl bg-[var(--solensa-ice-silver)] p-8 text-center text-sm text-[var(--solensa-obsidian)]/70">
                     No matching inquiries found.
                   </p>
                 )}
@@ -542,20 +542,20 @@ export function AdminDashboard() {
               {applications.map((app) => (
                 <article
                   key={app.id}
-                  className="editorial-card-shadow rounded-xl border border-[#162E3A]/8 bg-[#FFF9F4] p-6"
+                  className="editorial-card-shadow rounded-xl border border-[var(--solensa-obsidian)]/8 bg-[var(--solensa-ice-silver)] p-6"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                      <p className="text-xs font-bold tracking-[0.14em] text-[#B94B2B]">
+                      <p className="text-xs font-bold tracking-[0.14em] text-[var(--solensa-gunmetal)]">
                         {app.reference_code} · {app.position}
                       </p>
                       <h2 className="mt-2 font-serif text-2xl">
                         {app.applicant_name}{" "}
-                        <span className="text-base font-normal text-[#162E3A]/70">
+                        <span className="text-base font-normal text-[var(--solensa-obsidian)]/70">
                           ({app.applicant_email})
                         </span>
                       </h2>
-                      <p className="mt-1 text-xs text-[#162E3A]/60">
+                      <p className="mt-1 text-xs text-[var(--solensa-obsidian)]/60">
                         {new Date(app.created_at).toLocaleString()} · CV: {app.cv_filename} (
                         {Math.max(1, Math.round(app.cv_size_bytes / 1024))} KB)
                       </p>
@@ -564,8 +564,8 @@ export function AdminDashboard() {
                       <span
                         className={`rounded-md px-2.5 py-1 text-[11px] font-bold uppercase ${
                           app.email_status === "failed"
-                            ? "bg-[#B94B2B] text-[#FBF7F3]"
-                            : "bg-[#DCF0FA] text-[#162E3A]"
+                            ? "bg-red-700 text-white"
+                            : "bg-[var(--solensa-ice-silver)] text-[var(--solensa-obsidian)]"
                         }`}
                       >
                         Email: {app.email_status}
@@ -575,7 +575,7 @@ export function AdminDashboard() {
                           type="button"
                           disabled={busyId === app.id}
                           onClick={() => void handleRetryEmail("job_application", app.id)}
-                          className="rounded-lg border border-[#B94B2B] px-3 py-1.5 text-xs font-semibold text-[#B94B2B] transition hover:bg-[#B94B2B] hover:text-[#FBF7F3]"
+                          className="rounded-lg border border-red-700 px-3 py-1.5 text-xs font-semibold text-red-800 transition hover:bg-red-700 hover:text-white"
                         >
                           Retry Email
                         </button>
@@ -584,7 +584,7 @@ export function AdminDashboard() {
                         type="button"
                         disabled={busyId === app.id}
                         onClick={() => void handleDownloadCv(app.id)}
-                        className="inline-flex items-center gap-2 rounded-lg bg-[#162E3A] px-3.5 py-2 text-xs font-semibold text-[#FBF7F3] transition hover:bg-[#B94B2B]"
+                        className="inline-flex items-center gap-2 rounded-lg bg-[var(--solensa-obsidian)] px-3.5 py-2 text-xs font-semibold text-[var(--solensa-white)] transition hover:bg-[var(--solensa-gunmetal)]"
                       >
                         <Download size={14} aria-hidden="true" />
                         Secure CV
@@ -599,7 +599,7 @@ export function AdminDashboard() {
                             e.target.value as ApplicationRow["status"],
                           )
                         }
-                        className="rounded-lg border border-[#162E3A]/25 bg-white px-3 py-2 text-xs font-semibold"
+                        className="rounded-lg border border-[var(--solensa-obsidian)]/25 bg-white px-3 py-2 text-xs font-semibold"
                       >
                         <option value="new">New</option>
                         <option value="shortlisted">Shortlisted</option>
@@ -608,7 +608,7 @@ export function AdminDashboard() {
                       </select>
                     </div>
                   </div>
-                  <p className="mt-4 whitespace-pre-line text-sm leading-7 text-[#162E3A]/82">
+                  <p className="mt-4 whitespace-pre-line text-sm leading-7 text-[var(--solensa-obsidian)]/82">
                     {app.experience_summary}
                   </p>
                   {app.linkedin_url && (
@@ -617,7 +617,7 @@ export function AdminDashboard() {
                         href={app.linkedin_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-[#B94B2B] underline"
+                        className="font-semibold text-[var(--solensa-gunmetal)] underline"
                       >
                         LinkedIn profile
                       </a>
@@ -626,7 +626,7 @@ export function AdminDashboard() {
                 </article>
               ))}
               {applications.length === 0 && (
-                <p className="rounded-xl bg-[#FFF9F4] p-8 text-center text-sm text-[#162E3A]/70">
+                <p className="rounded-xl bg-[var(--solensa-ice-silver)] p-8 text-center text-sm text-[var(--solensa-obsidian)]/70">
                   No job applications recorded yet.
                 </p>
               )}
@@ -634,9 +634,9 @@ export function AdminDashboard() {
           )}
 
           {tab === "subscribers" && (
-            <div className="mt-8 overflow-x-auto rounded-xl border border-[#162E3A]/10 bg-[#FFF9F4] shadow-sm">
+            <div className="mt-8 overflow-x-auto rounded-xl border border-[var(--solensa-obsidian)]/10 bg-[var(--solensa-ice-silver)] shadow-sm">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-[#162E3A]/15 text-xs uppercase tracking-[0.12em] text-[#B94B2B]">
+                <thead className="border-b border-[var(--solensa-obsidian)]/15 text-xs uppercase tracking-[0.12em] text-[var(--solensa-gunmetal)]">
                   <tr>
                     <th className="p-4">Email</th>
                     <th className="p-4">Status</th>
@@ -645,13 +645,13 @@ export function AdminDashboard() {
                     <th className="p-4">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#162E3A]/10">
+                <tbody className="divide-y divide-[var(--solensa-obsidian)]/10">
                   {subscribers.map((sub) => (
                     <tr key={sub.id}>
                       <td className="p-4 font-medium">{sub.email}</td>
                       <td className="p-4 capitalize">{sub.status}</td>
                       <td className="p-4">{sub.consent_source}</td>
-                      <td className="p-4 text-xs text-[#162E3A]/70">
+                      <td className="p-4 text-xs text-[var(--solensa-obsidian)]/70">
                         {new Date(sub.subscribed_at).toLocaleDateString()}
                       </td>
                       <td className="p-4">
@@ -664,7 +664,7 @@ export function AdminDashboard() {
                               sub.status === "subscribed" ? "unsubscribed" : "subscribed",
                             )
                           }
-                          className="rounded-lg border border-[#162E3A]/25 px-3 py-1.5 text-xs font-semibold hover:border-[#B94B2B] hover:text-[#B94B2B]"
+                          className="rounded-lg border border-[var(--solensa-obsidian)]/25 px-3 py-1.5 text-xs font-semibold hover:border-[var(--solensa-gunmetal)] hover:text-[var(--solensa-gunmetal)]"
                         >
                           {sub.status === "subscribed" ? "Mark unsubscribed" : "Reactivate"}
                         </button>
@@ -673,7 +673,7 @@ export function AdminDashboard() {
                   ))}
                   {subscribers.length === 0 && (
                     <tr>
-                      <td colSpan={5} className="p-8 text-center text-[#162E3A]/70">
+                      <td colSpan={5} className="p-8 text-center text-[var(--solensa-obsidian)]/70">
                         No subscribers yet.
                       </td>
                     </tr>
@@ -684,9 +684,9 @@ export function AdminDashboard() {
           )}
 
           {tab === "audit" && (
-            <div className="mt-8 overflow-x-auto rounded-xl border border-[#162E3A]/10 bg-[#FFF9F4] shadow-sm">
+            <div className="mt-8 overflow-x-auto rounded-xl border border-[var(--solensa-obsidian)]/10 bg-[var(--solensa-ice-silver)] shadow-sm">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-[#162E3A]/15 text-xs uppercase tracking-[0.12em] text-[#B94B2B]">
+                <thead className="border-b border-[var(--solensa-obsidian)]/15 text-xs uppercase tracking-[0.12em] text-[var(--solensa-gunmetal)]">
                   <tr>
                     <th className="p-4">Timestamp</th>
                     <th className="p-4">Action</th>
@@ -694,22 +694,22 @@ export function AdminDashboard() {
                     <th className="p-4">Details</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#162E3A]/10">
+                <tbody className="divide-y divide-[var(--solensa-obsidian)]/10">
                   {auditLogs.map((log) => (
                     <tr key={log.id}>
-                      <td className="p-4 text-xs text-[#162E3A]/70">
+                      <td className="p-4 text-xs text-[var(--solensa-obsidian)]/70">
                         {new Date(log.created_at).toLocaleString()}
                       </td>
                       <td className="p-4 font-semibold">{log.action}</td>
                       <td className="p-4 text-xs">{log.entity_type}</td>
-                      <td className="p-4 font-mono text-xs text-[#162E3A]/75">
+                      <td className="p-4 font-mono text-xs text-[var(--solensa-obsidian)]/75">
                         {JSON.stringify(log.metadata)}
                       </td>
                     </tr>
                   ))}
                   {auditLogs.length === 0 && (
                     <tr>
-                      <td colSpan={4} className="p-8 text-center text-[#162E3A]/70">
+                      <td colSpan={4} className="p-8 text-center text-[var(--solensa-obsidian)]/70">
                         No audit events recorded yet.
                       </td>
                     </tr>

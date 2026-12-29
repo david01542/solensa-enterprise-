@@ -31,17 +31,17 @@ export default function UnsubscribePage() {
   }
 
   return (
-    <section className="min-h-[620px] bg-[#EAF4FB] pb-24 pt-40 text-[#162E3A]">
+    <section className="min-h-[620px] bg-[var(--solensa-ice-silver)] pb-24 pt-40 text-[var(--solensa-obsidian)]">
       <div className="container-main max-w-xl">
-        <div className="editorial-card-shadow rounded-xl border border-[#162E3A]/10 bg-[#FFF9F4] p-8 sm:p-10">
-          <p className="eyebrow text-[#B94B2B]">Newsletter Preferences</p>
-          <h1 className="mt-4 font-serif text-4xl text-[#162E3A]">Unsubscribe from updates</h1>
-          <p className="mt-4 text-sm leading-7 text-[#162E3A]/75">
+        <div className="editorial-card-shadow rounded-xl border border-[var(--solensa-obsidian)]/10 bg-[var(--solensa-ice-silver)] p-8 sm:p-10">
+          <p className="eyebrow text-[var(--solensa-gunmetal)]">Newsletter Preferences</p>
+          <h1 className="mt-4 font-serif text-4xl text-[var(--solensa-obsidian)]">Unsubscribe from updates</h1>
+          <p className="mt-4 text-sm leading-7 text-[var(--solensa-obsidian)]/75">
             Confirm below to stop receiving newsletter updates from Solensa Enterprise.
           </p>
 
           {!token && status === "idle" && (
-            <p role="alert" className="mt-6 border-l-2 border-[#B94B2B] pl-4 text-sm text-[#B94B2B]">
+            <p role="alert" className="mt-6 border-l-2 border-[var(--solensa-gunmetal)] pl-4 text-sm text-[var(--solensa-gunmetal)]">
               No unsubscribe token was found in this link.
             </p>
           )}
@@ -51,26 +51,26 @@ export default function UnsubscribePage() {
               type="button"
               disabled={status === "submitting"}
               onClick={() => void handleConfirm()}
-              className="mt-6 rounded-xl bg-[#162E3A] px-6 py-4 text-sm font-semibold text-[#FBF7F3] transition hover:bg-[#B94B2B] disabled:opacity-60"
+              className="mt-6 rounded-xl bg-[var(--solensa-obsidian)] px-6 py-4 text-sm font-semibold text-[var(--solensa-white)] transition hover:bg-[var(--solensa-gunmetal)] disabled:opacity-60"
             >
               {status === "submitting" ? "Processing..." : "Confirm unsubscribe"}
             </button>
           )}
 
           {status === "done" && (
-            <p role="status" className="mt-6 border-l-2 border-[#162E3A] pl-4 text-sm text-[#162E3A]">
+            <p role="status" className="mt-6 border-l-2 border-[var(--solensa-obsidian)] pl-4 text-sm text-[var(--solensa-obsidian)]">
               {message}
             </p>
           )}
           {status === "error" && (
-            <p role="alert" className="mt-6 border-l-2 border-[#B94B2B] pl-4 text-sm text-[#B94B2B]">
+            <p role="alert" className="mt-6 border-l-2 border-[var(--solensa-gunmetal)] pl-4 text-sm text-[var(--solensa-gunmetal)]">
               {message}
             </p>
           )}
 
           <Link
             href="/"
-            className="mt-8 inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#B94B2B] underline underline-offset-4"
+            className="mt-8 inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[var(--solensa-gunmetal)] underline underline-offset-4"
           >
             Return home
           </Link>

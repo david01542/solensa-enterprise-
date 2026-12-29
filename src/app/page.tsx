@@ -1,374 +1,78 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BookOpenText,
-  UsersRound,
-  Workflow,
-} from "lucide-react";
-import { EditorialCapabilityCard } from "@/components/editorial-capability-card";
-import { articles, divisions } from "@/lib/site";
+import { ArrowRight, ArrowUpRight, BrainCircuit, Code2, Layers3, Network, ScanLine, Workflow } from "lucide-react";
+import { leaders } from "@/lib/site";
+import { industryContexts } from "@/lib/industry-content";
+import { Container, Eyebrow, PrimaryButton, SecondaryButton, Section } from "@/components/site-ui";
+import { HeroMotion } from "@/components/motion/hero-motion";
+import { HeroSphere } from "@/components/motion/hero-sphere";
+import { ScrollReveal } from "@/components/motion/scroll-reveal";
+import { HomePerspective } from "@/components/motion/home-perspective";
+import { HomeServicesShowcase } from "@/components/services/home-services-showcase";
+import { EngineeringShowcase } from "@/components/home/engineering-showcase";
+import { InquiryForm } from "@/components/inquiry-form";
 
 export const metadata: Metadata = {
-  title: "Custom Software, AI & Digital Transformation",
-  description:
-    "Solensa Enterprise helps organizations solve complex challenges with custom software, artificial intelligence, enterprise systems, digital transformation and applied research.",
-  keywords: [
-    "custom software development",
-    "AI solutions for business",
-    "enterprise software development",
-    "digital transformation consulting",
-    "intelligent automation",
-    "applied technology research",
-  ],
+  title: "Engineering Intelligence for Complex Work",
+  description: "We engineer intelligent digital solutions that help businesses innovate, operate efficiently, and grow with confidence.",
+  keywords: ["software engineering", "artificial intelligence", "digital transformation", "enterprise systems", "applied research"],
   alternates: { canonical: "/" },
 };
 
-const featuredDivisionSlugs = [
-  "digital-transformation",
-  "management-systems",
-  "software-development",
-  "artificial-intelligence",
-  "research-development",
-  "cloud-infrastructure",
-] as const;
-
-const featuredDivisions = featuredDivisionSlugs
-  .map((slug) => divisions.find((division) => division.slug === slug))
-  .filter((division): division is (typeof divisions)[number] => Boolean(division));
-
-const approach = [
-  ["01", "Discover", "Understand the real question before choosing a solution."],
-  ["02", "Develop", "Bring research, design and engineering into the same process."],
-  ["03", "Deliver", "Turn considered ideas into useful, lasting capabilities."],
-];
-
-const trustSignals = [
-  {
-    icon: UsersRound,
-    title: "Meet our leadership",
-    description:
-      "Learn about the people guiding Solensa Enterprise and their roles.",
-    href: "/leadership",
-    link: "Meet the team",
-    bg: "#FFF9F4",
-  },
-  {
-    icon: Workflow,
-    title: "Understand our approach",
-    description:
-      "See how we move from discovery and development to delivery.",
-    href: "/our-approach",
-    link: "How we work",
-    bg: "#FDECE2",
-  },
-  {
-    icon: BookOpenText,
-    title: "Explore our thinking",
-    description:
-      "Read perspectives on applied AI, software and research.",
-    href: "/insights",
-    link: "Read our insights",
-    bg: "#DCF0FA",
-  },
-];
+const homepageLeaders = [...leaders, { name: "Hammad Younas", role: "Researcher", initials: "HY", slug: "hammad-younas" }];
+const leaderSlugs = ["ali-hamza", "ali-hussain", "sajeel-amjad", "hammad-younas"];
+const icons = [Network, Layers3, Code2, BrainCircuit, Workflow, ScanLine];
 
 export default function Home() {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Solensa Enterprise",
-    url: "https://solensaenterprise.com",
-    description:
-      "Technology and innovation company specializing in custom software, artificial intelligence, enterprise systems, digital transformation and applied research.",
-    knowsAbout: [
-      "Custom software development",
-      "Artificial intelligence",
-      "Digital transformation",
-      "Enterprise software",
-      "Business process automation",
-      "Applied research",
-    ],
-  };
+  const schema = { "@context": "https://schema.org", "@type": "Organization", name: "Solensa Enterprise", url: "https://solensaenterprise.com", description: "Technology and engineering company specializing in software, intelligent systems, digital transformation and applied research.", knowsAbout: ["Software engineering", "Artificial intelligence", "Digital transformation", "Enterprise systems", "Applied research"] };
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
-      />
-      <section className="relative isolate min-h-[740px] overflow-hidden bg-[#10232D] text-[#FBF7F3] lg:min-h-[calc(100svh-5rem)]">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              "radial-gradient(ellipse at 79% 43%, rgba(236,136,102,0.22), transparent 36%), radial-gradient(ellipse at 90% 12%, rgba(220,240,250,0.14), transparent 30%)",
-          }}
-        />
-        <div className="container-main grid min-h-[740px] items-center gap-14 py-28 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1.15fr_.85fr] lg:py-20">
-          <div className="relative z-10 max-w-4xl">
-            <p className="eyebrow mb-8 flex items-center gap-3 text-[#F4A588]">
-              <span className="h-px w-9 bg-[#F4A588]" />
-              Solensa Enterprise · Technology &amp; Innovation
-            </p>
-            <h1 className="font-sans text-[clamp(3.25rem,8vw,7.5rem)] font-semibold leading-[0.9] tracking-[-0.055em]">
-              Technology
-              <br />
-              <span className="text-[#F4A588]">built for impact.</span>
-            </h1>
-            <p className="mt-9 max-w-xl text-base leading-8 text-[#FBF7F3]/74 sm:text-lg">
-              Solensa Enterprise combines custom software engineering,
-              artificial intelligence and applied research to help organizations
-              modernize operations, improve decisions and build lasting capabilities.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link
-                href="/businesses"
-                className="inline-flex items-center gap-6 rounded-xl bg-[#EC8866] px-6 py-4 text-sm font-semibold text-[#10232D] shadow-[0_12px_28px_-10px_rgba(236,136,102,0.5)] transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#FBF7F3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F4A588]"
-              >
-                Explore our capabilities <ArrowRight size={17} />
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-3 rounded-xl border border-[#FBF7F3]/25 px-6 py-4 text-sm font-semibold transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#F4A588] hover:text-[#F4A588] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F4A588]"
-              >
-                About Solensa <ArrowUpRight size={16} />
-              </Link>
-            </div>
-            <div className="mt-16 flex flex-wrap gap-x-8 gap-y-3 border-t border-[#FBF7F3]/15 pt-5 text-[10px] font-semibold uppercase tracking-[.18em] text-[#FBF7F3]/55">
-              <span>Digital transformation</span>
-              <span>Software</span>
-              <span>Artificial intelligence</span>
-              <span>Research</span>
-            </div>
-          </div>
+    <section className="home-hero hero is-armed" aria-labelledby="home-heading"><HeroMotion><Container className="home-hero-layout">
+      <div className="home-hero-copy hero__copy">
+        <Eyebrow className="home-hero-eyebrow rv flex items-center gap-3 text-[var(--color-silver)]"><span aria-hidden="true" className="h-px w-9 bg-[var(--color-silver)]" />SOLENSA ENTERPRISE | TECHNOLOGY &amp; DIGITAL INNOVATION</Eyebrow>
+        <h1 id="home-heading" className="home-hero-title"><span className="home-hero-title-line ln"><span className="rv">Built on intelligence.</span></span><span className="home-hero-title-line ln"><span className="rv">Driven by innovation.</span></span></h1>
+        <p className="home-hero-lead rv">We engineer intelligent digital solutions that help businesses innovate, operate efficiently, and grow with confidence.</p>
+        <div className="home-hero-actions rv"><PrimaryButton href="/services">Explore Our Services <ArrowRight aria-hidden="true" size={16} /></PrimaryButton><SecondaryButton href="/contact">Let&apos;s talk <ArrowUpRight aria-hidden="true" size={15} /></SecondaryButton></div>
+      </div>
+      <HeroSphere />
+    </Container></HeroMotion></section>
 
-          <div className="relative mx-auto aspect-square w-full max-w-[480px]" aria-hidden="true">
-            <div className="absolute inset-[8%] rounded-full border border-[#FBF7F3]/12" />
-            <div className="absolute inset-[20%] rounded-full border border-[#F4A588]/30" />
-            <div className="absolute inset-[33%] rounded-full border border-[#FBF7F3]/12" />
-            <div className="absolute inset-[24%] rounded-full bg-[#EC8866]/22 blur-3xl" />
-            <div className="absolute left-1/2 top-1/2 grid h-[42%] w-[42%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#F4A588]/45 bg-[#162E3A]/90 shadow-[0_0_90px_rgba(236,136,102,0.22)]">
-              <span className="font-serif text-[clamp(4.5rem,11vw,8.5rem)] leading-none text-[#F4A588]">S</span>
-            </div>
-            <div className="absolute left-[6%] top-[24%] rounded-full border border-[#FBF7F3]/16 bg-[#162E3A]/90 px-4 py-2.5 text-[10px] uppercase tracking-[.18em] text-[#FBF7F3]/85 backdrop-blur">
-              Research
-            </div>
-            <div className="absolute right-[2%] top-[44%] rounded-full border border-[#F4A588]/40 bg-[#1B3A4A]/95 px-4 py-2.5 text-[10px] uppercase tracking-[.18em] text-[#F9C6AB] backdrop-blur">
-              Intelligence
-            </div>
-            <div className="absolute bottom-[18%] left-[19%] rounded-full border border-[#FBF7F3]/16 bg-[#162E3A]/90 px-4 py-2.5 text-[10px] uppercase tracking-[.18em] text-[#FBF7F3]/85 backdrop-blur">
-              Engineering
-            </div>
-            <span className="absolute left-[26%] top-[11%] h-2 w-2 rounded-full bg-[#EC8866] shadow-[0_0_18px_#EC8866]" />
-            <span className="absolute bottom-[24%] right-[20%] h-1.5 w-1.5 rounded-full bg-[#DCF0FA]/80" />
-          </div>
-        </div>
-        <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-[#F4A588]/45 to-transparent" />
-      </section>
+    <HomePerspective />
 
-      <section className="bg-[#EAF4FB] py-24 lg:py-32">
-        <div className="container-main">
-          <div className="mb-14 grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
-            <div>
-              <p className="eyebrow mb-5 text-[#B94B2B]">One connected view</p>
-              <h2 className="display max-w-xl text-5xl text-[#162E3A] sm:text-6xl">
-                Good thinking.
-                <br />
-                Useful technology.
-              </h2>
-            </div>
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-              <p className="max-w-xl leading-8 text-[#162E3A]/72">
-                Distinct disciplines, connected by one goal: creating practical
-                answers to meaningful challenges.
-              </p>
-              <Link
-                href="/businesses"
-                className="inline-flex shrink-0 items-center gap-3 border-b border-[#162E3A]/30 pb-2 text-sm font-semibold text-[#162E3A] transition duration-400 hover:border-[#B94B2B] hover:text-[#B94B2B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#162E3A]"
-              >
-                All capabilities <ArrowUpRight size={16} />
-              </Link>
-            </div>
-          </div>
+    <Section className="home-capability-experience home-services-section">
+      <ScrollReveal><HomeServicesShowcase /></ScrollReveal>
+    </Section>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {featuredDivisions.map((division, index) => (
-              <EditorialCapabilityCard
-                key={division.slug}
-                variant="flip"
-                index={index}
-                total={featuredDivisions.length}
-                slug={division.slug}
-                categoryLabel="Capability"
-                title={division.title}
-                description={division.description}
-                href={`/businesses/${division.slug}`}
-              />
-            ))}
-          </div>
+    <Section className="home-engineering-story home-workflow-section">
+      <Container className="home-engineering-layout home-workflow-layout">
+        <div className="home-engineering-copy"><Eyebrow className="text-[var(--color-steel)]">THE SOLENSA WORKFLOW</Eyebrow><h2>One connected workflow.<br/><span>Built around the work.</span></h2><p>Solensa brings business, technology and engineering into a shared process—from understanding the challenge to shaping, building and improving a practical solution.</p><Link className="home-editorial-link" href="/technology">Explore our approach <ArrowUpRight aria-hidden="true" size={16}/></Link></div>
+        <div className="workflow-zip-frame-wrap"><iframe className="workflow-zip-frame" src={`${process.env.SOLENSA_BASE_PATH ?? ""}/solensa-workflow-zip/solensa-website/index.html?v=motion-fix-20261223`} title="Solensa animated orbital workflow" scrolling="no" loading="lazy" /></div>
+      </Container>
+    </Section>
 
-          <p className="mt-8 flex items-center gap-2.5 text-xs font-medium text-[#162E3A]/68">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#EC8866]" />
-            Hover to flip · tap to reveal on touch screens
-          </p>
-        </div>
-      </section>
+    <Section className="home-context-section">
+      <Container className="home-context-layout">
+        <ScrollReveal><div className="home-context-intro"><Eyebrow className="text-[var(--solensa-platinum)]">04 / Application contexts</Eyebrow><h2>Technology meets the work around it.</h2><p>These are illustrative contexts for the current service catalog, not claims of client engagements or sector specializations.</p><Link className="home-editorial-link home-editorial-link-light" href="/industries">Explore application contexts <ArrowUpRight aria-hidden="true" size={16}/></Link></div></ScrollReveal>
+        <div className="home-context-list">{industryContexts.map((context,index)=><ScrollReveal key={context.slug}><Link className="home-context-row" href={`/industries/${context.slug}`}><span>{String(index+1).padStart(2,"0")}</span><div><small>{context.shortTitle}</small><strong>{context.title}</strong></div><ArrowUpRight aria-hidden="true" size={18}/></Link></ScrollReveal>)}</div>
+      </Container>
+    </Section>
 
-      <section className="bg-[#162E3A] py-24 text-[#FBF7F3] lg:py-32">
-        <div className="container-main grid gap-16 lg:grid-cols-[.8fr_1.2fr]">
-          <div>
-            <p className="eyebrow mb-6 text-[#F4A588]">How we work</p>
-            <h2 className="display max-w-lg text-5xl sm:text-6xl">
-              From a question to what&apos;s next.
-            </h2>
-            <p className="mt-8 max-w-md leading-8 text-[#FBF7F3]/68">
-              Progress takes more than a bright idea. We make room for the
-              right questions, careful development and outcomes that matter.
-            </p>
-            <Link
-              href="/our-approach"
-              className="mt-9 inline-flex items-center gap-3 border-b border-[#F4A588]/60 pb-2 text-sm font-semibold text-[#F4A588] transition duration-400 hover:border-[#FBF7F3] hover:text-[#FBF7F3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F4A588]"
-            >
-              Our approach <ArrowRight size={16} />
-            </Link>
-          </div>
-          <div className="border-t border-[#FBF7F3]/16">
-            {approach.map(([number, title, description]) => (
-              <article
-                key={number}
-                className="grid gap-4 border-b border-[#FBF7F3]/16 py-7 sm:grid-cols-[70px_1fr_1.2fr] sm:items-start"
-              >
-                <span className="text-xs tracking-[.16em] text-[#F4A588]">{number}</span>
-                <h3 className="font-serif text-3xl">{title}</h3>
-                <p className="max-w-sm text-sm leading-7 text-[#FBF7F3]/68">{description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+    <EngineeringShowcase />
 
-      <section className="bg-[#FBF7F3] py-24 lg:py-28">
-        <div className="container-main">
-          <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
-            <div>
-              <p className="eyebrow mb-5 text-[#B94B2B]">Trust &amp; transparency</p>
-              <h2 className="display max-w-xl text-5xl text-[#162E3A] sm:text-6xl">
-                Clarity you can explore.
-              </h2>
-            </div>
-            <p className="max-w-2xl leading-8 text-[#162E3A]/72">
-              Get to know the people, process and ideas behind our work before
-              deciding what comes next.
-            </p>
-          </div>
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {trustSignals.map(({ icon: Icon, title, description, href, link, bg }) => (
-              <Link
-                key={title}
-                href={href}
-                style={{ backgroundColor: bg }}
-                className="editorial-card-shadow group flex min-h-64 flex-col rounded-xl border border-[#162E3A]/8 p-8 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#162E3A]"
-              >
-                <Icon
-                  aria-hidden="true"
-                  className="text-[#B94B2B]"
-                  size={24}
-                  strokeWidth={1.6}
-                />
-                <h3 className="mt-8 font-serif text-3xl text-[#162E3A]">
-                  {title}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-[#162E3A]/72">
-                  {description}
-                </p>
-                <span className="mt-auto inline-flex items-center gap-2 pt-6 text-xs font-semibold text-[#B94B2B]">
-                  {link}
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:-translate-y-1"
-                    size={15}
-                  />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+    <Section className="home-leadership-section">
+      <Container>
+        <div className="home-leadership-heading"><ScrollReveal><Eyebrow className="text-[var(--color-steel)]">07 / People behind the work</Eyebrow><h2>Leadership shaped by<br/><span>engineering and research.</span></h2></ScrollReveal><ScrollReveal className="home-leadership-brand"><iframe className="home-leadership-name" src="/solensa-name.html" title="Solensa animated name" loading="lazy" scrolling="no" sandbox="allow-scripts"/><Link className="home-editorial-link" href="/leadership">Meet the team <ArrowUpRight aria-hidden="true" size={16}/></Link></ScrollReveal></div>
+        <div className="home-leadership-list">{homepageLeaders.map((leader,index)=>{const Icon=icons[index%icons.length];return <ScrollReveal key={leader.name}><Link href={`/leadership/${leaderSlugs[index]}`} className="home-leader-row"><span className="home-leader-number">0{index+1}</span><span className="home-leader-icon" aria-hidden="true"><Icon size={18} strokeWidth={1.4}/></span><div><strong>{leader.name}</strong><small>{leader.role}</small></div><ArrowUpRight aria-hidden="true" size={18}/></Link></ScrollReveal>;})}</div>
+      </Container>
+    </Section>
 
-      <section className="bg-[#FDECE2] py-24 lg:py-32">
-        <div className="container-main">
-          <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="eyebrow mb-5 text-[#B94B2B]">Ideas &amp; perspectives</p>
-              <h2 className="display text-5xl text-[#162E3A] sm:text-6xl">
-                Notes on what&apos;s next.
-              </h2>
-            </div>
-            <Link
-              href="/insights"
-              className="inline-flex items-center gap-3 border-b border-[#162E3A]/30 pb-2 text-sm font-semibold text-[#162E3A] transition duration-400 hover:border-[#B94B2B] hover:text-[#B94B2B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#162E3A]"
-            >
-              All insights <ArrowUpRight size={16} />
-            </Link>
-          </div>
-          <div className="divide-y divide-[#162E3A]/16 border-y border-[#162E3A]/16">
-            {articles.map((article, index) => (
-              <Link
-                key={article.slug}
-                href={`/insights/${article.slug}`}
-                className="group grid gap-4 py-7 transition duration-400 sm:grid-cols-[70px_1fr_auto] sm:items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#162E3A]"
-              >
-                <span className="text-xs font-semibold tracking-[.15em] text-[#B94B2B]">
-                  0{index + 1}
-                </span>
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[.15em] text-[#B94B2B]">
-                    {article.category}
-                  </p>
-                  <h3 className="mt-2 font-serif text-3xl text-[#162E3A] transition duration-400 group-hover:text-[#B94B2B]">
-                    {article.title}
-                  </h3>
-                  <p className="mt-2 max-w-2xl text-sm leading-6 text-[#162E3A]/72">
-                    {article.excerpt}
-                  </p>
-                </div>
-                <ArrowUpRight
-                  className="hidden text-[#B94B2B] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:-translate-y-1 sm:block"
-                  size={20}
-                />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+    <Section className="home-final-cta">
+      <Container className="home-final-cta-inner">
+        <ScrollReveal className="home-final-cta-copy"><Eyebrow className="text-[var(--solensa-platinum)]">08 / Start a conversation</Eyebrow><h2>Have a challenge<br/><span>worth solving?</span></h2><p>Share the question, the operating context and what progress would mean.</p></ScrollReveal>
+        <ScrollReveal className="home-final-inquiry-wrap"><div className="home-final-inquiry-panel"><InquiryForm /></div></ScrollReveal>
+      </Container>
+    </Section>
 
-      <section className="relative overflow-hidden bg-[#EC8866] py-24 text-[#10232D] lg:py-32">
-        <div
-          aria-hidden="true"
-          className="absolute -right-36 -top-56 h-[600px] w-[600px] rounded-full border border-[#10232D]/15"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -right-12 -top-32 h-[350px] w-[350px] rounded-full border border-[#10232D]/15"
-        />
-        <div className="container-main relative flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="eyebrow mb-6 text-[#10232D]/78">Let&apos;s make progress</p>
-            <h2 className="display max-w-3xl text-5xl sm:text-7xl">
-              Have a challenge worth solving?
-            </h2>
-          </div>
-          <Link
-            href="/contact"
-            className="inline-flex shrink-0 items-center gap-8 rounded-xl bg-[#10232D] px-7 py-5 text-sm font-semibold text-[#FBF7F3] shadow-[0_14px_30px_-10px_rgba(16,35,45,0.45)] transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#FBF7F3] hover:text-[#10232D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10232D]"
-          >
-            Start a conversation <ArrowUpRight size={17} />
-          </Link>
-        </div>
-      </section>
-    </>
-  );
+  </>;
 }

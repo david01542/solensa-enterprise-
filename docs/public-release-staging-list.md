@@ -1,0 +1,1299 @@
+﻿# Proposed public checkpoint staging list
+
+Reconciled 2026-12-29 against live source references and public-release exclusions. Review artifact only; it does not stage files by itself.
+
+Branch: feature/solensa-frontend-foundation
+HEAD: 7931e531533912c45ada8d7581214c353da764a1
+
+## Include (74 modified tracked paths; 340 new paths)
+
+- M .env.example
+- A .github/workflows/playwright.yml
+- M .gitignore
+- M docs/ADMIN_GUIDE.md
+- M docs/ARCHITECTURE.md
+- A docs/cyan-to-silver-migration-map.md
+- M docs/DEPLOYMENT.md
+- A docs/phase-2-p1-owner-confirmation-worksheets.md
+- A docs/phase-2-p1-service-content-readiness.md
+- A docs/phase-4-service-architecture.md
+- A docs/platinum-silver-design-system.md
+- A docs/public-release-approval-record.md
+- A docs/public-release-manifest.md
+- A docs/public-release-staging-list.md
+- A docs/service-documentation/00-master-service-register.md
+- A docs/service-documentation/01-service-documentation-standard.md
+- A docs/service-documentation/02-programme-progress.md
+- A docs/service-documentation/03-category-questionnaires/artificial-intelligence.md
+- A docs/service-documentation/03-category-questionnaires/cloud-infrastructure.md
+- A docs/service-documentation/03-category-questionnaires/digital-transformation.md
+- A docs/service-documentation/03-category-questionnaires/management-systems.md
+- A docs/service-documentation/03-category-questionnaires/mobile-application-development.md
+- A docs/service-documentation/03-category-questionnaires/research-development.md
+- A docs/service-documentation/03-category-questionnaires/software-development.md
+- A docs/service-documentation/03-category-questionnaires/website-development.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/ai-api-integration.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/ai-application-development.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/ai-based-image-and-video-analysis.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/ai-chatbot-development.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/ai-data-analysis-platforms.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/ai-powered-business-solutions.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/ai-powered-recommendation-systems.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/ai-virtual-assistant-development.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/ai-workflow-automation.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/business-process-automation.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/computer-vision-systems.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/custom-ai-software-development.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/deep-learning-solutions.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/enterprise-ai-integration.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/generative-ai-applications.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/intelligent-automation.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/intelligent-data-processing.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/intelligent-decision-support-systems.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/large-language-model-llm-integration.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/machine-learning-solutions.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/natural-language-processing-nlp.md
+- A docs/service-documentation/04-service-fact-packs/artificial-intelligence/predictive-analytics.md
+- A docs/service-documentation/04-service-fact-packs/cloud-infrastructure/cloud-application-development.md
+- A docs/service-documentation/04-service-fact-packs/cloud-infrastructure/cloud-infrastructure-consulting.md
+- A docs/service-documentation/04-service-fact-packs/cloud-infrastructure/cloud-migration.md
+- A docs/service-documentation/04-service-fact-packs/cloud-infrastructure/cloud-system-integration.md
+- A docs/service-documentation/04-service-fact-packs/cloud-infrastructure/database-infrastructure-development.md
+- A docs/service-documentation/04-service-fact-packs/cloud-infrastructure/data-management-solutions.md
+- A docs/service-documentation/04-service-fact-packs/cloud-infrastructure/enterprise-infrastructure-planning.md
+- A docs/service-documentation/04-service-fact-packs/cloud-infrastructure/infrastructure-monitoring.md
+- A docs/service-documentation/04-service-fact-packs/cloud-infrastructure/server-and-application-deployment.md
+- A docs/service-documentation/04-service-fact-packs/cloud-infrastructure/software-deployment-and-maintenance.md
+- A docs/service-documentation/04-service-fact-packs/cloud-infrastructure/technology-infrastructure-integration.md
+- A docs/service-documentation/04-service-fact-packs/digital-transformation/business-process-optimization.md
+- A docs/service-documentation/04-service-fact-packs/digital-transformation/content-strategy.md
+- A docs/service-documentation/04-service-fact-packs/digital-transformation/digital-marketing.md
+- A docs/service-documentation/04-service-fact-packs/digital-transformation/digital-strategy-consulting.md
+- A docs/service-documentation/04-service-fact-packs/digital-transformation/marketing-automation.md
+- A docs/service-documentation/04-service-fact-packs/digital-transformation/search-engine-optimization-seo.md
+- A docs/service-documentation/04-service-fact-packs/digital-transformation/technical-seo.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/accounting-management-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/asset-management-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/business-intelligence-dashboards.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/business-process-automation-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/custom-enterprise-management-platforms.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/customer-relationship-management-crm-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/customer-support-management-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/document-management-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/enterprise-content-management-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/enterprise-resource-planning-erp-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/financial-management-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/fleet-management-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/healthcare-management-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/human-capital-management-hcm-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/human-resource-management-systems-hrms.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/inventory-management-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/learning-management-systems-lms.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/project-management-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/school-and-education-management-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/supply-chain-management-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/task-and-workflow-management-systems.md
+- A docs/service-documentation/04-service-fact-packs/management-systems/warehouse-management-systems.md
+- A docs/service-documentation/04-service-fact-packs/mobile-application-development/android-application-development.md
+- A docs/service-documentation/04-service-fact-packs/mobile-application-development/business-mobile-applications.md
+- A docs/service-documentation/04-service-fact-packs/mobile-application-development/cross-platform-application-development.md
+- A docs/service-documentation/04-service-fact-packs/mobile-application-development/custom-mobile-application-development.md
+- A docs/service-documentation/04-service-fact-packs/mobile-application-development/e-commerce-mobile-applications.md
+- A docs/service-documentation/04-service-fact-packs/mobile-application-development/enterprise-mobile-applications.md
+- A docs/service-documentation/04-service-fact-packs/mobile-application-development/flutter-application-development.md
+- A docs/service-documentation/04-service-fact-packs/mobile-application-development/ios-application-development.md
+- A docs/service-documentation/04-service-fact-packs/mobile-application-development/mobile-api-integration.md
+- A docs/service-documentation/04-service-fact-packs/mobile-application-development/mobile-application-maintenance.md
+- A docs/service-documentation/04-service-fact-packs/mobile-application-development/mobile-application-modernization.md
+- A docs/service-documentation/04-service-fact-packs/mobile-application-development/mobile-application-testing.md
+- A docs/service-documentation/04-service-fact-packs/mobile-application-development/mobile-application-ui-ux-development.md
+- A docs/service-documentation/04-service-fact-packs/mobile-application-development/native-mobile-application-development.md
+- A docs/service-documentation/04-service-fact-packs/mobile-application-development/react-native-application-development.md
+- A docs/service-documentation/04-service-fact-packs/research-development/advanced-data-processing-research.md
+- A docs/service-documentation/04-service-fact-packs/research-development/advanced-engineering-research.md
+- A docs/service-documentation/04-service-fact-packs/research-development/applied-technology-research.md
+- A docs/service-documentation/04-service-fact-packs/research-development/artificial-intelligence-research.md
+- A docs/service-documentation/04-service-fact-packs/research-development/computational-engineering-research.md
+- A docs/service-documentation/04-service-fact-packs/research-development/computer-vision-research.md
+- A docs/service-documentation/04-service-fact-packs/research-development/conceptual-system-design.md
+- A docs/service-documentation/04-service-fact-packs/research-development/deep-learning-research.md
+- A docs/service-documentation/04-service-fact-packs/research-development/emerging-software-technology-research.md
+- A docs/service-documentation/04-service-fact-packs/research-development/emerging-technology-investigation.md
+- A docs/service-documentation/04-service-fact-packs/research-development/engineering-prototyping.md
+- A docs/service-documentation/04-service-fact-packs/research-development/experimental-engineering.md
+- A docs/service-documentation/04-service-fact-packs/research-development/experimental-product-development.md
+- A docs/service-documentation/04-service-fact-packs/research-development/generative-ai-research.md
+- A docs/service-documentation/04-service-fact-packs/research-development/intelligent-systems-research.md
+- A docs/service-documentation/04-service-fact-packs/research-development/machine-learning-research.md
+- A docs/service-documentation/04-service-fact-packs/research-development/materials-research.md
+- A docs/service-documentation/04-service-fact-packs/research-development/product-research-and-development.md
+- A docs/service-documentation/04-service-fact-packs/research-development/technology-demonstrator-development.md
+- A docs/service-documentation/04-service-fact-packs/research-development/technology-feasibility-studies.md
+- A docs/service-documentation/04-service-fact-packs/software-development/api-development.md
+- A docs/service-documentation/04-service-fact-packs/software-development/api-integration.md
+- A docs/service-documentation/04-service-fact-packs/software-development/backend-development.md
+- A docs/service-documentation/04-service-fact-packs/software-development/business-software-development.md
+- A docs/service-documentation/04-service-fact-packs/software-development/cloud-application-development.md
+- A docs/service-documentation/04-service-fact-packs/software-development/cloud-based-software-development.md
+- A docs/service-documentation/04-service-fact-packs/software-development/custom-software-engineering.md
+- A docs/service-documentation/04-service-fact-packs/software-development/database-design-and-development.md
+- A docs/service-documentation/04-service-fact-packs/software-development/desktop-application-development.md
+- A docs/service-documentation/04-service-fact-packs/software-development/enterprise-software-development.md
+- A docs/service-documentation/04-service-fact-packs/software-development/frontend-development.md
+- A docs/service-documentation/04-service-fact-packs/software-development/legacy-system-modernization.md
+- A docs/service-documentation/04-service-fact-packs/software-development/multi-tenant-software-architecture.md
+- A docs/service-documentation/04-service-fact-packs/software-development/quality-assurance-and-software-testing.md
+- A docs/service-documentation/04-service-fact-packs/software-development/saas-platform-development.md
+- A docs/service-documentation/04-service-fact-packs/software-development/software-architecture-design.md
+- A docs/service-documentation/04-service-fact-packs/software-development/software-maintenance-and-support.md
+- A docs/service-documentation/04-service-fact-packs/software-development/software-modernization.md
+- A docs/service-documentation/04-service-fact-packs/software-development/system-integration.md
+- A docs/service-documentation/04-service-fact-packs/software-development/third-party-software-integration.md
+- A docs/service-documentation/04-service-fact-packs/software-development/web-based-software-development.md
+- A docs/service-documentation/04-service-fact-packs/website-development/business-website-development.md
+- A docs/service-documentation/04-service-fact-packs/website-development/cms-development.md
+- A docs/service-documentation/04-service-fact-packs/website-development/corporate-website-development.md
+- A docs/service-documentation/04-service-fact-packs/website-development/custom-cms-development.md
+- A docs/service-documentation/04-service-fact-packs/website-development/custom-website-development.md
+- A docs/service-documentation/04-service-fact-packs/website-development/e-commerce-website-development.md
+- A docs/service-documentation/04-service-fact-packs/website-development/enterprise-website-development.md
+- A docs/service-documentation/04-service-fact-packs/website-development/landing-page-development.md
+- A docs/service-documentation/04-service-fact-packs/website-development/progressive-web-application-development.md
+- A docs/service-documentation/04-service-fact-packs/website-development/responsive-website-development.md
+- A docs/service-documentation/04-service-fact-packs/website-development/saas-website-development.md
+- A docs/service-documentation/04-service-fact-packs/website-development/web-application-development.md
+- A docs/service-documentation/04-service-fact-packs/website-development/web-portal-development.md
+- A docs/service-documentation/04-service-fact-packs/website-development/website-architecture-and-technical-implementation.md
+- A docs/service-documentation/04-service-fact-packs/website-development/website-maintenance.md
+- A docs/service-documentation/04-service-fact-packs/website-development/website-migration.md
+- A docs/service-documentation/04-service-fact-packs/website-development/website-performance-optimization.md
+- A docs/service-documentation/04-service-fact-packs/website-development/website-redesign.md
+- A docs/service-documentation/04-service-fact-packs/website-development/website-security-and-optimization.md
+- A docs/service-documentation/05-evidence-and-approvals/business-approvals.md
+- A docs/service-documentation/05-evidence-and-approvals/evidence-register.md
+- A docs/service-documentation/05-evidence-and-approvals/publication-permissions.md
+- A docs/service-documentation/05-evidence-and-approvals/technology-verification.md
+- A docs/service-documentation/06-content-readiness-matrix.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/00-category-1-overview.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/01-digital-marketing-content-draft.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/02-seo-content-draft.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/03-technical-seo-content-draft.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/04-content-strategy-content-draft.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/05-digital-strategy-consulting-content-draft.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/06-marketing-automation-content-draft.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/07-business-process-optimization-content-draft.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/08-service-boundary-and-overlap-analysis.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/09-category-1-verification-and-approval-register.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/10-category-1-content-quality-review.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/11-category-1-final-audit-report.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/12-category-1-correction-log.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/13-category-1-owner-approval-checklist.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/14-category-1-master-decision-register.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/15-category-1-service-owner-confirmation-sheets.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/16-category-1-technical-verification-sheets.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/17-category-1-approval-record.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/18-category-1-evidence-and-public-claims-register.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/19-category-1-owner-confirmation-preparation-report.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/20-category-1-owner-response-handoff-guide.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/21-category-1-owner-response-intake-template.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/22-category-1-owner-response-handoff-report.md
+- A docs/service-documentation/07-category-content-drafts/digital-transformation/23-category-1-final-handoff-quality-report.md
+- A docs/service-documentation/08-category-implementation/digital-transformation/01-category-implementation-report.md
+- A docs/service-documentation/08-category-implementation/digital-transformation/02-service-content-change-log.md
+- A docs/service-documentation/08-category-implementation/digital-transformation/03-technical-and-seo-audit.md
+- A docs/service-documentation/08-category-implementation/digital-transformation/04-service-differentiation-review.md
+- A docs/service-documentation/08-category-implementation/digital-transformation/05-validation-and-regression-report.md
+- A docs/service-documentation/08-category-implementation/digital-transformation/06-open-decisions-and-evidence-gaps.md
+- A docs/service-documentation/08-category-implementation/digital-transformation/07-category-1-refinement-report.md
+- A docs/service-documentation/08-category-implementation/management-systems/01-category-implementation-report.md
+- A docs/service-documentation/08-category-implementation/management-systems/02-service-content-change-log.md
+- A docs/service-documentation/08-category-implementation/management-systems/03-technical-and-seo-audit.md
+- A docs/service-documentation/08-category-implementation/management-systems/04-service-differentiation-review.md
+- A docs/service-documentation/08-category-implementation/management-systems/05-validation-and-regression-report.md
+- A docs/service-documentation/08-category-implementation/management-systems/06-open-decisions-and-evidence-gaps.md
+- A docs/service-documentation/08-category-implementation/mobile-application-development/01-category-implementation-report.md
+- A docs/service-documentation/08-category-implementation/mobile-application-development/02-service-content-change-log.md
+- A docs/service-documentation/08-category-implementation/mobile-application-development/03-technical-and-seo-audit.md
+- A docs/service-documentation/08-category-implementation/mobile-application-development/04-service-differentiation-review.md
+- A docs/service-documentation/08-category-implementation/mobile-application-development/05-validation-and-regression-report.md
+- A docs/service-documentation/08-category-implementation/mobile-application-development/06-open-decisions-and-evidence-gaps.md
+- A docs/service-documentation/08-category-implementation/software-development/01-category-implementation-report.md
+- A docs/service-documentation/08-category-implementation/software-development/02-service-content-change-log.md
+- A docs/service-documentation/08-category-implementation/software-development/03-technical-and-seo-audit.md
+- A docs/service-documentation/08-category-implementation/software-development/04-service-differentiation-review.md
+- A docs/service-documentation/08-category-implementation/software-development/05-validation-and-regression-report.md
+- A docs/service-documentation/08-category-implementation/software-development/06-open-decisions-and-evidence-gaps.md
+- A docs/service-documentation/08-category-implementation/website-development/01-category-implementation-report.md
+- A docs/service-documentation/08-category-implementation/website-development/02-service-content-change-log.md
+- A docs/service-documentation/08-category-implementation/website-development/03-technical-and-seo-audit.md
+- A docs/service-documentation/08-category-implementation/website-development/04-service-differentiation-review.md
+- A docs/service-documentation/08-category-implementation/website-development/05-validation-and-regression-report.md
+- A docs/service-documentation/08-category-implementation/website-development/06-open-decisions-and-evidence-gaps.md
+- A docs/solensa-business-positioning-trust-strategy.md
+- A docs/solensa-design-token-inventory.md
+- A docs/solensa-digital-marketing-owner-confirmed-fact-pack.md
+- A docs/solensa-image-attribution.md
+- A docs/solensa-p1-service-owner-confirmation.md
+- A docs/solensa-product-discovery-register.md
+- A docs/solensa-proposed-final-sitemap.md
+- A docs/solensa-redirect-map.md
+- A docs/solensa-route-consolidation-summary.md
+- A docs/solensa-route-keep-merge-remove-matrix.md
+- A docs/solensa-service-content-deep-audit.md
+- A docs/solensa-service-preservation-matrix.md
+- A docs/solensa-website-service-and-market-report.md
+- A e2e/example.spec.ts
+- A e2e/solensa/category4.spec.ts
+- A e2e/solensa/category5.spec.ts
+- A e2e/solensa/frontend.spec.ts
+- M eslint.config.mjs
+- A licenses/Inter-OFL-1.1.txt
+- A licenses/TailwindCSS-3.4.17-MIT.txt
+- M next.config.ts
+- M package.json
+- M package-lock.json
+- A playwright.config.ts
+- A playwright.solensa.config.ts
+- A public/images/solensa/hero-intelligence-network.webp
+- A public/images/solensa/showcase/silver-flow.webp
+- A public/images/solensa/showcase/silver-ribbon.webp
+- A public/images/solensa/showcase/silver-systems.webp
+- A public/images/solensa/showcase/silver-wire-mesh.webp
+- A public/images/solensa/solensa-mark-icon.png
+- A public/images/solensa/solensa-mark-transparent.webp
+- A public/solensa-hero-assets-v2/fonts/inter-latin-400-normal.woff2
+- A public/solensa-hero-assets-v2/fonts/inter-latin-500-normal.woff2
+- A public/solensa-hero-assets-v2/fonts/inter-latin-600-normal.woff2
+- A public/solensa-hero-assets-v2/solensa-hero.css
+- A public/solensa-hero-assets-v2/solensa-hero.js
+- M public/solensa-logo.svg
+- A public/solensa-name.html
+- A public/solensa-services-package/css/solensa-services.css
+- A public/solensa-services-package/fonts/inter-latin-400-normal.woff2
+- A public/solensa-services-package/fonts/inter-latin-500-normal.woff2
+- A public/solensa-services-package/fonts/inter-latin-600-normal.woff2
+- A public/solensa-services-package/js/solensa-services.js
+- A public/solensa-workflow-zip/solensa-website/apple-touch-icon.png
+- A public/solensa-workflow-zip/solensa-website/assets/css/orbital.min.css
+- A public/solensa-workflow-zip/solensa-website/assets/fonts/inter-latin-400-normal.woff2
+- A public/solensa-workflow-zip/solensa-website/assets/fonts/inter-latin-500-normal.woff2
+- A public/solensa-workflow-zip/solensa-website/assets/fonts/inter-latin-600-normal.woff2
+- A public/solensa-workflow-zip/solensa-website/assets/img/icon-192.png
+- A public/solensa-workflow-zip/solensa-website/assets/img/icon-512.png
+- A public/solensa-workflow-zip/solensa-website/assets/img/og-image.png
+- A public/solensa-workflow-zip/solensa-website/assets/img/solensa-logo-480.png
+- A public/solensa-workflow-zip/solensa-website/assets/img/solensa-logo-480.webp
+- A public/solensa-workflow-zip/solensa-website/assets/js/orbital.min.js
+- A public/solensa-workflow-zip/solensa-website/favicon.ico
+- A public/solensa-workflow-zip/solensa-website/index.html
+- A public/solensa-workflow-zip/solensa-website/README.md
+- A public/solensa-workflow-zip/solensa-website/site.webmanifest
+- A public/solensa-workflow-zip/solensa-website/source/orbital.src.css
+- A public/solensa-workflow-zip/solensa-website/source/orbital.src.js
+- A qa/capture-intelligence-workflow.mjs
+- A qa/capture-logo-check.mjs
+- A qa/capture-services-responsive.mjs
+- A qa/capture-workflow-half-section.mjs
+- A qa/engineering-showcase-visual-qa.mjs
+- A qa/hero-sphere-visual-qa.mjs
+- A qa/phase4-visual-qa.mjs
+- A qa/platinum-silver-qa.mjs
+- A qa/solensa-redesign-capture.mjs
+- A qa/solensa-redesign-interaction-check.mjs
+- A qa/solensa-stage-1-visual-qa.mjs
+- A qa/solensa-static-preview.mjs
+- A qa/solensa-xql-visual-comparison.mjs
+- A qa/solensa-xql-visual-transformation.mjs
+- M src/app/[slug]/page.tsx
+- M src/app/about/page.tsx
+- M src/app/admin/login/page.tsx
+- M src/app/blog/page.tsx
+- M src/app/businesses/[slug]/page.tsx
+- M src/app/businesses/page.tsx
+- M src/app/careers/page.tsx
+- A src/app/case-studies/page.tsx
+- A src/app/case-studies/template/page.tsx
+- M src/app/contact/page.tsx
+- M src/app/globals.css
+- M src/app/icon.svg
+- A src/app/industries/[slug]/page.tsx
+- A src/app/industries/page.tsx
+- M src/app/insights/page.tsx
+- M src/app/landing/page.tsx
+- M src/app/layout.tsx
+- M src/app/leadership/[slug]/page.tsx
+- M src/app/leadership/page.tsx
+- M src/app/legal/[slug]/page.tsx
+- M src/app/locations/[country]/page.tsx
+- M src/app/locations/page.tsx
+- M src/app/not-found.tsx
+- M src/app/page.tsx
+- M src/app/privacy/page.tsx
+- A src/app/projects/[slug]/page.tsx
+- A src/app/projects/page.tsx
+- M src/app/research/page.tsx
+- M src/app/services/[division]/[slug]/page.tsx
+- M src/app/services/[division]/page.tsx
+- A src/app/services/page.tsx
+- M src/app/sitemap.ts
+- A src/app/solensa-hero-v2.css
+- A src/app/solensa-services.css
+- M src/app/technology/[slug]/page.tsx
+- M src/app/technology/page.tsx
+- M src/app/terms/page.tsx
+- M src/app/unsubscribe/page.tsx
+- M src/components/admin-dashboard.tsx
+- M src/components/article-detail.tsx
+- M src/components/back-to-top.tsx
+- M src/components/change-cookie-button.tsx
+- M src/components/cookie-consent.tsx
+- M src/components/country-inquiry-form.tsx
+- M src/components/editorial-capability-card.tsx
+- A src/components/editorial-image.tsx
+- M src/components/footer.tsx
+- M src/components/header.tsx
+- M src/components/hero-carousel.tsx
+- A src/components/hero-intelligence-field.tsx
+- A src/components/home/engineering-showcase.tsx
+- A src/components/home-capability-showcase.tsx
+- A src/components/industry-visual.tsx
+- M src/components/inquiry-form.tsx
+- M src/components/insights-directory.tsx
+- A src/components/intelligence-scroll-loop.tsx
+- M src/components/language-selector.tsx
+- M src/components/locale-experience.tsx
+- M src/components/localized-content.tsx
+- M src/components/logo.tsx
+- A src/components/market-availability-notice.tsx
+- A src/components/motion/hero-motion.tsx
+- A src/components/motion/hero-sphere.tsx
+- A src/components/motion/home-perspective.tsx
+- A src/components/motion/scroll-reveal.tsx
+- A src/components/motion/site-scroll-motion.tsx
+- M src/components/newsletter-popup.tsx
+- M src/components/page-hero.tsx
+- A src/components/project-scenario-diagram.tsx
+- A src/components/project-scenarios-directory.tsx
+- A src/components/services/digital-transformation-page.tsx
+- A src/components/services/digital-transformation-service-list.tsx
+- A src/components/services/home-services-showcase.tsx
+- A src/components/services/management-systems-page.tsx
+- A src/components/services/management-systems-service-list.tsx
+- A src/components/services/mobile-application-development-page.tsx
+- A src/components/services/mobile-application-service-list.tsx
+- A src/components/services/service-category-page.tsx
+- A src/components/services/service-fluid-frame.tsx
+- A src/components/services/services-directory-page.tsx
+- A src/components/services/software-development-page.tsx
+- A src/components/services/software-development-service-list.tsx
+- A src/components/services/technology-strip.tsx
+- A src/components/services/website-development-page.tsx
+- A src/components/services/website-development-service-list.tsx
+- M src/components/services-directory.tsx
+- M src/components/service-template.tsx
+- A src/components/silver-image-frame.tsx
+- A src/components/site-breadcrumb.tsx
+- A src/components/site-ui.tsx
+- A src/components/solensa-visual-field.tsx
+- A src/components/workflow-orbit.tsx
+- M src/lib/catalog.ts
+- A src/lib/digital-transformation-content.ts
+- M src/lib/editorial-cards.ts
+- A src/lib/industry-content.ts
+- M src/lib/international.ts
+- A src/lib/management-systems-content.ts
+- A src/lib/mobile-application-development-content.ts
+- A src/lib/project-scenarios.ts
+- A src/lib/service-architecture.ts
+- M src/lib/site.ts
+- A src/lib/software-development-content.ts
+- M src/lib/translations-ar-nl.ts
+- M src/lib/translations-de-ru.ts
+- M src/lib/translations-zh-es-fr.ts
+- A src/lib/website-development-content.ts
+- M supabase/functions/_shared/email.ts
+- M supabase/functions/admin-retry-email/index.ts
+- M supabase/functions/health/index.ts
+- M supabase/functions/submit-application/index.ts
+- M supabase/functions/submit-inquiry/index.ts
+- M supabase/README.md
+- M tests/backend-security.test.mjs
+- M tests/e2e-acceptance.mjs
+- A THIRD_PARTY_NOTICES.md
+- A tools/README.md
+
+## Exclude and retain locally (869 paths)
+
+- docs/morph-extraction-report.md — third-party Morph integration/extraction report; local research only
+- docs/morph-integration-audit.md — third-party Morph integration audit; local research only
+- docs/morph-integration-review.md — third-party Morph integration review; local research only
+- docs/phase-3-asset-inventory.md — reference-derived asset inventory; local research only
+- docs/phase-3-reference-comparison.md — third-party reference comparison; local research only
+- docs/phase-4-qa-report.md — generated QA report; local-only
+- docs/platinum-silver-qa-report.md — generated QA report; local-only
+- docs/reference-extraction/animation-inventory.json — raw/reference-derived material; retain locally pending rights review
+- docs/reference-extraction/asset-inventory.md — raw/reference-derived material; retain locally pending rights review
+- docs/reference-extraction/design-tokens.json — raw/reference-derived material; retain locally pending rights review
+- docs/reference-extraction/interaction-map.json — raw/reference-derived material; retain locally pending rights review
+- docs/reference-extraction/morph-run/docs/research/design-tokens.json — raw/reference-derived material; retain locally pending rights review
+- docs/reference-extraction/morph-run/src/app/globals.css — raw/reference-derived material; retain locally pending rights review
+- docs/reference-extraction/README.md — raw/reference-derived material; retain locally pending rights review
+- docs/reference-extraction/responsive-audit.md — raw/reference-derived material; retain locally pending rights review
+- docs/reference-extraction/route-inventory.md — raw/reference-derived material; retain locally pending rights review
+- docs/reference-extraction/screenshots/desktop-services-hover-menu.png — raw/reference-derived material; retain locally pending rights review
+- docs/reference-extraction/screenshots/home-desktop-full.png — raw/reference-derived material; retain locally pending rights review
+- docs/reference-extraction/screenshots/home-initial-interaction.png — raw/reference-derived material; retain locally pending rights review
+- docs/reference-extraction/screenshots/home-mobile-full.png — raw/reference-derived material; retain locally pending rights review
+- docs/reference-extraction/screenshots/home-tablet-full.png — raw/reference-derived material; retain locally pending rights review
+- docs/reference-extraction/screenshots/mobile-menu-closed.png — raw/reference-derived material; retain locally pending rights review
+- docs/reference-extraction/screenshots/mobile-menu-open.png — raw/reference-derived material; retain locally pending rights review
+- docs/reference-extraction/screenshots/section-services-pricing.png — raw/reference-derived material; retain locally pending rights review
+- docs/solensa-design-system-specification.md — contains third-party design-reference material; local-only
+- docs/solensa-frontend-engineering-audit.md — generated engineering audit; local-only
+- docs/solensa-frontend-implementation-report.md — generated implementation report; local-only
+- docs/solensa-frontend-qa-report.md — generated QA report; local-only
+- docs/solensa-image-replacement-register.md — reference-derived image register; local-only
+- docs/solensa-industry-pages-report.md — generated page report with third-party reference notes; local-only
+- docs/solensa-interaction-animation-report.md — generated report with third-party reference notes; local-only
+- docs/solensa-master-visual-transformation.md — third-party visual-reference material; local-only
+- docs/solensa-motion-system-specification.md — contains third-party motion-reference material; local-only
+- docs/solensa-navigation-restructure.md — contains third-party navigation-reference material; local-only
+- docs/solensa-performance-follow-up-2026-12-18.md — generated performance follow-up report; local-only
+- docs/solensa-projects-case-studies-report.md — generated project/case-study report; local-only
+- docs/solensa-route-coverage-report.md — generated route QA report; local-only
+- docs/solensa-stage-1-implementation-report.md — generated implementation report with third-party reference notes; local-only
+- docs/solensa-stage-1-xql-visual-transformation.md — third-party visual-reference material; local-only
+- docs/solensa-xql-component-mapping.md — third-party component-reference material; local-only
+- docs/solensa-xql-page-implementation-map.md — third-party page-reference material; local-only
+- docs/solensa-xql-reference-design-audit.md — third-party design-reference audit; local-only
+- docs/xql-reference/ANIMATION_AND_MOTION_AUDIT.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/ASSET_MANIFEST.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/COMPLETE_SITEMAP.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/COMPONENT_INVENTORY.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/DESIGN_SYSTEM.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/DEVELOPMENT_ROADMAP.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/GITHUB_REPOSITORY_RESEARCH.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/IMPLEMENTATION_RECIPES.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/INTERACTION_AUDIT.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/LIBRARY_AND_TOOL_RECOMMENDATIONS.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/ORIGINAL_TECH_STACK.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/PACKAGE_DEPENDENCIES.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/PAGE_BY_PAGE_AUDIT.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/README.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/RECONSTRUCTION_ARCHITECTURE.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/RECONSTRUCTION_QA_CHECKLIST.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/RESPONSIVE_AUDIT.md — third-party reference audit/source documentation; local-only
+- docs/xql-reference/WEBSITE_OVERVIEW.md — third-party reference audit/source documentation; local-only
+- public/images/solensa/ai-intelligence-scroll.webp — no active application reference; local-only
+- public/images/solensa/engineering-glass-systems.jpeg — no active application reference; local-only
+- public/images/solensa/hero-intelligence-network.png — unreferenced alternate format; WebP is used; local-only
+- public/images/solensa/showcase/silver-flow.jpeg — unreferenced JPEG duplicate; WebP is used; local-only
+- public/images/solensa/showcase/silver-ribbon.jpeg — unreferenced JPEG duplicate; WebP is used; local-only
+- public/images/solensa/showcase/silver-systems.jpeg — unreferenced JPEG duplicate; WebP is used; local-only
+- public/images/solensa/showcase/silver-wire-mesh.jpeg — unreferenced JPEG duplicate; WebP is used; local-only
+- public/images/solensa/solensa-mark-stone.webp — no active application reference; local-only
+- public/images/solensa/solensa-mark-transparent.png — source/alternate asset is not used at runtime; local-only
+- public/solensa-hero-assets/solensa-hero.js — legacy asset has no application reference; local-only
+- public/solensa-workflow/apple-touch-icon.png — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- public/solensa-workflow/assets/css/orbital.min.css — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- public/solensa-workflow/assets/fonts/inter-latin-400-normal.woff2 — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- public/solensa-workflow/assets/fonts/inter-latin-500-normal.woff2 — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- public/solensa-workflow/assets/fonts/inter-latin-600-normal.woff2 — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- public/solensa-workflow/assets/img/icon-192.png — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- public/solensa-workflow/assets/img/icon-512.png — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- public/solensa-workflow/assets/img/og-image.png — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- public/solensa-workflow/assets/img/solensa-logo-480.png — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- public/solensa-workflow/assets/img/solensa-logo-480.webp — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- public/solensa-workflow/assets/js/orbital.min.js — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- public/solensa-workflow/favicon.ico — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- public/solensa-workflow/index.html — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- public/solensa-workflow/README.md — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- public/solensa-workflow/site.webmanifest — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- public/solensa-workflow/source/orbital.src.css — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- public/solensa-workflow/source/orbital.src.js — duplicate workflow package; the referenced solensa-workflow-zip package is included
+- qa/hero-sphere-review/recordings/page@f59c2f26daa04d504cfb4e9f0be63c79.webm — generated QA evidence/artifact; retain locally
+- qa/leadership-iframe-debug.png — generated QA evidence/artifact; retain locally
+- qa/leadership-name-complete.png — generated QA evidence/artifact; retain locally
+- qa/leadership-name-glyph-test.png — generated QA evidence/artifact; retain locally
+- qa/leadership-name-sharp-final.png — generated QA evidence/artifact; retain locally
+- qa/leadership-section-final.png — generated QA evidence/artifact; retain locally
+- qa/phase4-visual-results.json — generated QA evidence/artifact; retain locally
+- qa/platinum-silver-qa-results.json — generated QA evidence/artifact; retain locally
+- qa/recordings/page@3ea7caedd096863ab567208d3aa48b87.webm — generated QA evidence/artifact; retain locally
+- qa/recordings/page@95b37f33bcfae603d97909ca76e42c6b.webm — generated QA evidence/artifact; retain locally
+- qa/recordings/page@9a48d7504c5ddcbcc4d140104119cffb.webm — generated QA evidence/artifact; retain locally
+- qa/recordings/page@9c8f86b7fe7e5206527006c90b4658dd.webm — generated QA evidence/artifact; retain locally
+- qa/recordings/page@f2abcd7b8200ddcd3d4894441d8821e7.webm — generated QA evidence/artifact; retain locally
+- qa/recordings/page@f59487e724d68eca4ce71c54e48a7d8a.webm — generated QA evidence/artifact; retain locally
+- qa/recordings/solensa-editorial-scroll-final.webm — generated QA evidence/artifact; retain locally
+- qa/screenshots/capability-profile-fixed-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/capability-profile-mobile-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/current-hero-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/current-hero-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/current-perspective-mid-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/current-workflow-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/editorial-hero-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/editorial-hero-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/editorial-hero-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/editorial-hero-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/editorial-hero-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/editorial-perspective-entrance-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/editorial-perspective-mid-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/editorial-perspective-release-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/engineering-showcase-desktop.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/engineering-showcase-mobile.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/engineering-showcase-silver-hover.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/final-hero-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/final-hero-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/final-hero-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/final-hero-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/final-hero-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/final-perspective-entrance-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/final-perspective-mid-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/final-perspective-mobile-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/final-runtime.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/final-services-transition-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/hero-image-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/hero-image-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/hero-intro-after.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/hero-intro-settled.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/hero-scroll-mobile-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/hero-scroll-next-section-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/hero-scroll-statement-mid-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/hero-scroll-statement-start-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/hero-scroll-top-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/hero-smaller-perspective-black-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/hero-sphere-desktop.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/hero-sphere-final-check.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/hero-sphere-forming.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/hero-sphere-wires-after.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/hero-three-line-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/hero-three-line-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/home-editorial-hero-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/home-editorial-mobile-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/home-editorial-perspective-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/home-editorial-perspective-mid-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/navigation-desktop-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/navigation-desktop-globe-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/navigation-globe-open-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/navigation-insights-open-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/navigation-mobile-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/navigation-mobile-menu-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/navigation-services-open-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_ai-intelligent-automation_-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_ai-intelligent-automation_-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_ai-intelligent-automation_-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_ai-intelligent-automation_-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_ai-intelligent-automation_-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_cloud-infrastructure_-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_cloud-infrastructure_-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_cloud-infrastructure_-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_cloud-infrastructure_-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_cloud-infrastructure_-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_custom-software-development_-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_custom-software-development_-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_custom-software-development_-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_custom-software-development_-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_custom-software-development_-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_enterprise-systems_-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_enterprise-systems_-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_enterprise-systems_-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_enterprise-systems_-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_enterprise-systems_-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_mobile-app-development_-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_mobile-app-development_-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_mobile-app-development_-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_mobile-app-development_-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_mobile-app-development_-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_web-development_-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_web-development_-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_web-development_-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_web-development_-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/phase4/services_web-development_-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/about-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/about-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/about-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/about-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/about-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/about-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/admin__login-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/admin__login-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/admin__login-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/admin__login-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/admin__login-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/admin__login-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/blog-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/blog-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/blog-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/blog-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/blog-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/blog-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/careers-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/careers-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/careers-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/careers-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/careers-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/careers-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/contact-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/contact-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/contact-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/contact-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/contact-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/contact-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/home-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/home-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/home-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/home-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/home-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/home-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/leadership-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/leadership-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/leadership-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/leadership-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/leadership-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/leadership-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/legal__terms-of-use-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/legal__terms-of-use-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/legal__terms-of-use-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/legal__terms-of-use-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/legal__terms-of-use-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/legal__terms-of-use-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/locations-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/locations-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/locations-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/locations-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/locations-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/locations-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/research-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/research-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/research-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/research-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/research-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/research-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/services__software-development-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/services__software-development-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/services__software-development-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/services__software-development-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/services__software-development-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/services__software-development-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/services-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/services-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/services-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/services-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/services-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/services-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/technology-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/technology-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/technology-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/technology-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/technology-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/after/technology-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/before/phase4-services/services_-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/before/phase4-services/services_-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/before/phase4-services/services_-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/before/phase4-services/services_-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/before/phase4-services/services_-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/before/phase4-services/services_ai-intelligent-automation_-1280.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/before/phase4-services/services_ai-intelligent-automation_-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/before/phase4-services/services_ai-intelligent-automation_-360.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/before/phase4-services/services_ai-intelligent-automation_-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/platinum-silver/before/phase4-services/services_ai-intelligent-automation_-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/reference-video-0.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/reference-video-1.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/reference-video-2.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/reference-video-3.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/reference-video-4.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/reference-video-5.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/reference-video-6.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/reference-video-7.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/reference-video-check.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1024--case-studies-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1024--case-studies-template-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1024--contact-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1024-home.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1024--industries-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1024--industries-healthcare-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1024--projects-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1024--projects-connected-enterprise-workflows-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1024--services-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1280--case-studies-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1280--case-studies-template-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1280--contact-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1280-home.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1280--industries-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1280--industries-healthcare-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1280--projects-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1280--projects-connected-enterprise-workflows-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1280--services-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1440--case-studies-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1440--case-studies-template-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1440--contact-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1440-home.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1440--industries-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1440--industries-healthcare-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1440--projects-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1440--projects-connected-enterprise-workflows-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1440--services-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1920--case-studies-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1920--case-studies-template-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1920--contact-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1920-home.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1920--industries-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1920--industries-healthcare-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1920--projects-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1920--projects-connected-enterprise-workflows-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/1920--services-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/360--case-studies-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/360--case-studies-template-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/360--contact-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/360-home.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/360--industries-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/360--industries-healthcare-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/360--projects-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/360--projects-connected-enterprise-workflows-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/360--services-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/375--case-studies-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/375--case-studies-template-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/375--contact-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/375-home.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/375--industries-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/375--industries-healthcare-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/375--projects-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/375--projects-connected-enterprise-workflows-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/375--services-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/390--case-studies-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/390--case-studies-template-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/390--contact-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/390-home.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/390--industries-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/390--industries-healthcare-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/390--projects-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/390--projects-connected-enterprise-workflows-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/390--services-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/768--case-studies-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/768--case-studies-template-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/768--contact-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/768-home.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/768--industries-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/768--industries-healthcare-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/768--projects-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/768--projects-connected-enterprise-workflows-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-completion/768--services-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-intelligence-loop/stage-03-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-intelligence-loop/stage-03-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-recording-10s.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-recording-14s.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/about-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/about-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/about-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/about-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/article-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/article-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/article-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/article-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/business-division-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/business-division-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/business-division-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/business-division-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/careers-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/careers-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/careers-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/careers-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/contact-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/contact-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/contact-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/contact-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/home-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/home-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/home-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/home-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/industry-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/industry-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/industry-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/industry-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/insights-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/insights-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/insights-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/insights-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/intelligence-workflow-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/intelligence-workflow-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/intelligence-workflow-metrics.json — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/leadership-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/leadership-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/leadership-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/leadership-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/metrics.json — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/navigation-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/navigation-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/navigation-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/projects-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/projects-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/projects-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/projects-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/project-scenario-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/project-scenario-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/project-scenario-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/project-scenario-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/research-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/research-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/research-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/research-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/service-detail-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/service-detail-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/service-detail-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/service-detail-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/services-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/services-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/services-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/services-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/services-metrics.json — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/technology-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/technology-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/technology-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/technology-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/workflow-right-half-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/workflow-square-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/after/workflow-square-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/about-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/about-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/about-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/about-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/article-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/article-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/article-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/article-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/business-division-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/business-division-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/business-division-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/business-division-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/careers-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/careers-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/careers-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/careers-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/contact-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/contact-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/contact-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/contact-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/home-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/home-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/home-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/home-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/industry-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/industry-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/industry-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/industry-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/insights-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/insights-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/insights-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/insights-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/leadership-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/leadership-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/leadership-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/leadership-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/metrics.json — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/navigation-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/navigation-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/navigation-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/projects-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/projects-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/projects-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/projects-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/project-scenario-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/project-scenario-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/project-scenario-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/project-scenario-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/research-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/research-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/research-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/research-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/service-detail-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/service-detail-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/service-detail-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/service-detail-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/services-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/services-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/services-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/services-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/technology-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/technology-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/technology-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-redesign-2026-12-14/before/technology-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/contact-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/contact-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/contact-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/contact-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/corporate-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/corporate-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/corporate-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/corporate-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/editorial-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/editorial-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/editorial-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/editorial-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/industry-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/industry-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/industry-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/industry-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/project-directory-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/project-directory-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/project-directory-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/project-directory-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/project-scenario-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/project-scenario-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/project-scenario-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/project-scenario-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/research-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/research-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/research-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/research-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/service-detail-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/service-detail-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/service-detail-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/service-detail-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/services-directory-1024.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/services-directory-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/services-directory-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-stage-1/services-directory-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/1024--contact-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/1024-home.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/1024--services-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/1280--contact-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/1280-home.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/1280--services-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/1440--contact-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/1440-home.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/1440--services-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/1920--contact-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/1920-home.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/1920--services-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/360--contact-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/360-home.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/360--services-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/375--contact-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/375-home.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/375--services-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/390--contact-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/390-home.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/390--services-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/768--contact-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/768-home.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-transfer/768--services-.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/about-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/about-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/about-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/about-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/business-division-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/business-division-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/business-division-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/business-division-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/careers-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/careers-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/careers-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/careers-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/contact-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/contact-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/contact-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/contact-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-01-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-01-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-01-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-01-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-02-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-02-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-02-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-02-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-03-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-03-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-03-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-03-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-04-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-04-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-04-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-04-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-05-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-05-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-05-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-05-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-06-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-06-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-06-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-06-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-07-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-07-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-07-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-07-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-08-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-08-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-08-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/home-section-08-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/industry-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/industry-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/industry-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/industry-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/insights-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/insights-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/insights-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/insights-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/leadership-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/leadership-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/leadership-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/leadership-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/navigation-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/navigation-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/navigation-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/navigation-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/projects-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/projects-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/projects-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/projects-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/project-scenario-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/project-scenario-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/project-scenario-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/project-scenario-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/research-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/research-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/research-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/research-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/service-detail-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/service-detail-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/service-detail-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/service-detail-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/services-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/services-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/services-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/services-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/technology-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/technology-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/technology-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after/technology-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/after-metrics.json — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/about-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/about-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/about-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/about-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/business-division-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/business-division-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/business-division-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/business-division-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/careers-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/careers-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/careers-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/careers-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/contact-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/contact-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/contact-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/contact-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-01-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-01-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-01-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-01-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-02-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-02-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-02-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-02-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-03-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-03-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-03-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-03-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-04-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-04-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-04-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-04-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-05-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-05-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-05-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-05-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-06-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-06-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-06-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-06-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-07-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-07-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-07-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-07-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-08-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-08-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-08-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/home-section-08-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/industry-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/industry-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/industry-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/industry-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/insights-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/insights-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/insights-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/insights-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/leadership-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/leadership-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/leadership-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/leadership-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/navigation-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/navigation-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/navigation-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/navigation-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/projects-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/projects-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/projects-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/projects-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/project-scenario-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/project-scenario-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/project-scenario-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/project-scenario-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/research-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/research-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/research-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/research-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/service-detail-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/service-detail-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/service-detail-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/service-detail-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/services-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/services-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/services-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/services-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/technology-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/technology-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/technology-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before/technology-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/before-metrics.json — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/about-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/about-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/about-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/about-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/business-capabilities-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/business-capabilities-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/business-capabilities-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/business-capabilities-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/business-division-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/business-division-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/business-division-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/business-division-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/careers-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/careers-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/careers-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/careers-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/contact-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/contact-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/contact-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/contact-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/engineering-proof-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/engineering-proof-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/engineering-proof-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/engineering-proof-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/homepage-full-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/homepage-full-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/homepage-full-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/homepage-full-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/industry-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/industry-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/industry-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/industry-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/insights-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/insights-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/insights-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/insights-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/insights-page-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/insights-page-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/insights-page-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/insights-page-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/leadership-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/leadership-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/leadership-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/leadership-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/leadership-page-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/leadership-page-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/leadership-page-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/leadership-page-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/markets-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/markets-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/markets-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/markets-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/navigation-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/navigation-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/navigation-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/navigation-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/operating-approach-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/operating-approach-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/operating-approach-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/operating-approach-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/projects-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/projects-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/projects-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/projects-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/project-scenario-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/project-scenario-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/project-scenario-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/project-scenario-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/research-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/research-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/research-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/research-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/service-detail-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/service-detail-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/service-detail-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/service-detail-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/services-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/services-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/services-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/services-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/technology-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/technology-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/technology-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/technology-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/technology-diagram-1440.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/technology-diagram-1920.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/technology-diagram-390.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/solensa-xql-visual-transformation/comparison/technology-diagram-768.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/v2-intro.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/v2-settled.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/xql-image-capabilities-desktop.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/xql-image-capabilities-desktop-final.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/xql-image-capabilities-mobile.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/xql-image-capabilities-mobile-final.png — generated QA evidence/artifact; retain locally
+- qa/screenshots/xql-recording-reference.png — generated QA evidence/artifact; retain locally
+- qa/solensa-frontend-axe.json — generated QA evidence/artifact; retain locally
+- qa/solensa-frontend-runtime.json — generated QA evidence/artifact; retain locally
+- qa/solensa-name-frame.png — generated QA evidence/artifact; retain locally
+- qa/solensa-name-isolated-frame.png — generated QA evidence/artifact; retain locally
+- qa/solensa-stage-1-visual-results.json — generated QA evidence/artifact; retain locally
+- tools/morph/ — nested third-party repository/tooling; retain locally pending license review
+- tools/morph-repo/ — nested third-party repository/tooling; retain locally pending license review
+- website-research/website-research/ui-clone-skills/ — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/capture.mjs — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/crawl-all-pages.mjs — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/crawl-pages.mjs — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/generate-sitemap-doc.mjs — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/home-observations.json — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/interaction-observations.json — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/keyboard-observations.json — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/menu-observations.json — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/page-audit.json — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/probe-keyboard.mjs — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/sanitize-observations.mjs — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/screenshots/desktop-services-hover-menu.png — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/screenshots/home-desktop-full.png — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/screenshots/home-initial-interaction.png — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/screenshots/home-mobile-full.png — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/screenshots/home-tablet-full.png — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/screenshots/mobile-menu-closed.png — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/screenshots/mobile-menu-open.png — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/screenshots/section-services-pricing.png — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/technology-forensics.mjs — competitor research captures/data or nested third-party source; retain locally
+- website-research/xql-audit/technology-observations.json — competitor research captures/data or nested third-party source; retain locally
+
+## Scope
+
+The proposal includes approved website source, shared infrastructure, service routes and catalogue, five implemented service categories, Supabase code, configuration, tests, licenses, and referenced runtime assets. It retains the active hero v2, services package and workflow ZIP package. It excludes the unreferenced legacy hero file, duplicate workflow package, unreferenced/alternate images, third-party reference materials, generated QA reports, screenshots, recordings, caches and nested third-party source. Excluded files remain in the worktree.
