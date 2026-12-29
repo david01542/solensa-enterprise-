@@ -8,8 +8,8 @@ import {
   sha256Hex,
 } from "../_shared/crypto.ts";
 import {
-  getAdminNotificationEmail,
   isDomainVerifiedForVisitorEmail,
+  sendAdminNotificationEmail,
   sendResendEmail,
 } from "../_shared/email.ts";
 import { createServiceClient } from "../_shared/supabase.ts";
@@ -168,9 +168,7 @@ Deno.serve(async (request: Request) => {
     );
   }
 
-  const adminEmail = getAdminNotificationEmail();
-  const adminResult = await sendResendEmail({
-    to: adminEmail,
+  const adminResult = await sendAdminNotificationEmail({
     replyTo: data.email,
     subject: `[Solensa Careers ${saved.reference_code}] ${data.position} — ${data.name}`,
     html: `

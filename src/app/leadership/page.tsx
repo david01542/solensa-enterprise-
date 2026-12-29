@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/leadership" },
 };
 
-const cardTints = ["#FFF9F4", "#FDECE2", "#DCF0FA"];
+const profileSlugs = ["ali-hamza", "ali-hussain", "sajeel-amjad"];
 
 export default function LeadershipPage() {
   return (
@@ -19,64 +19,50 @@ export default function LeadershipPage() {
         eyebrow="Executive Leadership"
         title="The People Behind the Vision"
         description="A founding leadership team and research practice shaping the direction of Solensa Enterprise."
-        image="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2200&q=85"
-        imageAlt="Professional corporate environment representing Solensa Enterprise leadership"
+        visualSrc="/images/solensa/showcase/silver-systems.webp"
+        visualAlt="Layered silver glass structures representing a connected organization"
       />
-      <section className="bg-[#FBF7F3] py-24">
-        <div className="container-main">
-          <p className="eyebrow mb-10 text-[#B94B2B]">Founding Leadership</p>
-          <div className="grid gap-8 md:grid-cols-3">
+      <section className="bg-[var(--solensa-white)] py-20 sm:py-28">
+        <div className="container-main grid gap-12 lg:grid-cols-[.65fr_1.35fr] lg:gap-20">
+          <div>
+            <p className="eyebrow text-[var(--solensa-gunmetal)]">Founding Leadership</p>
+            <h2 className="mt-6 max-w-[10ch] font-serif text-4xl leading-[1.02] tracking-[-.045em] text-[var(--solensa-obsidian)] sm:text-5xl">A team shaping what comes next.</h2>
+            <p className="mt-6 max-w-md text-sm leading-7 text-[var(--solensa-graphite)]/72">Meet the founders and explore their roles in building Solensa Enterprise.</p>
+          </div>
+          <div className="border-t border-[var(--solensa-obsidian)]/20">
             {leaders.map((leader, index) => (
-              <article
+              <Link
                 key={leader.name}
-                style={{ backgroundColor: cardTints[index % cardTints.length] }}
-                className="editorial-card-shadow flex flex-col justify-between rounded-xl border border-[#162E3A]/8 p-7"
+                href={`/leadership/${profileSlugs[index]}`}
+                className="group grid min-h-32 grid-cols-[42px_1fr_22px] items-center gap-4 border-b border-[var(--solensa-obsidian)]/16 py-6 text-[var(--solensa-obsidian)] transition-colors hover:bg-[var(--solensa-obsidian)]/[.025] sm:grid-cols-[62px_1fr_24px] sm:gap-6"
               >
-                <div>
-                  <div className="flex h-64 items-end rounded-lg bg-[#162E3A] p-7">
-                    <span className="font-serif text-8xl text-[#F4A588]/40">{leader.initials}</span>
-                  </div>
-                  <div className="pt-7">
-                    <h2 className="font-serif text-4xl text-[#162E3A]">{leader.name}</h2>
-                    <p className="mt-2 text-xs font-bold uppercase tracking-[.14em] text-[#B94B2B]">
-                      {leader.role}
-                    </p>
-                    <p className="mt-5 text-sm leading-7 text-[#162E3A]/72">{leader.bio}</p>
-                  </div>
-                </div>
-                <Link
-                  href={`/leadership/${["ali-hamza", "ali-hussain", "sajeel-amjad"][index]}`}
-                  className="mt-7 inline-flex items-center gap-2 border-t border-[#162E3A]/15 pt-5 text-xs font-bold uppercase tracking-[.12em] text-[#162E3A] transition hover:text-[#B94B2B]"
-                >
-                  View profile <ArrowUpRight size={14} />
-                </Link>
-              </article>
+                <span className="self-start pt-2 text-[10px] font-semibold tracking-[.12em] text-[var(--solensa-gunmetal)]">0{index + 1}</span>
+                <span className="grid gap-2">
+                  <strong className="font-serif text-2xl font-normal tracking-[-.03em] sm:text-4xl">{leader.name}</strong>
+                  <span className="text-[10px] font-semibold uppercase tracking-[.12em] text-[var(--solensa-gunmetal)]">{leader.role}</span>
+                  <span className="max-w-2xl text-sm leading-6 text-[var(--solensa-graphite)]/72">{leader.bio}</span>
+                </span>
+                <ArrowUpRight aria-hidden="true" size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
             ))}
           </div>
         </div>
       </section>
-      <section className="bg-[#162E3A] py-24 text-[#FBF7F3]">
-        <div className="container-main grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
-          <p className="eyebrow text-[#F4A588]">Research &amp; Innovation</p>
-          <div className="rounded-xl border border-[#FBF7F3]/12 bg-[#10232D] p-8 sm:p-10">
-            <div className="flex h-56 items-end rounded-lg bg-[#EC8866] p-8">
-              <span className="font-serif text-8xl text-[#10232D]/35">HY</span>
-            </div>
-            <h2 className="mt-7 font-serif text-4xl">Hammad Younas</h2>
-            <p className="mt-2 text-xs font-bold uppercase tracking-[.14em] text-[#F4A588]">
-              Researcher
-            </p>
-            <p className="mt-6 max-w-2xl leading-8 text-[#FBF7F3]/74">
-              A member of the research and innovation practice, contributing to technical
-              exploration and the development of new technology concepts.
-            </p>
-            <Link
-              href="/leadership/hammad-younas"
-              className="mt-8 inline-flex items-center gap-3 border-b border-[#F4A588]/45 pb-2 text-sm text-[#F4A588] transition hover:border-[#FBF7F3] hover:text-[#FBF7F3]"
-            >
-              View profile <ArrowUpRight size={16} />
-            </Link>
+      <section className="bg-[var(--solensa-obsidian)] py-20 text-[var(--solensa-white)] sm:py-28">
+        <div className="container-main grid gap-10 lg:grid-cols-[.65fr_1.35fr] lg:gap-20">
+          <div>
+            <p className="eyebrow text-[var(--solensa-platinum)]">Research &amp; Innovation</p>
+            <h2 className="mt-6 max-w-[11ch] font-serif text-4xl leading-[1.02] tracking-[-.045em] sm:text-5xl">Questions that move technology forward.</h2>
           </div>
+          <article className="grid gap-6 border-t border-[var(--solensa-white)]/20 pt-7 sm:grid-cols-[1fr_auto] sm:items-end">
+            <div>
+              <h3 className="font-serif text-3xl tracking-[-.035em] sm:text-4xl">Hammad Younas</h3>
+              <p className="mt-2 text-[10px] font-semibold uppercase tracking-[.12em] text-[var(--solensa-platinum)]">Researcher</p>
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-[var(--solensa-white)]/72">A member of the research and innovation practice, contributing to technical exploration and the development of new technology concepts.</p>
+            </div>
+            <Link href="/leadership/hammad-younas" className="inline-flex items-center gap-2 border-b border-[var(--solensa-platinum)]/45 pb-2 text-xs font-semibold uppercase tracking-[.1em] text-[var(--solensa-platinum)] transition hover:border-white hover:text-white">View profile <ArrowUpRight size={15} /></Link>
+          </article>
+          <p className="text-xs leading-6 text-[var(--solensa-white)]/45 lg:col-start-2">Leadership portraits will be added when approved photographs are available.</p>
         </div>
       </section>
     </>

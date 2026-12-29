@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/page-hero";
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { InquiryForm } from "@/components/inquiry-form";
+import { SilverImageFrame } from "@/components/silver-image-frame";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -10,32 +12,32 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <>
-      <PageHero
-        eyebrow="Contact"
-        title="Start a meaningful conversation."
-        description="For enterprise partnerships, technology development, research collaboration and general inquiries."
-        image="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2200&q=85"
-        imageAlt="Meeting space for business and technology discussions"
-      />
-      <section className="bg-[#FBF7F3] py-24">
-        <div className="container-main grid gap-16 lg:grid-cols-[.7fr_1.3fr]">
+    <div className="contact-page">
+      <section className="contact-intro" aria-labelledby="contact-heading">
+        <div className="container-main contact-intro-inner contact-intro-layout">
           <div>
-            <p className="eyebrow mb-8 text-[#B94B2B]">How Can We Help?</p>
-            <div className="space-y-5 text-sm leading-7 text-[#162E3A]/72">
-              <p>General inquiries</p>
-              <p>Enterprise partnerships</p>
-              <p>Technology development inquiries</p>
-              <p>Research collaborations</p>
-              <p>Business proposals</p>
-              <p>Careers inquiries</p>
-            </div>
+            <p className="eyebrow contact-eyebrow">Solensa Enterprise / Contact</p>
+            <h1 id="contact-heading">Let&apos;s talk?</h1>
+            <p className="contact-intro-copy">Tell us what you&apos;re working on and where you want to go next.</p>
+            <Link href="#inquiry-form" className="contact-intro-link contact-intro-primary">Start a conversation <ArrowUpRight aria-hidden="true" size={17} /></Link>
           </div>
-          <div className="editorial-card-shadow rounded-xl border border-[#162E3A]/8 bg-[#FFF9F4] p-8 sm:p-10">
+          <div className="contact-intro-action">
+            <SilverImageFrame src="/images/solensa/showcase/silver-flow.webp" alt="Silver fluid form representing a conversation taking shape" caption="Solensa Enterprise / Contact" />
+            <p>For enterprise partnerships, technology development, research collaboration and general inquiries.</p>
+          </div>
+        </div>
+      </section>
+      <section className="contact-form-section" aria-label="Send Solensa an inquiry">
+        <div className="container-main contact-form-layout">
+          <div className="contact-form-aside">
+            <p className="eyebrow">How can we help?</p>
+            <p>Share a little context and the right person on our team will follow up.</p>
+          </div>
+          <div id="inquiry-form" className="contact-form-card">
             <InquiryForm />
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

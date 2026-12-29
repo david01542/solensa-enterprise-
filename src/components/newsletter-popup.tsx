@@ -119,7 +119,7 @@ export function NewsletterPopup() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileReset, setTurnstileReset] = useState(0);
   const websiteRef = useRef<HTMLInputElement | null>(null);
-  const dialogRef = useRef<HTMLElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
 
   const handleTokenChange = useCallback((token: string) => {
     setTurnstileToken(token);
@@ -226,26 +226,26 @@ export function NewsletterPopup() {
   if (!open) return null;
 
   return (
-    <aside
+    <div
       ref={dialogRef}
       dir={localeInfo?.dir}
       role="dialog"
       aria-modal="true"
       aria-label={copy.title}
-      className="fixed inset-0 z-[75] flex items-end justify-center bg-[#10232D]/55 p-4 backdrop-blur-xs sm:items-center"
+      className="fixed inset-0 z-[75] flex items-end justify-center bg-[var(--solensa-obsidian)]/55 p-4 backdrop-blur-xs sm:items-center"
     >
-      <div className="relative w-full max-w-lg rounded-xl border border-[#162E3A]/10 bg-[#FBF7F3] p-7 text-[#162E3A] shadow-2xl sm:p-10">
+      <div className="relative w-full max-w-lg rounded-xl border border-[var(--solensa-obsidian)]/10 bg-[var(--solensa-white)] p-7 text-[var(--solensa-obsidian)] shadow-2xl sm:p-10">
         <button
           type="button"
           onClick={dismiss}
           aria-label={copy.close}
-          className="absolute right-5 top-5 rounded-lg p-2 transition hover:bg-[#162E3A]/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B94B2B]"
+          className="absolute right-5 top-5 rounded-lg p-2 transition hover:bg-[var(--solensa-obsidian)]/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--solensa-gunmetal)]"
         >
           <X size={20} />
         </button>
-        <p className="eyebrow text-[#B94B2B]">Solensa Enterprise</p>
+        <p className="eyebrow text-[var(--solensa-gunmetal)]">Solensa Enterprise</p>
         <h2 className="mt-5 max-w-sm font-serif text-4xl">{copy.title}</h2>
-        <p className="mt-4 leading-7 text-[#162E3A]/72">{copy.description}</p>
+        <p className="mt-4 leading-7 text-[var(--solensa-obsidian)]/72">{copy.description}</p>
         <form onSubmit={handleSubscribe} className="mt-6 space-y-4">
           <div aria-hidden="true" className="hidden">
             <input ref={websiteRef} type="text" name="website" tabIndex={-1} autoComplete="off" />
@@ -262,10 +262,10 @@ export function NewsletterPopup() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={copy.placeholder}
-              className="mt-2 w-full rounded-lg border border-[#162E3A]/25 bg-transparent px-4 py-3 text-sm outline-none transition focus:border-[#B94B2B]"
+              className="mt-2 w-full rounded-lg border border-[var(--solensa-obsidian)]/25 bg-transparent px-4 py-3 text-sm outline-none transition focus:border-[var(--solensa-gunmetal)]"
             />
           </div>
-          <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-5 text-[#162E3A]/78">
+          <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-5 text-[var(--solensa-obsidian)]/78">
             <input
               type="checkbox"
               checked={consentGiven}
@@ -278,29 +278,29 @@ export function NewsletterPopup() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-[#162E3A] px-5 py-4 text-sm font-semibold text-[#FBF7F3] transition hover:bg-[#B94B2B] disabled:cursor-not-allowed disabled:opacity-60"
+            className="site-form-submit w-full rounded-lg px-5 py-4 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? copy.submitting : copy.submit}
           </button>
         </form>
         {statusMessage && (
-          <p role="status" className="mt-4 text-sm text-[#162E3A]">
+          <p role="status" className="mt-4 text-sm text-[var(--solensa-obsidian)]">
             {statusMessage}
           </p>
         )}
         {errorMessage && (
-          <p role="alert" className="mt-4 text-sm text-[#B94B2B]">
+          <p role="alert" className="mt-4 text-sm text-[var(--solensa-gunmetal)]">
             {errorMessage}
           </p>
         )}
         <button
           type="button"
           onClick={dismiss}
-          className="mt-5 w-full py-2 text-sm text-[#162E3A]/70 underline underline-offset-4"
+          className="mt-5 w-full py-2 text-sm text-[var(--solensa-obsidian)]/70 underline underline-offset-4"
         >
           {copy.dismiss}
         </button>
       </div>
-    </aside>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 import { handlePreflight, jsonResponse, resolveCorsOrigin } from "../_shared/cors.ts";
 import { escapeHtml, extractClientIp, hashClientIp } from "../_shared/crypto.ts";
-import { getAdminNotificationEmail, sendResendEmail } from "../_shared/email.ts";
+import { sendAdminNotificationEmail } from "../_shared/email.ts";
 import { getRequiredIpSalt } from "../_shared/env.ts";
 import { createAnonClientWithJwt, createServiceClient } from "../_shared/supabase.ts";
 
@@ -54,7 +54,6 @@ Deno.serve(async (request: Request) => {
     return jsonResponse({ ok: false, error: "Valid entityType and UUID id are required." }, 400, corsOrigin);
   }
 
-  const adminEmail = getAdminNotificationEmail();
   const saltCheck = getRequiredIpSalt();
   const ipHash = await hashClientIp(extractClientIp(request), saltCheck.ok ? saltCheck.salt : "solensa-admin-fallback");
 
@@ -69,8 +68,7 @@ Deno.serve(async (request: Request) => {
       return jsonResponse({ ok: false, error: "Inquiry not found." }, 404, corsOrigin);
     }
 
-    const result = await sendResendEmail({
-      to: adminEmail,
+    const result = await sendAdminNotificationEmail({
       replyTo: row.email,
       subject: `[Solensa Inquiry Retry ${row.reference_code}] ${row.full_name}`,
       html: `
@@ -117,8 +115,7 @@ Deno.serve(async (request: Request) => {
     return jsonResponse({ ok: false, error: "Job application not found." }, 404, corsOrigin);
   }
 
-  const result = await sendResendEmail({
-    to: adminEmail,
+  const result = await sendAdminNotificationEmail({
     replyTo: appRow.applicant_email,
     subject: `[Solensa Careers Retry ${appRow.reference_code}] ${appRow.position} — ${appRow.applicant_name}`,
     html: `

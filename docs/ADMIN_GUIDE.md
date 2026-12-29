@@ -6,7 +6,7 @@ Public self-registration is disabled (`enable_signup = false`). To grant admin a
 2. Copy their `User UID` and insert a row into `public.admin_profiles`:
    ```sql
    INSERT INTO public.admin_profiles (id, email, full_name, role, is_active)
-   VALUES ('<AUTH_USER_UUID>', 'davidryan01542@gmail.com', 'Solensa Administrator', 'super_admin', true);
+   VALUES ('<AUTH_USER_UUID>', 'admin@example.test', 'Solensa Administrator', 'super_admin', true);
    ```
 3. To revoke access immediately, set `is_active = false` in `public.admin_profiles`.
 

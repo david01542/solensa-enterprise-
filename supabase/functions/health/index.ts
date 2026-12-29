@@ -34,7 +34,12 @@ Deno.serve(async (request: Request) => {
     }
   }
 
-  const healthy = envStatus.ok && dbHealthy && storageHealthy;
+  const emailConfigured = Boolean(Deno.env.get("RESEND_API_KEY")?.trim());
+  const turnstileConfigured =
+    Deno.env.get("TURNSTILE_ENABLED")?.trim().toLowerCase() === "false" ||
+    Boolean(Deno.env.get("TURNSTILE_SECRET_KEY")?.trim());
+  const healthy =
+    envStatus.ok && dbHealthy && storageHealthy && emailConfigured && turnstileConfigured;
 
   return jsonResponse(
     {
@@ -44,10 +49,8 @@ Deno.serve(async (request: Request) => {
         env: envStatus.ok,
         database: dbHealthy,
         privateStorage: storageHealthy,
-        emailConfigured: Boolean(Deno.env.get("RESEND_API_KEY")?.trim()),
-        turnstileConfigured:
-          Deno.env.get("TURNSTILE_ENABLED")?.trim().toLowerCase() === "false" ||
-          Boolean(Deno.env.get("TURNSTILE_SECRET_KEY")?.trim()),
+        emailConfigured,
+        turnstileConfigured,
       },
       timestamp: new Date().toISOString(),
     },

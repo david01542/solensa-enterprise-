@@ -3,6 +3,7 @@
 import { cloneElement, createContext, isValidElement, useCallback, useContext, useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { getLocaleFromPath, translateText, type TranslationCatalog } from "@/lib/localization";
+import { siteTranslations } from "@/lib/translations";
 
 const translatedAttributes = new Set(["alt", "aria-label", "placeholder", "title"]);
 const translatedComponentProps = new Set(["backLabel", "description", "eyebrow", "imageAlt", "title"]);
@@ -106,7 +107,13 @@ function localizeData(value: unknown, locale: ReturnType<typeof getLocaleFromPat
 
 function localizeNode(node: ReactNode, locale: ReturnType<typeof getLocaleFromPath>, translations: TranslationCatalog): ReactNode {
   if (typeof node === "string") return translateText(locale, node, translations);
-  if (Array.isArray(node)) return node.map((child) => localizeNode(child, locale, translations));
+  if (Array.isArray(node)) {
+    return node.map((child, index) => {
+      const localizedChild = localizeNode(child, locale, translations);
+      if (!isValidElement(localizedChild) || localizedChild.key !== null) return localizedChild;
+      return cloneElement(localizedChild, { key: `localized-child-${index}` });
+    });
+  }
   if (!isValidElement(node)) return node;
 
   const props = node.props as Record<string, unknown>;
@@ -140,10 +147,8 @@ const TranslationContext = createContext<TranslationContextValue | null>(null);
 
 export function LocalizedContent({
   children,
-  translations,
 }: {
   children: ReactNode;
-  translations: TranslationCatalog;
 }) {
   const pathname = usePathname() ?? "/";
   const locale = useSyncExternalStore(
@@ -151,6 +156,7 @@ export function LocalizedContent({
     () => getLocaleFromPath(pathname),
     getServerLocale,
   );
+  const translations = siteTranslations;
   const t = useCallback((text: string) => translateText(locale, text, translations), [locale, translations]);
   const translateData = useCallback(
     <T,>(value: T) => localizeData(value, locale, translations) as T,

@@ -23,7 +23,7 @@
 | Setting | Development | Production |
 | :--- | :--- | :--- |
 | **Supabase Project** | Dedicated dev project | Separate production project |
-| **Admin Auth** | Test admin account (`enable_signup = false`) | Real admin account (`davidryan01542@gmail.com`) |
+| **Admin Auth** | Test admin account (`enable_signup = false`) | Real admin account (`admin@example.test`) |
 | **Turnstile Keys** | Cloudflare test site/secret keys | Production Cloudflare Turnstile keys for `solensaenterprise.com` |
 | **Resend Sender** | `onboarding@resend.dev` (`RESEND_DOMAIN_VERIFIED=false`) | `Solensa Enterprise <notifications@solensaenterprise.com>` (`RESEND_DOMAIN_VERIFIED=true` after SPF/DKIM DNS verification) |
 | **ALLOWED_ORIGINS** | `http://localhost:3000,https://<preview-host>` | `https://solensaenterprise.com,https://www.solensaenterprise.com` |

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Solensa Enterprise — liquid name</title>
+<style>html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#080a0c}</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     SOLENSA ENTERPRISE · silver venom liquid name
+     HOW TO USE: copy everything from "COPY FROM HERE" to "COPY TO HERE"
+     and paste it anywhere in your page. It is one box: it needs no other
+     files, no libraries, no images.
+
+     What it does: loose liquid dots drift, then flow together and form the
+     name. Move the cursor: the liquid parts and re-forms. Click or tap: it
+     bursts and re-forms. After a few seconds it dissolves into dots and
+     builds the name again (data-loop="false" keeps it formed).
+
+     Options on the box:  data-loop="true|false"   data-hold="7000" (ms the name stays formed)
+     Size: change .sn width/aspect-ratio in the CSS below.
+     ===================================================================== -->
+
+<!-- ============================ COPY FROM HERE ============================ -->
+<style>
+.sn{position:relative;width:100%;max-width:none;margin:0;aspect-ratio:552/244;min-height:190px;
+  background:radial-gradient(120% 100% at 50% 40%,#0c1013 0%,#05070a 72%);
+  border-radius:0;overflow:hidden;isolation:isolate;cursor:default;touch-action:pan-y;
+  -webkit-user-select:none;user-select:none;box-shadow:none}
+.sn canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sn::before,.sn::after{content:'+';position:absolute;top:14px;z-index:2;font:300 16px/1 Inter,Arial,sans-serif;color:rgba(207,233,220,.35);pointer-events:none}
+.sn::before{left:18px}.sn::after{right:18px}
+.sn__fallback{display:none;position:absolute;inset:0;place-content:center;text-align:center;color:#e9eef3;
+  font:500 clamp(28px,8vw,84px)/1 Michroma,Eurostile,'Arial Black',Arial,sans-serif;letter-spacing:.06em}
+.sn__fallback small{display:block;margin-top:.5em;font-size:.4em;font-weight:500;letter-spacing:.3em;color:#9aa6b2}
+.sn.sn--static .sn__fallback{display:grid}
+</style>
+
+<div class="sn" data-solensa-name data-loop="false" data-hold="7000"
+     role="img" aria-label="Solensa Enterprise">
+  <div class="sn__fallback" aria-hidden="true">SOLENSA<small>ENTERPRISE</small></div>
+</div>
+
+<script>
+(function (g) {
+  'use strict';
+  var TAU = Math.PI * 2;
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  /* ---- shaders: particles add liquid blobs to a field, then the field is shaded as polished silver ---- */
+  var VS_P = 'attribute vec4 aP;attribute float aHot;uniform vec2 uStage;uniform float uScale;varying float vW;varying float vH;' +
+    'void main(){vec2 c=aP.xy/uStage*2.0-1.0;c.y=-c.y;gl_Position=vec4(c,0.0,1.0);gl_PointSize=max(aP.z*uScale,1.0);vW=aP.w;vH=aHot;}';
+  var FS_P = 'precision mediump float;varying float vW;varying float vH;' +
+    'void main(){vec2 c=gl_PointCoord*2.0-1.0;float d2=dot(c,c);if(d2>1.0)discard;' +
+    'float g=max(exp(-3.2*d2)-0.04,0.0)*1.0417*vW*0.5;gl_FragColor=vec4(g,g*vH,0.0,1.0);}';
+  var VS_Q = 'attribute vec2 aPos;varying vec2 vUv;void main(){vUv=aPos*0.5+0.5;gl_Position=vec4(aPos,0.0,1.0);}';
+  var FS_C = [
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH', 'precision highp float;', '#else', 'precision mediump float;', '#endif',
+    'uniform sampler2D uField;uniform vec2 uRes;uniform vec2 uFieldRes;uniform float uT;uniform vec3 uMouse;varying vec2 vUv;',
+    'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+    'float H(float f){return smoothstep(0.30,1.75,f);}',
+    'vec3 envAt(vec2 e){',
+    '  e+=0.07*vec2(sin(uT*0.35+e.y*2.3),cos(uT*0.28+e.x*2.1));',
+    '  e+=(uMouse.xy-0.5)*0.35*uMouse.z;',
+    '  float y=e.y;',
+    '  vec3 c=mix(vec3(0.11,0.12,0.14),vec3(0.96,0.98,1.0),smoothstep(-0.05,0.95,y));',
+    '  c=mix(c,vec3(0.015,0.017,0.022),(1.0-smoothstep(0.0,0.17,abs(y+0.03)))*0.9);',
+    '  c+=vec3(1.0)*(1.0-smoothstep(0.0,0.2,abs(e.x*0.7+y-0.55)))*0.6;',
+    '  c+=vec3(0.6,0.7,0.85)*(1.0-smoothstep(0.0,0.4,length(e-vec2(0.65,-0.55))))*0.45;',
+    '  return c;}',
+    'void main(){',
+    '  vec2 suv=vUv;vec2 q=(suv-0.5)*vec2(1.0,0.9);',
+    '  vec3 bg=mix(vec3(0.034,0.038,0.044),vec3(0.006,0.007,0.009),smoothstep(0.0,0.75,length(q)));',
+    '  bg+=(hash(gl_FragCoord.xy+fract(uT))-0.5)*0.014;',
+    '  vec2 px=1.6/uFieldRes;vec4 c0=texture2D(uField,suv);',
+    '  float f=c0.r*2.0;',
+    '  float fL=texture2D(uField,suv-vec2(px.x,0.0)).r*2.0;float fR=texture2D(uField,suv+vec2(px.x,0.0)).r*2.0;',
+    '  float fD=texture2D(uField,suv-vec2(0.0,px.y)).r*2.0;float fU=texture2D(uField,suv+vec2(0.0,px.y)).r*2.0;',
+    '  float glen=length(vec2(fR-fL,fU-fD));float ew=max(glen*0.22,0.02);',
+    '  float mask=smoothstep(0.55-ew,0.55+ew,f);',
+    '  vec2 gh=vec2(H(fR)-H(fL),H(fU)-H(fD));vec3 n=normalize(vec3(-gh*5.5,1.0));vec3 V=vec3(0.0,0.0,1.0);',
+    '  float fres=pow(1.0-n.z,2.2);',
+    '  vec3 env=envAt(n.xy*1.15+(suv-0.5)*0.4);',
+    '  vec3 L1=normalize(vec3(-0.5,0.6,0.65));vec3 L2=normalize(vec3(0.65,-0.35,0.55));',
+    '  float sp1=pow(max(dot(reflect(-L1,n),V),0.0),54.0);float sp2=pow(max(dot(reflect(-L2,n),V),0.0),26.0)*0.4;',
+    '  vec3 col=env*(0.62+0.7*fres)*vec3(0.93,0.96,1.0);',
+    '  col+=vec3(0.92,0.96,1.0)*(sp1*1.5+sp2*1.0);col+=vec3(0.7,0.82,1.0)*fres*0.35;',
+    '  float hot=clamp(c0.g/max(c0.r,0.004),0.0,1.0);',
+    '  col+=vec3(0.62,0.95,0.82)*hot*(0.2+0.8*smoothstep(0.55,1.4,f))*0.32;',
+    '  bg*=1.0-0.55*smoothstep(0.03,0.5,f);',
+    '  vec3 outc=mix(bg,col,mask);',
+    '  outc+=vec3(0.55,0.65,0.78)*smoothstep(0.04,0.55,f)*(1.0-mask)*0.15;',
+    '  outc+=vec3(0.5,1.0,0.8)*hot*smoothstep(0.1,0.55,f)*(1.0-mask)*0.18;',
+    '  vec2 md=(suv-uMouse.xy)*vec2(uRes.x/uRes.y,1.0);outc+=vec3(0.6,0.7,0.8)*exp(-dot(md,md)*18.0)*0.05*uMouse.z;',
+    '  gl_FragColor=vec4(outc,1.0);}'
+  ].join('\n');
+
+
+  /* ---- the letters, drawn as geometry in your logo's style: wide, squared-round, A without a crossbar ---- */
+  var SW = 0.19, GA = SW / 2;
+  function bowl(c, w, a, r, yb) { c.moveTo(a, 1); c.lineTo(a, a); c.lineTo(w - r, a); c.arcTo(w - a, a, w - a, yb, r); c.arcTo(w - a, yb, a, yb, r); c.lineTo(a, yb); }
+  var GLY = {
+    S: [0.92, function (c, w, a) { var r = 0.2; c.beginPath(); c.moveTo(w, a); c.arcTo(a, a, a, 0.5, r); c.arcTo(a, 0.5, w - a, 0.5, r); c.arcTo(w - a, 0.5, w - a, 1 - a, r); c.arcTo(w - a, 1 - a, 0, 1 - a, r); c.lineTo(0, 1 - a); c.stroke(); }],
+    O: [1.08, function (c, w, a) { var r = 0.4, x1 = w - a, y1 = 1 - a; c.beginPath(); c.moveTo(a + r, a); c.arcTo(x1, a, x1, y1, r); c.arcTo(x1, y1, a, y1, r); c.arcTo(a, y1, a, a, r); c.arcTo(a, a, x1, a, r); c.closePath(); c.stroke(); }],
+    L: [0.74, function (c, w, a) { c.beginPath(); c.moveTo(a, 0); c.lineTo(a, 1 - a); c.lineTo(w, 1 - a); c.stroke(); }],
+    E: [0.8, function (c, w, a) { c.beginPath(); c.moveTo(w, a); c.lineTo(a, a); c.lineTo(a, 1 - a); c.lineTo(w, 1 - a); c.moveTo(a, 0.5); c.lineTo(w - 0.06, 0.5); c.stroke(); }],
+    N: [1.0, function (c, w, a) {
+      var dx = w - 2 * a, len = Math.sqrt(dx * dx + 1), ex = 0.2 * dx / len, ey = 0.2 / len;
+      c.beginPath(); c.moveTo(a, 1); c.lineTo(a, 0); c.moveTo(w - a, 1); c.lineTo(w - a, 0); c.stroke();
+      c.beginPath(); c.moveTo(a - ex, -ey); c.lineTo(w - a + ex, 1 + ey); c.stroke();
+    }],
+    A: [1.1, function (c, w) { c.beginPath(); c.moveTo(0.03, 1.08); c.lineTo(w / 2, 0.1); c.lineTo(w - 0.03, 1.08); c.stroke(); }],
+    T: [0.9, function (c, w, a) { c.beginPath(); c.moveTo(0, a); c.lineTo(w, a); c.moveTo(w / 2, a); c.lineTo(w / 2, 1); c.stroke(); }],
+    P: [0.84, function (c, w, a) { c.beginPath(); bowl(c, w, a, 0.22, 0.5); c.stroke(); }],
+    R: [0.88, function (c, w, a) { c.beginPath(); bowl(c, w, a, 0.22, 0.48); c.moveTo(w * 0.42, 0.48); c.lineTo(w + 0.05, 1.06); c.stroke(); }],
+    I: [SW, function (c, w, a) { c.beginPath(); c.moveTo(a, 0); c.lineTo(a, 1); c.stroke(); }]
+  };
+  function span(str, gap) { var s = 0, k; for (k = 0; k < str.length; k++) s += GLY[str[k]][0]; return s + gap * (str.length - 1); }
+
+  function SN(root) {
+    var d = root.dataset;
+    this.root = root;
+    this.l1 = 'SOLENSA'; this.l2 = 'ENTERPRISE';
+    this.loop = d.loop !== 'false'; this.hold = +(d.hold || 7000) / 1000;
+    this.reduced = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.T = 0; this.q = 1; this.fAcc = 0; this.fN = 0; this.t0 = performance.now();
+    this.visible = true; this.alive = true; this.raf = 0; this.N = 0; this.phase = 'dots'; this.nextAt = 0;
+    this.ptr = { x: 0, y: 0, on: false, s: 0 };
+    this.canvas = document.createElement('canvas'); this.canvas.setAttribute('aria-hidden', 'true');
+    root.insertBefore(this.canvas, root.firstChild);
+    if (!this.setupGL()) { root.classList.add('sn--static'); root.removeChild(this.canvas); return; }
+    this.bind(); this.measure(); this.start();
+  }
+  var P = SN.prototype;
+
+  P.compile = function (t, s) { var gl = this.gl, sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; };
+  P.program = function (v, f) { var gl = this.gl, p = gl.createProgram(); gl.attachShader(p, this.compile(gl.VERTEX_SHADER, v)); gl.attachShader(p, this.compile(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; };
+  P.setupGL = function () {
+    var gl, i, n;
+    try {
+      gl = this.canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+      if (!gl) return false;
+      this.gl = gl; this.pP = this.program(VS_P, FS_P); this.pC = this.program(VS_Q, FS_C);
+    } catch (e) { if (g.console) console.warn('[solensa-name] WebGL unavailable', e); return false; }
+    this.uP = { stage: gl.getUniformLocation(this.pP, 'uStage'), scale: gl.getUniformLocation(this.pP, 'uScale') };
+    this.aP = { p: gl.getAttribLocation(this.pP, 'aP'), hot: gl.getAttribLocation(this.pP, 'aHot') };
+    n = ['uField', 'uRes', 'uFieldRes', 'uT', 'uMouse']; this.uC = {};
+    for (i = 0; i < n.length; i++) this.uC[n[i]] = gl.getUniformLocation(this.pC, n[i]);
+    this.aQ = gl.getAttribLocation(this.pC, 'aPos');
+    this.quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.quad);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    this.pbuf = gl.createBuffer(); this.fieldTex = gl.createTexture(); this.fbo = gl.createFramebuffer();
+    return true;
+  };
+  P.sizeField = function () {
+    var gl = this.gl;
+    // Keep enough field resolution to preserve the thin counters and edges in the wordmark.
+    this.fw = Math.max(2, Math.round(this.cw * 0.9)); this.fh = Math.max(2, Math.round(this.ch * 0.9));
+    gl.bindTexture(gl.TEXTURE_2D, this.fieldTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, this.fw, this.fh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.fieldTex, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  };
+
+  P.bind = function () {
+    var self = this, r = this.root;
+    if (g.ResizeObserver) { this.ro = new ResizeObserver(function () { self.measure(); }); this.ro.observe(r); }
+    else g.addEventListener('resize', function () { self.measure(); });
+    function local(e) { var b = r.getBoundingClientRect(); self.ptr.x = e.clientX - b.left; self.ptr.y = e.clientY - b.top; }
+    r.addEventListener('pointermove', function (e) { local(e); self.ptr.on = true; });
+    r.addEventListener('pointerdown', function (e) { local(e); self.ptr.on = true; self.burst(self.ptr.x, self.ptr.y); });
+    r.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') self.ptr.on = false; });
+    r.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') self.ptr.on = false; });
+    if (g.IntersectionObserver) { this.io = new IntersectionObserver(function (en) { self.visible = en[en.length - 1].isIntersecting; if (self.visible) self.kick(); }, { threshold: 0.05 }); this.io.observe(r); }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) self.kick(); });
+    this.canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); self.ctxLost = true; });
+    this.canvas.addEventListener('webglcontextrestored', function () { self.ctxLost = false; if (self.setupGL()) { self.sizeField(); self.needsFrame = true; } });
+  };
+
+  /* ---- turn the name into liquid target points ---- */
+  P.measure = function () {
+    var W = this.root.clientWidth, H = this.root.clientHeight, self = this;
+    if (!W || !H) return;
+    if (W === this.W && H === this.H && !this.force) return;
+    this.force = false;
+    var dpr = Math.max(1.5, Math.min(g.devicePixelRatio || 1, 2.5));
+    dpr = Math.max(Math.min(dpr, Math.sqrt(2400000 / (W * H))) * this.q, 0.6);
+    this.W = W; this.H = H; this.dpr = dpr; this.cw = Math.round(W * dpr); this.ch = Math.round(H * dpr);
+    this.canvas.width = this.cw; this.canvas.height = this.ch; this.sizeField();
+    this.u = clamp(W / 900, 0.55, 1.4);
+    this.build(); this.needsFrame = true; this.kick();
+  };
+
+  P.build = function () {
+    var W = this.W, H = this.H, m = document.createElement('canvas'), c, i, j;
+    m.width = W; m.height = H; c = m.getContext('2d', { willReadFrequently: true });
+    var L1 = this.l1, L2 = this.l2, g1 = 0.24, g2 = 0.55, u1 = span(L1, g1), u2 = span(L2, g2);
+    var H1 = Math.min(H * 0.8 / 1.7, W * 0.84 / u1), H2 = H1 * 0.42, gv = H1 * 0.28, blockH = H1 + gv + H2;
+    var x0 = (W - u1 * H1) / 2, y1 = H / 2 - blockH / 2, y2 = y1 + H1 + gv, tw = u2 * H2, gr = H2 * 0.9, rl = (u1 * H1 - tw - 2 * gr) / 2;
+    function put(str, x, y, h, gap) {
+      var k, gl;
+      for (k = 0; k < str.length; k++) {
+        gl = GLY[str[k]]; c.save(); c.translate(x, y); c.scale(h, h);
+        // Glyph strokes intentionally extend a little past their nominal bounds;
+        // clipping at 0..1 was cutting off the outer edges of N, R and S.
+        c.beginPath(); c.rect(-SW, -SW, gl[0] + SW * 2, 1 + SW * 2); c.clip();
+        c.strokeStyle = '#fff'; c.lineWidth = SW; c.lineCap = 'round'; c.lineJoin = 'round'; c.miterLimit = 8;
+        gl[1](c, gl[0], GA); c.restore(); x += (gl[0] + gap) * h;
+      }
+    }
+    put(L1, x0, y1, H1, g1); put(L2, x0 + rl + gr, y2, H2, g2);
+    if (rl > 4) {                                   // the thin rules either side of ENTERPRISE
+      c.strokeStyle = '#fff'; c.lineWidth = Math.max(3, SW * H2 * 0.72); c.lineCap = 'round'; c.beginPath();
+      c.moveTo(x0, y2 + H2 / 2); c.lineTo(x0 + rl, y2 + H2 / 2);
+      c.moveTo(x0 + rl + 2 * gr + tw, y2 + H2 / 2); c.lineTo(x0 + 2 * rl + 2 * gr + tw, y2 + H2 / 2); c.stroke();
+    }
+    var data = c.getImageData(0, 0, W, H).data;
+
+    var lines = [{ top: y1 - H1 * 0.03, bot: y1 + H1 * 1.03, h: H1 }, { top: y2 - H2 * 0.1, bot: y2 + H2 * 1.1, h: H2 }];
+    var TX = [], TY = [], TS = [], TW = [], cap = this.W < 520 ? 2600 : 4200, scale = 1, tries = 0, L, sz, s, row, px, py, jx, jy, off;
+    while (tries++ < 4) {
+      TX = []; TY = []; TS = []; TW = [];
+      for (j = 0; j < 2; j++) {
+        L = lines[j]; sz = Math.max(j ? 9 : 14, L.h * SW * 1.4) * scale; s = sz * 0.15;
+        var wgt = clamp(1.9 * s * s * 3.2 / (Math.PI * (sz / 2) * (sz / 2)), 0.38, 0.95);
+        for (py = L.top, row = 0; py < L.bot; py += s * 0.9, row++) {
+          off = (row & 1) ? s * 0.5 : 0;
+          for (px = off; px < W; px += s) {
+            jx = px; jy = py;
+            if (jx < 0 || jy < 0 || jx >= W || jy >= H) continue;
+            if (data[((jy | 0) * W + (jx | 0)) * 4 + 3] > 128) { TX.push(jx); TY.push(jy); TS.push(sz); TW.push(wgt); }
+          }
+        }
+      }
+      if (TX.length <= cap) break; scale *= Math.sqrt(TX.length / cap) * 1.05;
+    }
+    this.M = TX.length; this.TX = new Float32Array(TX); this.TY = new Float32Array(TY); this.TS = new Float32Array(TS); this.TW = new Float32Array(TW);
+    this.makeParticles(this.M + (this.W < 520 ? 160 : 320));
+  };
+
+  P.makeParticles = function (n) {
+    var i, W = this.W, H = this.H;
+    this.N = n; var A = function () { return new Float32Array(n); };
+    this.x = A(); this.y = A(); this.vx = A(); this.vy = A(); this.fl = A(); this.w = A(); this.size = A(); this.hot = A(); this.ph = A(); this.hx = A(); this.hy = A(); this.psw = A();
+    this.vis = new Uint8Array(n); this.ti = new Int32Array(n).fill(-1); this.pend = new Int32Array(n).fill(-1); this.buf = new Float32Array(n * 5);
+    for (i = 0; i < n; i++) { this.ph[i] = Math.random() * TAU; this.x[i] = Math.random() * W; this.y[i] = Math.random() * H; this.hx[i] = this.x[i]; this.hy[i] = this.y[i]; this.psw[i] = -1; this.vis[i] = Math.random() < 0.32 ? 1 : 0; this.size[i] = 9; this.w[i] = this.vis[i] ? 0.9 : 0; }
+    // Start with the complete lettering so it is readable before any interaction.
+    // The liquid lighting and pointer response remain animated after this initial snap.
+    this.form(true);
+  };
+
+  /* dots -> name: pair particles with letter points left to right, release them in a sweep */
+  P.form = function (snap) {
+    var n = this.N, m = this.M, i, j, pk = new Float32Array(n), tk = new Float32Array(m), ps = [], ts = [];
+    for (i = 0; i < n; i++) { pk[i] = this.x[i] + this.y[i] * 0.15; ps.push(i); this.pend[i] = -1; }
+    for (j = 0; j < m; j++) { tk[j] = this.TX[j] + this.TY[j] * 0.15; ts.push(j); }
+    ps.sort(function (a, b) { return pk[a] - pk[b]; }); ts.sort(function (a, b) { return tk[a] - tk[b]; });
+    for (j = 0; j < m; j++) this.pend[ps[Math.min(n - 1, Math.floor((j + 0.5) * n / m))]] = ts[j];
+    this.snapNow = !!snap;
+    for (i = 0; i < n; i++) {
+      var tx = this.pend[i] >= 0 ? this.TX[this.pend[i]] : this.x[i];
+      this.psw[i] = this.T + (snap ? 0 : 0.08 + tx / this.W * 0.42 + Math.random() * 0.08);
+      if (snap) this.apply(i);
+    }
+    this.snapNow = false; this.dis = false; this.phase = 'formed'; this.nextAt = this.T + this.hold + 2;
+    if (snap) { for (i = 0; i < n; i++) { if (this.ti[i] >= 0) { this.x[i] = this.TX[this.ti[i]]; this.y[i] = this.TY[this.ti[i]]; this.size[i] = this.TS[this.ti[i]]; this.w[i] = this.TW[this.ti[i]]; } else this.w[i] = 0; this.fl[i] = 0; } }
+  };
+  /* name -> dots */
+  P.dissolve = function () {
+    var n = this.N, i;
+    for (i = 0; i < n; i++) { this.pend[i] = -1; this.psw[i] = this.T + Math.random() * 0.6 + this.x[i] / this.W * 0.3; }
+    this.phase = 'dots'; this.dis = true; this.nextAt = this.T + 3;
+  };
+  P.apply = function (i) {
+    var t = this.pend[i], a, sp;
+    this.psw[i] = -1; this.ti[i] = t; this.pend[i] = -1;
+    if (t < 0) { this.hx[i] = Math.random() * this.W; this.hy[i] = Math.random() * this.H; this.vis[i] = this.dis ? (Math.random() < 0.32 ? 1 : 0) : 0; }
+    if (!this.snapNow) { a = Math.random() * TAU; sp = 60 + Math.random() * 190; this.vx[i] += Math.cos(a) * sp; this.vy[i] += Math.sin(a) * sp; this.fl[i] = 1; }
+  };
+  P.burst = function (px, py) {
+    if (!this.N || this.reduced) return;
+    var R = 230 * this.u, i, dx, dy, d, f;
+    for (i = 0; i < this.N; i++) {
+      dx = this.x[i] - px; dy = this.y[i] - py; d = Math.sqrt(dx * dx + dy * dy);
+      if (d < R) { f = Math.pow(1 - d / R, 1.5); this.vx[i] += dx / (d + 1) * f * 620; this.vy[i] += dy / (d + 1) * f * 620; this.fl[i] = Math.max(this.fl[i], f); }
+    }
+  };
+
+  P.start = function () {
+    var self = this; this.last = performance.now();
+    function frame(now) {
+      self.raf = 0; if (!self.alive) return;
+      var raw = (now - self.last) / 1000, dt = Math.min(0.033, Math.max(0.001, raw)); self.last = now;
+      if (self.visible && !document.hidden && now - self.t0 > 3000 && raw < 0.5) {
+        self.fAcc += raw; self.fN++;
+        if (self.fN >= 90) { if (self.fAcc / self.fN > 0.029 && self.q > 0.55) { self.q *= 0.8; self.force = true; self.measure(); } self.fAcc = 0; self.fN = 0; }
+      }
+      var run = self.N > 0 && self.visible && !document.hidden && !self.ctxLost && (!self.reduced || self.needsFrame);
+      if (run) { self.step(dt); self.draw(); self.needsFrame = false; }
+      if (self.alive && (!self.reduced || self.needsFrame)) self.raf = requestAnimationFrame(frame);
+    }
+    this.frameFn = frame; this.raf = requestAnimationFrame(frame);
+  };
+  P.kick = function () { this.last = performance.now(); if (!this.raf && this.alive && this.frameFn) this.raf = requestAnimationFrame(this.frameFn); };
+
+  P.step = function (dt) {
+    var T = (this.T += dt), N = this.N, u = this.u, W = this.W, H = this.H, i, k, c, x, y, vx, vy, dx, dy, dist, fl, t, tx, ty, ax, ay, ts, tw;
+    if (this.reduced) return;
+    if (this.loop) {
+      if (this.phase === 'formed' && this.ptr.on) this.nextAt += dt;           // stay formed while someone is interacting
+      if (T > this.nextAt) { if (this.phase === 'formed') this.dissolve(); else this.form(false); }
+    } else if (this.phase === 'dots' && T > this.nextAt) this.form(false);
+    var pt = this.ptr; pt.s += ((pt.on ? 1 : 0) - pt.s) * (1 - Math.exp(-6 * dt));
+    var PR = 95 * u, PR2 = PR * PR, band = ((T * 0.2) % 1.7 - 0.35) * W, bw = W * 0.07;
+
+    for (i = 0; i < N; i++) {
+      if (this.psw[i] >= 0 && T >= this.psw[i]) this.apply(i);
+      t = this.ti[i]; x = this.x[i]; y = this.y[i]; vx = this.vx[i]; vy = this.vy[i]; fl = this.fl[i];
+      if (t >= 0) {
+        tx = this.TX[t] + Math.sin(T * 1.1 + this.TY[t] * 0.03) * 0.8; ty = this.TY[t] + Math.cos(T * 0.9 + this.TX[t] * 0.03) * 0.8;
+        dx = tx - x; dy = ty - y; dist = Math.sqrt(dx * dx + dy * dy); k = 130; c = 18;
+      } else {
+        tx = this.hx[i] + Math.sin(T * 0.22 + this.ph[i]) * 38 * u; ty = this.hy[i] + Math.cos(T * 0.19 + this.ph[i] * 1.3) * 30 * u;
+        dx = tx - x; dy = ty - y; dist = 0; k = 2.4; c = 1.4;
+      }
+      if (fl > 0 || t < 0) {
+        k *= (1 - 0.72 * fl);
+        var fs = t < 0 ? 16 : 300 * fl;
+        vx += (Math.sin(y * 0.012 + T * 0.8) + Math.sin((x + y) * 0.007 - T * 0.5)) * fs * dt;
+        vy += (Math.cos(x * 0.011 - T * 0.7) + Math.cos((x - y) * 0.006 + T * 0.4)) * fs * dt;
+        if (t >= 0) { fl += (clamp((dist - 8 * u) / (130 * u), 0, 1) - fl) * (1 - Math.exp(-5 * dt)); if (fl < 0.015) fl = 0; } else fl = 0;
+      }
+      ax = dx * k - vx * c; ay = dy * k - vy * c;
+      if (pt.s > 0.01) {                                                        // cursor parts the liquid
+        var qx = x - pt.x, qy = y - pt.y, q2 = qx * qx + qy * qy;
+        if (q2 < PR2) { var q = Math.sqrt(q2) + 0.001, f = 1 - q / PR; f *= f * pt.s; ax += qx / q * f * 2000 - qy / q * f * 650; ay += qy / q * f * 2000 + qx / q * f * 650; if (f > 0.2) fl = Math.max(fl, f * 0.85); }
+      }
+      vx += ax * dt; vy += ay * dt; x += vx * dt; y += vy * dt;
+      this.x[i] = x; this.y[i] = y; this.vx[i] = vx; this.vy[i] = vy; this.fl[i] = fl;
+
+      var dot = (8 + (Math.sin(this.ph[i] * 5) * 0.5 + 0.5) * 6) * u, dw = this.vis[i] ? 0.9 : 0;
+      if (t >= 0) { ts = this.TS[t] + (dot - this.TS[t]) * fl; tw = this.TW[t] + (dw - this.TW[t]) * fl; } else { ts = dot; tw = dw; }
+      this.size[i] += (ts - this.size[i]) * (1 - Math.exp(-8 * dt)); this.w[i] += (tw - this.w[i]) * (1 - Math.exp(-7 * dt));
+      var hot = t >= 0 && fl < 0.2 ? Math.exp(-((x - band) / bw) * ((x - band) / bw)) * 0.45 : 0;
+      this.hot[i] += (hot - this.hot[i]) * (1 - Math.exp(-14 * dt));
+      var o = i * 5; this.buf[o] = x; this.buf[o + 1] = y; this.buf[o + 2] = this.size[i]; this.buf[o + 3] = this.w[i]; this.buf[o + 4] = this.hot[i];
+    }
+  };
+
+  P.draw = function () {
+    var gl = this.gl, u = this.uC;
+    if (!gl || !this.N) return;
+    if (this.reduced) { var i; for (i = 0; i < this.N; i++) { var o = i * 5, t = this.ti[i]; this.buf[o] = this.x[i]; this.buf[o + 1] = this.y[i]; this.buf[o + 2] = this.size[i]; this.buf[o + 3] = this.w[i]; this.buf[o + 4] = 0; } }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo); gl.viewport(0, 0, this.fw, this.fh);
+    gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+    gl.useProgram(this.pP); gl.bindBuffer(gl.ARRAY_BUFFER, this.pbuf); gl.bufferData(gl.ARRAY_BUFFER, this.buf, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(this.aP.p); gl.vertexAttribPointer(this.aP.p, 4, gl.FLOAT, false, 20, 0);
+    gl.enableVertexAttribArray(this.aP.hot); gl.vertexAttribPointer(this.aP.hot, 1, gl.FLOAT, false, 20, 16);
+    gl.uniform2f(this.uP.stage, this.W, this.H); gl.uniform1f(this.uP.scale, this.dpr * this.fw / this.cw);
+    gl.drawArrays(gl.POINTS, 0, this.N);
+    gl.disableVertexAttribArray(this.aP.p); gl.disableVertexAttribArray(this.aP.hot);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.cw, this.ch); gl.disable(gl.BLEND);
+    gl.useProgram(this.pC); gl.bindBuffer(gl.ARRAY_BUFFER, this.quad);
+    gl.enableVertexAttribArray(this.aQ); gl.vertexAttribPointer(this.aQ, 2, gl.FLOAT, false, 0, 0);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.fieldTex);
+    gl.uniform1i(u.uField, 0); gl.uniform2f(u.uRes, this.cw, this.ch); gl.uniform2f(u.uFieldRes, this.fw, this.fh);
+    gl.uniform1f(u.uT, this.reduced ? 0 : this.T);
+    gl.uniform3f(u.uMouse, this.ptr.x / this.W, 1 - this.ptr.y / this.H, this.ptr.s);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disableVertexAttribArray(this.aQ);
+  };
+
+  function init() { var els = document.querySelectorAll('[data-solensa-name]'); for (var i = 0; i < els.length; i++) if (!els[i].__sn) els[i].__sn = new SN(els[i]); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})(window);
+</script>
+<!-- ============================= COPY TO HERE ============================= -->
+
+</body>
+</html>

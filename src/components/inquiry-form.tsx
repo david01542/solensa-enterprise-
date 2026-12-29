@@ -17,7 +17,7 @@ type SubmitResponse = {
   visitorConfirmationSent?: boolean;
 };
 
-export function InquiryForm({ careers = false }: { careers?: boolean }) {
+export function InquiryForm({ careers = false, homepage = false }: { careers?: boolean; homepage?: boolean }) {
   const { t } = useSiteTranslation();
   const formRef = useRef<HTMLFormElement | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -104,7 +104,7 @@ export function InquiryForm({ careers = false }: { careers?: boolean }) {
       email: String(raw.get("email") ?? ""),
       company: String(raw.get("company") ?? ""),
       phone: String(raw.get("phone") ?? ""),
-      type: String(raw.get("type") ?? ""),
+      type: String(raw.get("type") ?? (homepage ? "General inquiry" : "")),
       message: String(raw.get("message") ?? ""),
     };
 
@@ -137,12 +137,11 @@ export function InquiryForm({ careers = false }: { careers?: boolean }) {
     formRef.current?.reset();
   }
 
-  const labelClass = "text-xs font-semibold uppercase tracking-[.12em] text-[#B94B2B]";
-  const inputClass =
-    "mt-3 w-full border-b border-[#162E3A]/25 bg-transparent py-3 text-sm font-normal normal-case text-[#162E3A] outline-none transition focus:border-[#B94B2B]";
+  const labelClass = "site-form-label";
+  const inputClass = "site-form-field site-form-field-line mt-3 font-normal normal-case";
 
   return (
-    <form ref={formRef} onSubmit={submit} className="grid gap-5">
+    <form ref={formRef} onSubmit={submit} className={`grid gap-5 ${homepage ? "home-inquiry-form" : ""}`}>
       <div aria-hidden="true" className="hidden">
         <label>
           Website
@@ -203,26 +202,27 @@ export function InquiryForm({ careers = false }: { careers?: boolean }) {
               type="file"
               name="cv"
               accept=".pdf,.doc,.docx"
-              className="mt-3 block w-full text-sm font-normal normal-case text-[#162E3A]"
+              className="mt-3 block w-full text-sm font-normal normal-case text-[var(--solensa-obsidian)]"
             />
-            <span className="mt-1.5 block text-[11px] font-normal normal-case text-[#162E3A]/65">
+            <span className="mt-1.5 block text-[11px] font-normal normal-case text-[var(--solensa-obsidian)]/65">
               {t("Accepted formats: PDF, DOC, DOCX up to 5 MB.")}
             </span>
           </label>
         </>
       ) : (
         <>
+          {homepage ? <input type="hidden" name="type" value="General inquiry" /> : null}
           <div className="grid gap-5 sm:grid-cols-2">
             <label className={labelClass}>
-              {t("Company name")}
+              {homepage ? t("Company") : t("Company name")}
               <input
                 name="company"
                 autoComplete="organization"
                 className={inputClass}
-                placeholder={t("Company name")}
+                placeholder={homepage ? t("Company") : t("Company name")}
               />
             </label>
-            <label className={labelClass}>
+            {!homepage && <label className={labelClass}>
               {t("Phone number")}
               <input
                 type="tel"
@@ -231,9 +231,9 @@ export function InquiryForm({ careers = false }: { careers?: boolean }) {
                 className={inputClass}
                 placeholder={t("Phone number")}
               />
-            </label>
+            </label>}
           </div>
-          <label className={labelClass}>
+          {!homepage && <label className={labelClass}>
             {t("Inquiry type")}
             <select required name="type" className={inputClass}>
               <option value="">{t("Select an inquiry type")}</option>
@@ -244,41 +244,41 @@ export function InquiryForm({ careers = false }: { careers?: boolean }) {
               <option>{t("Business proposal")}</option>
               <option>{t("Careers inquiry")}</option>
             </select>
-          </label>
+          </label>}
           <label className={labelClass}>
             {t("Message")}
             <textarea
               required
               name="message"
-              rows={5}
+              rows={homepage ? 4 : 5}
               className={`${inputClass} resize-none`}
-              placeholder={t("Tell us about your inquiry")}
+              placeholder={homepage ? t("A few lines about the work or challenge...") : t("Tell us about your inquiry")}
             />
           </label>
         </>
       )}
 
-      <TurnstileWidget theme="light" onTokenChange={handleTokenChange} resetSignal={turnstileReset} />
+      <TurnstileWidget theme={homepage ? "dark" : "light"} onTokenChange={handleTokenChange} resetSignal={turnstileReset} />
 
       <button
         type="submit"
         disabled={submitting}
-        className="mt-2 w-fit rounded-xl bg-[#162E3A] px-7 py-4 text-sm font-semibold text-[#FBF7F3] transition duration-400 hover:bg-[#B94B2B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#162E3A] disabled:cursor-not-allowed disabled:opacity-60"
+        className={`site-form-submit mt-2 w-fit rounded-xl px-7 py-4 text-sm font-semibold transition duration-400 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60 ${homepage ? "home-inquiry-submit" : ""}`}
       >
         {submitting ? t("Submitting…") : t("Submit inquiry")}
       </button>
 
       {successInfo && (
-        <p role="status" className="border-l-2 border-[#162E3A] pl-4 text-sm text-[#162E3A]">
+        <p role="status" className={`border-l-2 pl-4 text-sm ${homepage ? "border-[var(--solensa-platinum)] text-[var(--solensa-white)]" : "border-[var(--solensa-obsidian)] text-[var(--solensa-obsidian)]"}`}>
           {careers
             ? `${t("Your application has been saved under reference")} ${successInfo.referenceCode}.`
             : `${t("Your inquiry has been saved under reference")} ${successInfo.referenceCode}.`}
-          {successInfo.emailStatus === "failed" &&
+          {(successInfo.emailStatus === "failed" || successInfo.emailStatus === "skipped") &&
             ` ${t("Automated email notification could not be sent, but your submission is safely recorded.")}`}
         </p>
       )}
       {errorMessage && (
-        <p role="alert" className="border-l-2 border-[#B94B2B] pl-4 text-sm text-[#B94B2B]">
+        <p role="alert" className="border-l-2 border-red-700 pl-4 text-sm text-red-800">
           {errorMessage}
         </p>
       )}

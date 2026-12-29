@@ -17,18 +17,17 @@ export default function BlogPage() {
       <PageHero
         eyebrow="The Solensa Blog"
         title="Ideas for what comes next."
-        description="Perspectives on technology, software, artificial intelligence and the research shaping practical innovation."
-        image="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=2200&q=85"
-        imageAlt="Editorial writing and research publications workspace"
+        description="Perspectives on technology, software, artificial intelligence and the research shaping practical innovation."        visualSrc="/images/solensa/showcase/silver-flow.webp"
+        visualAlt="A flowing silver form against a dark background"
       />
-      <section className="bg-[#EAF4FB] py-24 text-[#162E3A]">
+      <section className="bg-[var(--solensa-ice-silver)] py-24 text-[var(--solensa-obsidian)]">
         <div className="container-main">
-          <div className="mb-12 flex flex-col gap-5 border-b border-[#162E3A]/15 pb-8 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-12 flex flex-col gap-5 border-b border-[var(--solensa-obsidian)]/15 pb-8 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow mb-4 text-[#B94B2B]">Latest articles</p>
+              <p className="eyebrow mb-4 text-[var(--solensa-gunmetal)]">Latest articles</p>
               <h2 className="font-serif text-4xl sm:text-5xl">From the Solensa team</h2>
             </div>
-            <p className="max-w-md text-sm leading-7 text-[#162E3A]/72">
+            <p className="max-w-md text-sm leading-7 text-[var(--solensa-obsidian)]/72">
               Explore our latest thinking across engineering, business and applied technology.
             </p>
           </div>
@@ -40,7 +39,7 @@ export default function BlogPage() {
                   key={article.slug}
                   href={`/blog/${article.slug}`}
                   style={{ backgroundColor: theme.frontBg, color: theme.frontInk }}
-                  className="editorial-card-shadow group flex min-h-[400px] flex-col justify-between rounded-xl border border-[#162E3A]/8 p-8 hover:-translate-y-1.5"
+                  className="editorial-card-shadow group flex min-h-[400px] flex-col justify-between rounded-xl border border-[var(--solensa-obsidian)]/8 p-8 hover:-translate-y-1.5"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-4 text-xs">

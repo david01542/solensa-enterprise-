@@ -21,36 +21,35 @@ export default function LandingPage() {
       <PageHero
         eyebrow="Solensa Enterprise · International Technology Group"
         title="Engineering intelligence. Building what comes next."
-        description="We bring digital strategy, software, management systems and applied engineering together to help organizations move forward with clarity."
-        image="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2200&q=85"
-        imageAlt="Technology infrastructure and connected systems"
+        description="We bring digital strategy, software, management systems and applied engineering together to help organizations move forward with clarity."        visualSrc="/images/solensa/hero-intelligence-network.webp"
+        visualAlt="Silver intelligence network forming a connected technical system"
       />
-      <section className="bg-[#FDECE2] py-20 lg:py-28">
+      <section className="bg-[var(--solensa-ice-silver)] py-20 lg:py-28">
         <div className="container-main grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="max-w-4xl">
-            <p className="eyebrow mb-5 text-[#B94B2B]">A connected approach</p>
-            <h2 className="display text-5xl text-[#162E3A] sm:text-7xl">
+            <p className="eyebrow mb-5 text-[var(--solensa-gunmetal)]">A connected approach</p>
+            <h2 className="display text-5xl text-[var(--solensa-obsidian)] sm:text-7xl">
               From business needs to useful technology.
             </h2>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-[#162E3A]/72">
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-[var(--solensa-obsidian)]/72">
               Solensa Enterprise connects strategy, design and engineering. Service availability
               depends on the market you select.
             </p>
           </div>
           <Link
             href="/locations"
-            className="inline-flex items-center gap-8 rounded-xl border border-[#162E3A]/30 px-6 py-4 text-sm font-semibold text-[#162E3A] transition hover:bg-[#162E3A] hover:text-[#FBF7F3]"
+            className="inline-flex items-center gap-8 rounded-xl border border-[var(--solensa-obsidian)]/30 px-6 py-4 text-sm font-semibold text-[var(--solensa-obsidian)] transition hover:bg-[var(--solensa-obsidian)] hover:text-[var(--solensa-white)]"
           >
             Choose a location <ArrowRight size={17} />
           </Link>
         </div>
       </section>
-      <section className="bg-[#EAF4FB] py-24 text-[#162E3A]">
+      <section className="bg-[var(--solensa-ice-silver)] py-24 text-[var(--solensa-obsidian)]">
         <div className="container-main">
           <div className="mb-12 max-w-3xl">
-            <p className="eyebrow mb-5 text-[#B94B2B]">Core capabilities</p>
+            <p className="eyebrow mb-5 text-[var(--solensa-gunmetal)]">Core capabilities</p>
             <h2 className="display text-5xl sm:text-6xl">Technology made practical.</h2>
-            <p className="mt-6 leading-8 text-[#162E3A]/72">
+            <p className="mt-6 leading-8 text-[var(--solensa-obsidian)]/72">
               These five service categories are the standard international offering. Select a
               location to see the services configured for that market.
             </p>
@@ -71,16 +70,16 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-      <section className="bg-[#FBF7F3] py-24">
+      <section className="bg-[var(--solensa-white)] py-24">
         <div className="container-main">
           <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow mb-5 text-[#B94B2B]">International markets</p>
-              <h2 className="display text-5xl text-[#162E3A]">Where we work.</h2>
+              <p className="eyebrow mb-5 text-[var(--solensa-gunmetal)]">International markets</p>
+              <h2 className="display text-5xl text-[var(--solensa-obsidian)]">Where we work.</h2>
             </div>
             <Link
               href="/locations"
-              className="inline-flex items-center gap-3 text-sm font-semibold text-[#162E3A] hover:text-[#B94B2B]"
+              className="inline-flex items-center gap-3 text-sm font-semibold text-[var(--solensa-obsidian)] hover:text-[var(--solensa-gunmetal)]"
             >
               View all locations <ArrowUpRight size={16} />
             </Link>
@@ -90,7 +89,7 @@ export default function LandingPage() {
               <Link
                 key={market.slug}
                 href={`/locations/${market.slug}`}
-                className="rounded-xl border border-[#162E3A]/15 bg-[#FFF9F4] p-5 text-sm text-[#162E3A] transition hover:border-[#B94B2B] hover:text-[#B94B2B]"
+                className="rounded-xl border border-[var(--solensa-obsidian)]/15 bg-[var(--solensa-ice-silver)] p-5 text-sm text-[var(--solensa-obsidian)] transition hover:border-[var(--solensa-gunmetal)] hover:text-[var(--solensa-gunmetal)]"
               >
                 {market.name}
               </Link>
@@ -98,14 +97,14 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-      <section className="bg-[#10232D] py-24 text-[#FBF7F3]">
+      <section className="bg-[var(--solensa-obsidian)] py-24 text-[var(--solensa-white)]">
         <div className="container-main flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <h2 className="display max-w-3xl text-5xl sm:text-6xl">Let&apos;s build what comes next.</h2>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-8 rounded-xl bg-[#EC8866] px-7 py-5 text-sm font-semibold text-[#10232D] transition hover:bg-[#FBF7F3]"
+            className="inline-flex items-center gap-8 rounded-xl bg-[var(--solensa-platinum)] px-7 py-5 text-sm font-semibold text-[var(--solensa-obsidian)] transition hover:bg-[var(--solensa-white)]"
           >
-            Start a conversation <ArrowUpRight size={17} />
+            Let&apos;s talk <ArrowUpRight size={17} />
           </Link>
         </div>
       </section>

@@ -70,11 +70,11 @@ export function TranslationNotice() {
 
   return (
     <div
-      className="border-b border-[#EC8866]/30 bg-[#162E3A] px-6 py-3 text-center text-xs text-[#FBF7F3]"
+      className="border-b border-[var(--solensa-platinum)]/30 bg-[var(--solensa-obsidian)] px-6 py-3 text-center text-xs text-[var(--solensa-white)]"
       role="status"
     >
       This page has not been translated into {locale.name} yet. English content is shown.{" "}
-      <Link href={englishPath} className="font-semibold text-[#F4A588] underline underline-offset-4">
+      <Link href={englishPath} className="font-semibold text-[var(--solensa-platinum)] underline underline-offset-4">
         View in English
       </Link>
     </div>

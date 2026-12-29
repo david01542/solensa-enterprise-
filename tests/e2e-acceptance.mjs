@@ -46,7 +46,7 @@ function makeMockJwt(sub, email) {
 function createMockBackend() {
   const adminId = "11111111-1111-1111-1111-111111111111";
   const inactiveId = "22222222-2222-2222-2222-222222222222";
-  const adminEmail = "davidryan01542@gmail.com";
+  const adminEmail = "admin@example.test";
   const inactiveEmail = "inactive@solensaenterprise.com";
 
   const db = {
@@ -867,7 +867,7 @@ try {
       d.set.call(el, v);
       el.dispatchEvent(new Event('input', { bubbles: true }));
     };
-    setVal(f.querySelector('input[type=email]'), 'davidryan01542@gmail.com');
+    setVal(f.querySelector('input[type=email]'), 'admin@example.test');
     setVal(f.querySelector('input[type=password]'), 'CorrectAdminPass123!');
     f.querySelector('button[type=submit]').click();
   })()`);

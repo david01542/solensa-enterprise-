@@ -202,7 +202,23 @@ export function CookieConsent() {
   const [custom, setCustom] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [preferences, setPreferences] = useState<Preferences>(defaults);
-  const dialogRef = useRef<HTMLElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const [introReady, setIntroReady] = useState(false);
+
+  useEffect(() => {
+    const sphere = document.querySelector<HTMLElement>(".home-hero-sphere");
+    const revealConsent = () => setIntroReady(true);
+    if (!sphere || sphere.dataset.introState === "complete") {
+      const readyTimer = window.setTimeout(revealConsent, 0);
+      return () => window.clearTimeout(readyTimer);
+    }
+    window.addEventListener("solensa:hero-intro-complete", revealConsent, { once: true });
+    const fallback = window.setTimeout(revealConsent, 10000);
+    return () => {
+      window.removeEventListener("solensa:hero-intro-complete", revealConsent);
+      window.clearTimeout(fallback);
+    };
+  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -286,14 +302,14 @@ export function CookieConsent() {
 
   return (
     <>
-      {open && (
-        <aside
+      {open && introReady && (
+        <div
           ref={dialogRef}
           dir={localeInfo?.dir}
           role="dialog"
           aria-modal="true"
           aria-label={copy.title}
-          className="pointer-events-auto fixed bottom-0 left-0 z-[70] max-h-[calc(100dvh-1rem)] w-full max-w-xl overflow-y-auto rounded-t-xl border border-[#FBF7F3]/12 bg-[#10232D] p-6 text-[#FBF7F3] shadow-2xl md:bottom-6 md:left-6 md:rounded-xl"
+          className="pointer-events-auto fixed bottom-0 left-0 z-[70] max-h-[calc(100dvh-1rem)] w-full max-w-xl overflow-y-auto rounded-t-xl border border-[var(--solensa-white)]/12 bg-[var(--solensa-obsidian)] p-6 text-[var(--solensa-white)] shadow-2xl md:bottom-6 md:left-6 md:rounded-xl"
         >
           <div className="flex items-start justify-between">
             <h2 className="font-serif text-3xl">{copy.title}</h2>
@@ -301,18 +317,18 @@ export function CookieConsent() {
               type="button"
               aria-label={copy.close}
               onClick={() => setOpen(false)}
-              className="rounded-lg p-1.5 transition hover:bg-[#FBF7F3]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EC8866]"
+              className="rounded-lg p-1.5 transition hover:bg-[var(--solensa-white)]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--solensa-platinum)]"
             >
               <X size={18} />
             </button>
           </div>
-          <p className="mt-4 text-sm leading-7 text-[#FBF7F3]/72">{copy.description}</p>
+          <p className="mt-4 text-sm leading-7 text-[var(--solensa-white)]/72">{copy.description}</p>
           {custom && (
             <div className="mt-5 space-y-3">
               {(["analytics", "functional", "marketing"] as const).map((key) => (
                 <label
                   key={key}
-                  className="flex cursor-pointer items-center justify-between border-t border-[#FBF7F3]/12 py-3 text-sm"
+                  className="flex cursor-pointer items-center justify-between border-t border-[var(--solensa-white)]/12 py-3 text-sm"
                 >
                   <span>{copy[key]}</span>
                   <input
@@ -329,7 +345,7 @@ export function CookieConsent() {
             <button
               type="button"
               onClick={() => save(defaults)}
-              className="rounded-lg border border-[#FBF7F3]/25 px-4 py-3 text-xs transition hover:border-[#EC8866]"
+              className="rounded-lg border border-[var(--solensa-white)]/25 px-4 py-3 text-xs transition hover:border-[var(--solensa-platinum)]"
             >
               {copy.reject}
             </button>
@@ -337,7 +353,7 @@ export function CookieConsent() {
               type="button"
               onClick={() => setCustom(!custom)}
               aria-expanded={custom}
-              className="rounded-lg border border-[#FBF7F3]/25 px-4 py-3 text-xs transition hover:border-[#EC8866]"
+              className="rounded-lg border border-[var(--solensa-white)]/25 px-4 py-3 text-xs transition hover:border-[var(--solensa-platinum)]"
             >
               {custom ? copy.hide : copy.customize}
             </button>
@@ -345,7 +361,7 @@ export function CookieConsent() {
               <button
                 type="button"
                 onClick={() => save(preferences)}
-                className="rounded-lg bg-[#EC8866] px-4 py-3 text-xs font-semibold text-[#10232D]"
+                className="rounded-lg bg-[var(--solensa-platinum)] px-4 py-3 text-xs font-semibold text-[var(--solensa-obsidian)]"
               >
                 {copy.save}
               </button>
@@ -353,17 +369,17 @@ export function CookieConsent() {
             <button
               type="button"
               onClick={() => save({ analytics: true, functional: true, marketing: true })}
-              className="cursor-pointer rounded-lg bg-[#FBF7F3] px-4 py-3 text-xs font-bold text-[#10232D] transition hover:bg-[#F9C6AB]"
+              className="cursor-pointer rounded-lg bg-[var(--solensa-white)] px-4 py-3 text-xs font-bold text-[var(--solensa-obsidian)] transition hover:bg-[var(--solensa-platinum)]"
             >
               {copy.allow}
             </button>
           </div>
-        </aside>
+        </div>
       )}
       {status && (
         <div
           role="status"
-          className="pointer-events-none fixed bottom-6 left-1/2 z-[74] -translate-x-1/2 rounded-full bg-[#162E3A] px-5 py-3 text-center text-sm text-[#FBF7F3] shadow-xl"
+          className="pointer-events-none fixed bottom-6 left-1/2 z-[74] -translate-x-1/2 rounded-full bg-[var(--solensa-obsidian)] px-5 py-3 text-center text-sm text-[var(--solensa-white)] shadow-xl"
         >
           {status === "Cookie preferences saved"
             ? copy.saved

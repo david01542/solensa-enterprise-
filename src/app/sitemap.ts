@@ -1,7 +1,10 @@
 import type { MetadataRoute } from "next";
 import { divisions, articles } from "@/lib/site";
-import { services, technologies } from "@/lib/catalog";
-import { getAvailableServiceIds, markets } from "@/lib/international";
+import { canonicalServicePath, services, technologies } from "@/lib/catalog";
+import { markets } from "@/lib/international";
+import { primaryServices } from "@/lib/service-architecture";
+import { industryContexts } from "@/lib/industry-content";
+import { projectScenarios } from "@/lib/project-scenarios";
 
 export const revalidate = false;
 
@@ -11,6 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/about",
     "/businesses",
+    "/services",
+    "/services/digital-transformation",
+    "/services/management-systems",
+    "/services/software-development",
+    "/services/website-development",
+    "/services/mobile-application-development",
     "/technology",
     "/research",
     "/leadership",
@@ -19,6 +28,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/locations",
     "/careers",
     "/contact",
+    "/industries",
+    "/projects",
+    "/case-studies",
     "/partnerships",
     "/our-vision",
     "/mission-values",
@@ -31,7 +43,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/terms",
   ];
-  const standardServiceIds = getAvailableServiceIds(null);
   return [
     ...routes.map((route) => ({
       url: `${base}${route}`,
@@ -45,14 +56,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    ...divisions
-      .filter((division) => division.slug !== "ai-drone-robotics")
-      .map((d) => ({
+    ...primaryServices.map((service) => ({
+      url: `${base}/services/${service.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
+    ...divisions.map((d) => ({
         url: `${base}/businesses/${d.slug}`,
         lastModified: new Date(),
         changeFrequency: "monthly" as const,
         priority: 0.8,
       })),
+    ...industryContexts.map((industry) => ({
+      url: `${base}/industries/${industry.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...projectScenarios.map((scenario) => ({
+      url: `${base}/projects/${scenario.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     ...articles.map((a) => ({
       url: `${base}/insights/${a.slug}`,
       lastModified: new Date(),
@@ -66,9 +93,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
     ...services
-      .filter((service) => standardServiceIds.includes(service.slug))
+      .filter((service) => canonicalServicePath(service) === `/services/${service.divisionSlug}/${service.slug}`)
       .map((service) => ({
-        url: `${base}/services/${service.divisionSlug}/${service.slug}`,
+        url: `${base}${canonicalServicePath(service)}`,
         lastModified: new Date(),
         changeFrequency: "monthly" as const,
         priority: 0.7,

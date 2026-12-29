@@ -25,7 +25,6 @@ export type ServiceCategory = {
   title: string;
   short: string;
   description: string;
-  image: string;
   applications: string[];
   services: { id: string; title: string }[];
 };
@@ -41,9 +40,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "digital-transformation",
     title: "Digital Transformation & Marketing",
     short: "Strategy, optimization and connected growth",
-    description: "Digital strategy and marketing capabilities aligned with organizational goals and real operating needs.",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1800&q=85",
-    applications: ["Professional services", "Retail and digital commerce", "B2B organizations"],
+    description: "Digital strategy and marketing capabilities aligned with organizational goals and real operating needs.",    applications: ["Professional services", "Retail and digital commerce", "B2B organizations"],
     services: [
       service("Digital Marketing"),
       service("Search Engine Optimization (SEO)"),
@@ -59,9 +56,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "management-systems",
     title: "Management Systems & Enterprise Solutions",
     short: "Connected platforms for enterprise operations",
-    description: "Enterprise management platforms that connect processes, teams, information and customers across the organization.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85",
-    applications: ["Multi-team operations", "Growing enterprises", "Customer-facing organizations"],
+    description: "Enterprise management platforms that connect processes, teams, information and customers across the organization.",    applications: ["Multi-team operations", "Growing enterprises", "Customer-facing organizations"],
     services: [
       service("Enterprise Resource Planning (ERP) Systems"),
       service("Customer Relationship Management (CRM) Systems"),
@@ -92,9 +87,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "software-development",
     title: "Software Development",
     short: "Enterprise systems engineered for scale",
-    description: "Custom applications and software platforms developed around specific operating requirements.",
-    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=85",
-    applications: ["Enterprise operations", "Digital products", "Cloud-connected services"],
+    description: "Custom applications and software platforms developed around specific operating requirements.",    applications: ["Enterprise operations", "Digital products", "Cloud-connected services"],
     services: [
       service("Custom Software Engineering"),
       service("Enterprise Software Development"),
@@ -124,9 +117,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "website-development",
     title: "Website Development",
     short: "Digital experiences built for organizations",
-    description: "Corporate, enterprise and commerce websites designed for performance, accessibility and maintainability.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=85",
-    applications: ["Corporate communications", "Digital commerce", "Customer portals"],
+    description: "Corporate, enterprise and commerce websites designed for performance, accessibility and maintainability.",    applications: ["Corporate communications", "Digital commerce", "Customer portals"],
     services: [
       service("Corporate Website Development"),
       service("Enterprise Website Development"),
@@ -154,9 +145,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "mobile-application-development",
     title: "Mobile Application Development",
     short: "Mobile software for connected teams and customers",
-    description: "Mobile applications engineered for the devices, workflows and services organizations rely on.",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85",
-    applications: ["Field teams", "Customer-facing services", "Cross-platform products"],
+    description: "Mobile applications engineered for the devices, workflows and services organizations rely on.",    applications: ["Field teams", "Customer-facing services", "Cross-platform products"],
     services: [
       service("Android Application Development"),
       service("iOS Application Development"),
@@ -180,9 +169,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "artificial-intelligence",
     title: "Artificial Intelligence & Intelligent Systems",
     short: "Applied AI and intelligent automation",
-    description: "Custom AI systems that analyze data, automate workflows and support more informed decisions.",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1800&q=85",
-    applications: ["Business workflow automation", "Data analysis", "Decision support"],
+    description: "Custom AI systems that analyze data, automate workflows and support more informed decisions.",    applications: ["Business workflow automation", "Data analysis", "Decision support"],
     services: [
       service("Custom AI Software Development"),
       service("AI Application Development"),
@@ -213,9 +200,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "research-development",
     title: "Research & Development (R&D)",
     short: "From emerging ideas to practical technology",
-    description: "Software, AI and applied engineering research that moves technology concepts toward validated products and systems.",
-    image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1800&q=85",
-    applications: ["Emerging technology", "Product innovation", "Applied engineering"],
+    description: "Software, AI and applied engineering research that moves technology concepts toward validated products and systems.",    applications: ["Emerging technology", "Product innovation", "Applied engineering"],
     services: [
       service("Artificial Intelligence Research"),
       service("Machine Learning Research"),
@@ -244,9 +229,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "cloud-infrastructure",
     title: "Cloud, Infrastructure & Technology Integration",
     short: "Reliable foundations for modern systems",
-    description: "Cloud, infrastructure and integration capabilities for dependable applications, data platforms and connected operations.",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&q=85",
-    applications: ["Cloud modernization", "Enterprise infrastructure", "System integration"],
+    description: "Cloud, infrastructure and integration capabilities for dependable applications, data platforms and connected operations.",    applications: ["Cloud modernization", "Enterprise infrastructure", "System integration"],
     services: [
       service("Cloud Infrastructure Consulting"),
       service("Cloud Application Development"),
@@ -356,4 +339,13 @@ export function getAvailableServiceIds(marketEntry: Market | null): readonly str
 
 export function isServiceAvailable(marketEntry: Market | null, serviceId: string): boolean {
   return getAvailableServiceIds(marketEntry).includes(serviceId);
+}
+
+export function isServiceAvailableInMarket(
+  marketEntry: Market | null,
+  categoryId: string,
+  serviceId: string,
+): boolean {
+  return getAvailableCategoryIds(marketEntry).includes(categoryId) &&
+    getAvailableServiceIds(marketEntry).includes(serviceId);
 }

@@ -7,7 +7,6 @@ export const divisions = [
     title: category.title,
     short: category.short,
     description: category.description,
-    image: category.image,
     services: category.services.map((item) => item.title),
   })),
 ];

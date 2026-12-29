@@ -1,0 +1,226 @@
+/* ==========================================================================
+   Solensa — Services · silver venom liquid
+   Everything is scoped under .sv so it will not touch the rest of your site.
+   Colours: change the variables at the top of .sv.
+   ========================================================================== */
+
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(/solensa-services-package/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(/solensa-services-package/fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(/solensa-services-package/fonts/inter-latin-600-normal.woff2) format('woff2')}
+
+.sv {
+  --sv-bg: #eff1f5;          /* section background */
+  --sv-ink: #0d1117;
+  --sv-dim: #5b6370;
+  --sv-mute: #535b66;
+  --sv-line: rgba(13, 17, 23, 0.12);
+  --sv-active: #e2e5ea;      /* active list row */
+  --sv-card: #06080a;        /* visual card */
+  --sv-mint: #cfe9dc;        /* tag + caption accent on the card */
+
+  position: relative;
+  background: var(--sv-bg);
+  color: var(--sv-ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: clamp(56px, 9vw, 120px) clamp(20px, 5vw, 72px);
+}
+.sv *, .sv *::before, .sv *::after { box-sizing: border-box; }
+.sv__wrap { max-width: 1240px; margin: 0 auto; }
+
+/* ---- Heading ---- */
+.sv__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px clamp(24px, 4vw, 64px);
+  align-items: end;
+  margin-bottom: clamp(36px, 6vw, 72px);
+}
+.sv__title {
+  margin: 0;
+  font-size: clamp(34px, 4.8vw, 64px);
+  line-height: 0.98;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+.sv__title span { color: var(--sv-dim); display: block; }
+.sv__intro { margin: 0; max-width: 360px; font-size: 14px; line-height: 1.6; color: var(--sv-dim); }
+
+/* ---- Layout ---- */
+.sv__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(24px, 4.5vw, 72px);
+  align-items: start;
+}
+
+/* ---- Service list ---- */
+.sv__list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--sv-line); }
+.sv__item { position: relative; border-top: 1px solid var(--sv-line); transition: background-color 0.4s; }
+.sv__item.is-active { background: var(--sv-active); }
+/* Keep the server and first browser render identical; reveal the default row only until JS takes over. */
+.sv:not(.is-ready) .sv__item:first-child { background: var(--sv-active); }
+.sv__item::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0; right: 0; top: -1px;
+  height: 1px;
+  background: #7b858d;
+  transform: scaleX(var(--sv-scroll-progress, 0));
+  transform-origin: left;
+  transition: transform 220ms linear;
+  pointer-events: none;
+}
+.sv__item.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--sv-ink);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+.sv__btn {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 24px;
+  column-gap: 10px;
+  width: 100%;
+  padding: 22px 20px;
+  background: none;
+  border: 0;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.sv__btn:focus-visible { outline: 2px solid var(--sv-ink); outline-offset: -2px; }
+.sv__no { padding-top: 6px; font-size: 11px; letter-spacing: 0.08em; color: var(--sv-mute); font-variant-numeric: tabular-nums; }
+.sv__nm { display: block; font-size: clamp(18px, 1.7vw, 24px); font-weight: 500; letter-spacing: -0.02em; color: var(--sv-dim); transition: color 0.55s cubic-bezier(.2,.8,.2,1); }
+.sv__sub { display: block; margin-top: 5px; font-size: 13px; color: var(--sv-mute); }
+.sv__arrow { padding-top: 4px; font-size: 14px; color: var(--sv-mute); transition: transform 0.3s, color 0.3s; }
+.sv__btn:hover .sv__nm, .sv__item.is-active .sv__nm { color: var(--sv-ink); }
+.sv:not(.is-ready) .sv__item:first-child .sv__nm { color: var(--sv-ink); }
+.sv__btn:hover .sv__arrow { transform: translate(2px, -2px); color: var(--sv-ink); }
+
+.sv__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s cubic-bezier(.2,.8,.2,1); }
+.sv__item.is-active .sv__more { grid-template-rows: 1fr; }
+.sv:not(.is-ready) .sv__item:first-child .sv__more { grid-template-rows: 1fr; }
+.sv__more > div { overflow: hidden; min-height: 0; padding: 0 24px 0 70px; }
+.sv__item.is-active .sv__more > div { padding-bottom: 24px; }
+.sv:not(.is-ready) .sv__item:first-child .sv__more > div { padding-bottom: 24px; }
+.sv__desc { margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: var(--sv-dim); max-width: 420px; }
+.sv__tags { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.sv__tags li { padding: 6px 11px; border: 1px solid var(--sv-line); border-radius: 999px; font-size: 12px; color: var(--sv-ink); background: rgba(255, 255, 255, 0.55); }
+.sv__link { font-size: 13px; font-weight: 500; color: var(--sv-ink); text-decoration: none; border-bottom: 1px solid var(--sv-ink); padding-bottom: 2px; }
+
+/* ---- Visual card ---- */
+.sv__stage {
+  position: sticky;
+  top: max(88px, 12vh);
+  align-self: start;
+  height: clamp(440px, 72vh, 760px);
+  width: 100%;
+  max-height: calc(100vh - max(112px, 16vh));
+  min-height: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(120% 90% at 50% 40%, #0c1013 0%, var(--sv-card) 70%);
+  box-shadow: 0 30px 60px -30px rgba(6, 8, 10, 0.6);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sv__stage.is-grab { cursor: grabbing; }
+.sv__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+
+/* little crosshair corners, like the reference */
+.sv__stage::before, .sv__stage::after {
+  content: '+';
+  position: absolute;
+  z-index: 4;
+  top: 14px;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 300;
+  color: rgba(207, 233, 220, 0.35);
+  pointer-events: none;
+}
+.sv__stage::before { left: 18px; }
+.sv__stage::after { right: 18px; }
+
+/* ---- Floating tags (follow the droplets in 3D) ---- */
+.sv__labels { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.sv__chip {
+  position: absolute; left: 0; top: 0;
+  display: flex; align-items: center; gap: 7px;
+  padding: 6px 10px 6px 7px;
+  border-radius: 3px;
+  background: rgba(14, 24, 22, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #e9f2ed;
+  font: 500 12.5px/1 'Inter', sans-serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.sv__chip b { font-weight: 500; }
+.sv__brk {
+  --c: var(--sv-mint);
+  position: relative; width: 15px; height: 15px; flex: none;
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / 5px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 0 / 1px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 0 / 5px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 0 / 1px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 100% / 5px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 100% / 1px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 5px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 1px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) 50% 50% / 7px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) 50% 50% / 1px 7px no-repeat;
+}
+
+/* ---- Caption + controls ---- */
+.sv__hud {
+  position: absolute; z-index: 5;
+  left: 20px; right: 16px; bottom: 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  pointer-events: none;
+}
+.sv__caption { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 14px; white-space: nowrap; }
+.sv__sq { width: 7px; height: 7px; background: var(--sv-mint); flex: none; }
+.sv__idx { color: #6c7580; font-variant-numeric: tabular-nums; }
+.sv__name { color: #fff; font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.sv__ctrls { display: none !important; }
+.sv__btn2 {
+  width: 32px; height: 32px; display: grid; place-items: center; padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(215, 226, 240, 0.16);
+  background: rgba(8, 11, 16, 0.55);
+  color: #c9d3e0;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.sv__btn2:hover, .sv__btn2:focus-visible { color: #fff; border-color: rgba(207, 233, 220, 0.6); outline: none; }
+.sv__btn2 svg { width: 13px; height: 13px; fill: currentColor; }
+
+/* ---- Tablet / phone ---- */
+@media (max-width: 900px) {
+  .sv__head { grid-template-columns: 1fr; }
+  .sv__grid { grid-template-columns: 1fr; }
+  .sv__stage { position: relative; top: 0; order: -1; height: auto; aspect-ratio: 1 / 1; max-height: none; min-height: 0; }
+}
+@media (max-width: 520px) {
+  .sv__btn { padding: 18px 14px; grid-template-columns: 34px minmax(0, 1fr) 20px; }
+  .sv__more > div { padding-left: 58px; padding-right: 14px; }
+  .sv__idx { display: none; }
+  .sv__chip { font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv__more, .sv__item, .sv__item::before, .sv__nm, .sv__arrow { transition: none; }
+}

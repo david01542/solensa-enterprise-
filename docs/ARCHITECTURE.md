@@ -13,7 +13,7 @@ flowchart LR
     Edge -->|"Service Role RPCs & Writes"| DB
     Edge -->|"Private Upload / 60s Signed URL"| Storage["Supabase Storage (career-cvs Private Bucket)"]
     Edge -->|"Server-Side Secret API"| Resend["Resend Transactional Email"]
-    Resend -->|"Admin Alerts"| AdminEmail["davidryan01542@gmail.com"]
+    Resend -->|"Admin Alerts"| AdminEmail["admin@example.test"]
     Resend -->|"Confirmations (Domain Verified Only)"| VisitorEmail["Visitor / Applicant"]
 ```
 

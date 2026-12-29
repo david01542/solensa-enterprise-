@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   basePath,
   assetPrefix: basePath,
+  env: { SOLENSA_BASE_PATH: basePath },
   images: {
     unoptimized: true,
     remotePatterns: [

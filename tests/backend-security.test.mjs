@@ -259,8 +259,15 @@ test("Edge Functions enforce CORS, Turnstile, rate limit, retries, health probe 
 
   assert.match(healthFn, /validateEdgeEnv/);
   assert.match(healthFn, /getBucket\("career-cvs"\)/);
+  assert.match(healthFn, /storageHealthy\s*&&\s*emailConfigured\s*&&\s*turnstileConfigured/);
 
-  assert.match(emailMod, /davidryan01542@gmail\.com/);
+  assert.match(emailMod, /ADMIN_NOTIFICATION_EMAIL is not configured/);
+  assert.match(emailMod, /status:\s*"skipped"/);
+  assert.match(emailMod, /const email = Deno\.env\.get\("ADMIN_NOTIFICATION_EMAIL"\)/);
+  assert.match(emailMod, /return email \|\| null/);
+  assert.match(inquiryFn, /sendAdminNotificationEmail/);
+  assert.match(appFn, /sendAdminNotificationEmail/);
+  assert.match(retryFn, /sendAdminNotificationEmail/);
   assert.match(emailMod, /RESEND_DOMAIN_VERIFIED/);
   assert.match(emailMod, /RETRY_DELAYS_MS/);
 

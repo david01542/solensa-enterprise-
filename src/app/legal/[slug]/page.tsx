@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ChangeCookieButton } from "@/components/change-cookie-button";
+import { SilverImageFrame } from "@/components/silver-image-frame";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -95,44 +95,24 @@ export default async function LegalPage({ params }: Props) {
   const { slug } = await params;
   const page = pages[slug as keyof typeof pages];
   if (!page) return notFound();
-  const heroImage =
-    slug === "terms-of-use"
-      ? "photo-1450101499163-c8848c66ca85"
-      : slug === "privacy-policy"
-        ? "photo-1554774853-b414d2a6d9a1"
-        : "photo-1555421689-491a97ff2040";
-  const heroAlt =
-    slug === "terms-of-use"
-      ? "Legal document and contract review"
-      : slug === "privacy-policy"
-        ? "Privacy and information security workspace"
-        : "Cookie and website preference controls";
-
   return (
     <>
-      <section className="relative min-h-[440px] overflow-hidden bg-[#10232D] pb-20 pt-36 text-[#FBF7F3]">
-        <Image
-          fill
-          priority
-          src={`https://images.unsplash.com/${heroImage}?auto=format&fit=crop&w=2200&q=85`}
-          alt={heroAlt}
-          sizes="100vw"
-          className="object-cover opacity-26"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_84%_22%,rgba(236,136,102,0.2),transparent_48%),linear-gradient(90deg,rgba(16,35,45,0.95),rgba(16,35,45,0.45))]"
-        />
-        <div className="container-main relative">
-          <p className="eyebrow mb-6 text-[#F4A588]">{page.eyebrow}</p>
-          <h1 className="display text-5xl sm:text-7xl lg:text-8xl">{page.title}</h1>
+      <section className="editorial-page-hero relative overflow-hidden bg-[var(--solensa-obsidian)] text-[var(--solensa-white)]">
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,transparent_49.95%,rgba(229,233,236,.055)_50%,transparent_50.05%)]" />
+        <div className="container-main editorial-page-hero-inner relative">
+          <div className="editorial-page-hero-copy">
+            <p className="eyebrow text-[var(--solensa-platinum)]">{page.eyebrow}</p>
+            <h1 className="type-page-title">{page.title}</h1>
+            <p className="editorial-page-hero-description">Solensa Enterprise {page.title.toLowerCase()} information.</p>
+          </div>
+          <SilverImageFrame src="/images/solensa/showcase/silver-systems.webp" alt={`Silver structure accompanying the ${page.title.toLowerCase()}`} caption={`Solensa Enterprise / ${page.title}`} />
         </div>
       </section>
-      <section className="bg-[#FBF7F3] py-24">
+      <section className="bg-[var(--solensa-white)] py-24">
         <div className="container-main grid gap-12 lg:grid-cols-[.28fr_1fr]">
-          <aside className="border-t border-[#162E3A]/20 pt-5">
-            <p className="text-xs font-bold uppercase tracking-[.12em] text-[#B94B2B]">Contents</p>
-            <div className="mt-5 space-y-3 text-xs text-[#162E3A]/68">
+          <aside className="border-t border-[var(--solensa-obsidian)]/20 pt-5">
+            <p className="text-xs font-bold uppercase tracking-[.12em] text-[var(--solensa-gunmetal)]">Contents</p>
+            <div className="mt-5 space-y-3 text-xs text-[var(--solensa-obsidian)]/68">
               {page.sections.map((section) => (
                 <p key={section}>{section}</p>
               ))}
@@ -140,17 +120,17 @@ export default async function LegalPage({ params }: Props) {
           </aside>
           <div className="max-w-3xl space-y-10">
             {slug === "cookie-policy" && <ChangeCookieButton />}
-            <p className="font-serif text-3xl leading-relaxed text-[#162E3A]">
+            <p className="font-serif text-3xl leading-relaxed text-[var(--solensa-obsidian)]">
               This page describes the current or anticipated operation of the Solensa Enterprise
               website. Jurisdiction-specific provisions should be finalized by qualified legal
               counsel before publication.
             </p>
             {page.sections.map((section, index) => (
               <section key={section}>
-                <h2 className="font-serif text-3xl text-[#162E3A]">
+                <h2 className="font-serif text-3xl text-[var(--solensa-obsidian)]">
                   {String(index + 1).padStart(2, "0")} {section}
                 </h2>
-                <p className="mt-5 leading-8 text-[#162E3A]/72">
+                <p className="mt-5 leading-8 text-[var(--solensa-obsidian)]/72">
                   {slug === "privacy-policy"
                     ? "This section identifies the categories of information, purposes and controls relevant to this policy. Collection is limited to information submitted through current website forms and technical information collected by the hosting platform or enabled analytics services."
                     : slug === "cookie-policy"

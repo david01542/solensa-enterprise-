@@ -14,9 +14,8 @@ export default function InsightsPage() {
       <PageHero
         eyebrow="Insights & Publications"
         title="Ideas for a changing technology landscape."
-        description="Analysis and perspectives across artificial intelligence, software, engineering and applied research."
-        image="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=2200&q=85"
-        imageAlt="Editorial writing and research publications workspace"
+        description="Analysis and perspectives across artificial intelligence, software, engineering and applied research."        visualSrc="/images/solensa/showcase/silver-flow.webp"
+        visualAlt="A flowing silver structure representing evolving technology"
       />
       <InsightsDirectory />
     </>

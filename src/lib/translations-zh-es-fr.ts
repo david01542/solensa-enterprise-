@@ -45,6 +45,7 @@ const rows: TranslationRow[] = [
   ["Engineering Intelligence. Building What Comes Next.", "以工程智慧，构筑未来。", "Ingeniería inteligente. Construimos lo que viene.", "L’intelligence au service de l’ingénierie. Construire l’avenir."],
   ["A technology and innovation group advancing digital transformation, intelligent systems and engineering solutions.", "致力于推动数字化转型、智能系统与工程解决方案的科技创新集团。", "Un grupo tecnológico y de innovación que impulsa la transformación digital, los sistemas inteligentes y las soluciones de ingeniería.", "Un groupe technologique et innovant qui fait progresser la transformation numérique, les systèmes intelligents et les solutions d’ingénierie."],
   ["Start a conversation", "开启对话", "Iniciar una conversación", "Engageons la conversation"],
+  ["Let's talk", "聊聊", "Hablemos", "Parlons"],
   ["Strategy", "战略", "Estrategia", "Stratégie"],
   ["Technology Library", "技术库", "Biblioteca tecnológica", "Bibliothèque technologique"],
   ["Careers", "职业发展", "Empleo", "Carrières"],

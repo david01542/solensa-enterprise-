@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { technologies } from "@/lib/catalog";
+import { ServiceFluidFrame } from "@/components/services/service-fluid-frame";
+
+const technologyScenes: Record<string, number> = {
+  "ai-applications": 5,
+  "enterprise-software": 1,
+  "cloud-platforms": 7,
+  "data-systems": 2,
+  "intelligent-automation": 5,
+  "digital-transformation": 0,
+  "applied-research": 6,
+  "computer-vision": 6,
+};
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -12,23 +23,24 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const technology = technologies.find((item) => item[0] === slug);
+  const { slug: routeSlug } = await params;
+  const technology = technologies.find((item) => item[0] === routeSlug);
   return technology
     ? {
         title: technology[1],
         description: technology[2],
-        alternates: { canonical: `/technology/${slug}` },
+        alternates: { canonical: `/technology/${routeSlug}` },
       }
     : { title: "Technology" };
 }
 
 export default async function TechnologyDetailPage({ params }: Props) {
-  const { slug } = await params;
-  const technology = technologies.find((item) => item[0] === slug);
+  const { slug: routeSlug } = await params;
+  const technology = technologies.find((item) => item[0] === routeSlug);
   if (!technology) notFound();
 
-  const [key, title, description] = technology;
+  const [technologySlug, title, description] = technology;
+  const technologyNumber = String(technologies.findIndex((item) => item[0] === technologySlug) + 1).padStart(2, "0");
   const processStages = ["Explore", "Define", "Implement", "Evaluate"];
   const practicalApplications = [
     "Enterprise systems",
@@ -36,69 +48,43 @@ export default async function TechnologyDetailPage({ params }: Props) {
     "Decision support",
     "Research initiatives",
   ];
-  const heroImages: Record<string, { src: string; alt: string }> = {
-    "ai-applications": { src: "1677442136019-21780ecad995", alt: "Artificial intelligence research environment" },
-    "enterprise-software": { src: "1498050108023-c5249f4df085", alt: "Enterprise software development workspace" },
-    "cloud-platforms": { src: "1518770660439-4636190af475", alt: "Digital technology infrastructure" },
-    "data-systems": { src: "1551288049-bebda4e38f71", alt: "Business data analytics dashboard" },
-    "intelligent-automation": { src: "1555255707-c07966088b7b", alt: "Artificial intelligence and automation research" },
-    "digital-transformation": { src: "1454165804606-c3d57bc86b40", alt: "Digital transformation planning session" },
-    "applied-research": { src: "1532094349884-543bc11b234d", alt: "Applied technology research laboratory" },
-    "computer-vision": { src: "1677442136019-21780ecad995", alt: "Artificial intelligence systems research" },
-  };
-  const hero = heroImages[key] ?? {
-    src: "1518770660439-4636190af475",
-    alt: `${title} technology components`,
-  };
-
   return (
     <>
-      <section className="relative min-h-[580px] overflow-hidden bg-[#10232D] text-[#FBF7F3]">
-        <Image
-          fill
-          priority
-          src={`https://images.unsplash.com/${hero.src}?auto=format&fit=crop&w=2200&q=85`}
-          alt={hero.alt}
-          sizes="100vw"
-          className="object-cover opacity-28"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_84%_22%,rgba(236,136,102,0.2),transparent_48%),linear-gradient(90deg,rgba(16,35,45,0.95),rgba(16,35,45,0.45))]"
-        />
-        <div className="container-main relative flex min-h-[580px] items-end pb-16 pt-36">
-          <div className="max-w-4xl">
-            <p className="eyebrow mb-6 text-[#F4A588]">Technology Library</p>
-            <h1 className="display text-5xl sm:text-7xl lg:text-8xl">{title}</h1>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-[#FBF7F3]/75">{description}</p>
-            <Link
-              href="/contact"
-              className="mt-9 inline-flex items-center gap-6 rounded-xl bg-[#EC8866] px-6 py-4 text-sm font-semibold text-[#10232D] transition hover:bg-[#FBF7F3]"
-            >
-              Discuss this technology <ArrowRight size={17} />
-            </Link>
+      <section className="service-detail-hero technology-detail-hero relative overflow-hidden bg-[var(--solensa-obsidian)] text-[var(--solensa-white)]">
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,transparent_49.95%,rgba(229,233,236,.055)_50%,transparent_50.05%)]" />
+        <div className="container-main relative">
+          <nav aria-label="Breadcrumb" className="service-detail-breadcrumb flex flex-wrap gap-3 text-xs text-[#B8BEC1]/75">
+            <Link href="/" className="hover:text-white">Home</Link><span>/</span><Link href="/technology" className="hover:text-white">Technology Library</Link><span>/</span><span className="font-medium text-white">{title}</span>
+          </nav>
+          <div className="service-detail-hero-grid">
+            <div className="service-detail-copy">
+              <p className="eyebrow mb-5 text-[#B8BEC1]">Technology / {technologyNumber}</p>
+              <h1 className="display">{title}</h1>
+              <p>{description}</p>
+              <div className="service-detail-actions">
+                <Link href="/contact" className="service-detail-primary">Discuss this technology <ArrowUpRight size={16}/></Link>
+                <Link className="service-detail-secondary" href="#technology-applications">Explore applications <ArrowRight size={15}/></Link>
+              </div>
+            </div>
+            <ServiceFluidFrame scene={technologyScenes[technologySlug] ?? 3} number={technologyNumber} title={title}/>
           </div>
+          <dl className="service-detail-facts">
+            <div><dt>Technology domain</dt><dd>{title}</dd></div>
+            <div><dt>Context</dt><dd>Business and engineering needs</dd></div>
+            <div><dt>Application</dt><dd>Defined by requirements</dd></div>
+            <div><dt>Related services</dt><dd>Confirmed by scope</dd></div>
+          </dl>
         </div>
       </section>
 
-      <nav aria-label="Breadcrumb" className="border-b border-[#162E3A]/12 bg-[#FBF7F3]">
-        <div className="container-main flex gap-3 py-4 text-xs text-[#162E3A]/60">
-          <Link href="/" className="hover:text-[#B94B2B]">Home</Link>
-          <span>/</span>
-          <Link href="/technology" className="hover:text-[#B94B2B]">Technology Library</Link>
-          <span>/</span>
-          <span className="font-medium text-[#162E3A]">{title}</span>
-        </div>
-      </nav>
-
-      <section className="bg-[#FBF7F3] py-24">
+      <section className="bg-[var(--solensa-white)] py-24">
         <div className="container-main grid gap-12 lg:grid-cols-[.7fr_1.3fr]">
-          <p className="eyebrow text-[#B94B2B]">What It Is</p>
+          <p className="eyebrow text-[var(--solensa-gunmetal)]">What It Is</p>
           <div>
-            <h2 className="display text-5xl text-[#162E3A]">
+            <h2 className="display text-5xl text-[var(--solensa-obsidian)]">
               A technical discipline within the Solensa ecosystem.
             </h2>
-            <p className="mt-8 max-w-3xl text-lg leading-9 text-[#162E3A]/72">
+            <p className="mt-8 max-w-3xl text-lg leading-9 text-[var(--solensa-obsidian)]/72">
               {description} Solensa considers this technology in relation to business needs,
               system architecture, engineering constraints and responsible implementation.
             </p>
@@ -106,10 +92,10 @@ export default async function TechnologyDetailPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="bg-[#162E3A] py-24 text-[#FBF7F3]">
+      <section className="bg-[var(--solensa-obsidian)] py-24 text-[var(--solensa-white)]">
         <div className="container-main grid gap-12 lg:grid-cols-2">
           <div>
-            <p className="eyebrow mb-6 text-[#F4A588]">How It Works</p>
+            <p className="eyebrow mb-6 text-[var(--solensa-platinum)]">How It Works</p>
             <h2 className="display text-5xl sm:text-6xl">
               From information to integrated action.
             </h2>
@@ -118,9 +104,9 @@ export default async function TechnologyDetailPage({ params }: Props) {
             {processStages.map((stage, index) => (
               <li
                 key={stage}
-                className="rounded-xl border border-[#FBF7F3]/12 bg-[#10232D] p-8"
+                className="rounded-xl border border-[var(--solensa-white)]/12 bg-[var(--solensa-obsidian)] p-8"
               >
-                <span className="text-xs text-[#F4A588]">0{index + 1}</span>
+                <span className="text-xs text-[var(--solensa-platinum)]">0{index + 1}</span>
                 <h3 className="mt-8 font-serif text-3xl">{stage}</h3>
               </li>
             ))}
@@ -128,40 +114,40 @@ export default async function TechnologyDetailPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="bg-[#FDECE2] py-24">
+      <section id="technology-applications" className="bg-[var(--solensa-ice-silver)] py-24">
         <div className="container-main">
-          <p className="eyebrow mb-10 text-[#B94B2B]">Practical Applications &amp; Relevance</p>
+          <p className="eyebrow mb-10 text-[var(--solensa-gunmetal)]">Practical Applications &amp; Relevance</p>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {practicalApplications.map((application) => (
               <div
                 key={application}
-                className="editorial-card-shadow rounded-xl border border-[#162E3A]/8 bg-[#FFF9F4] p-7"
+                className="editorial-card-shadow rounded-xl border border-[var(--solensa-obsidian)]/8 bg-[var(--solensa-ice-silver)] p-7"
               >
-                <h3 className="font-serif text-2xl text-[#162E3A]">{application}</h3>
+                <h3 className="font-serif text-2xl text-[var(--solensa-obsidian)]">{application}</h3>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#EAF4FB] py-24">
+      <section className="bg-[var(--solensa-ice-silver)] py-24">
         <div className="container-main">
-          <p className="eyebrow mb-10 text-[#B94B2B]">Related Areas</p>
+          <p className="eyebrow mb-10 text-[var(--solensa-gunmetal)]">Related Areas</p>
           <div className="grid gap-6 md:grid-cols-3">
             {[
-              ["/businesses", "Business Divisions", "#FFF9F4"],
-              ["/businesses/artificial-intelligence", "Artificial Intelligence", "#F9C6AB"],
-              ["/research", "Research & Development", "#DCF0FA"],
+              ["/businesses", "Business Divisions", "var(--solensa-ice-silver)"],
+              ["/businesses/artificial-intelligence", "Artificial Intelligence", "var(--solensa-platinum)"],
+              ["/research", "Research & Development", "var(--solensa-ice-silver)"],
             ].map(([href, label, bg]) => (
               <Link
                 key={href}
                 href={href}
                 style={{ backgroundColor: bg }}
-                className="editorial-card-shadow group flex flex-col justify-between rounded-xl border border-[#162E3A]/8 p-8 hover:-translate-y-1.5"
+                className="editorial-card-shadow group flex flex-col justify-between rounded-xl border border-[var(--solensa-obsidian)]/8 p-8 hover:-translate-y-1.5"
               >
-                <h3 className="font-serif text-3xl text-[#162E3A]">{label}</h3>
+                <h3 className="font-serif text-3xl text-[var(--solensa-obsidian)]">{label}</h3>
                 <ArrowUpRight
-                  className="mt-12 text-[#B94B2B] transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  className="mt-12 text-[var(--solensa-gunmetal)] transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
                   size={20}
                 />
               </Link>
